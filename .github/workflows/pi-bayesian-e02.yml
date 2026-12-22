@@ -44,6 +44,16 @@ jobs:
           b <- read_digits(urls[2])
           stopifnot(identical(a,b))
           cat("Exact agreement: 1000000 decimal digits; no scientific metrics computed.\n")
+          f <- tempfile()
+          stopifnot(download.file("https://files.pilookup.com/pi/10000000.txt", f, mode="wb", quiet=TRUE)==0)
+          stopifnot(file.size(f) <= 11000000)
+          print(system2("sha256sum", f, stdout=TRUE))
+          z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
+          stopifnot(startsWith(z, "3."))
+          z <- substring(z, 3L, nchar(z))
+          stopifnot(nchar(z)==10000000L, grepl("^[0-9]+$", z), identical(substr(z, 1L, 1000000L), a))
+          cat("Validated coverage: 10000000; common prefix matches both earlier sources.\n")
+          unlink(f)
       - name: Verify pinned Stan compiler
         if: always()
         run: |
