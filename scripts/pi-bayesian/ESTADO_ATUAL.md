@@ -1,12 +1,24 @@
 # ESTADO VIGENTE — 22/12/2026
 
-**pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 liberada, NÃO INICIADA.** E04–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
+**pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 INICIADA: formulação e implementação da base preparadas, execução ainda não observada.** E05–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
 
 - E03: [workflow](../../.github/workflows/pi-bayesian-e03.yml), commit `9ef14bb7397c1cb014b71f8047fad564ead5853b`, [run 51153890859](https://github.com/riscotta/bayes-stan-r/actions/runs/51153890859), job 157981280817 SUCCESS; controles sintéticos/mecânicos aprovados, etapa real 15,799 s. R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, Ubuntu 24.04, runner padrão público/timeout 10 min. E02 já confrontou 10^7 dígitos em duas precisões e fonte externa; E03 não repetiu o download. Não é prova formal de exatidão.
 - CI geral do commit de execução [51153909376](https://github.com/riscotta/bayes-stan-r/actions/runs/51153909376): 3/3 jobs SUCCESS (Stan 157981339347, Python/governança 157981338649, R 157981784344); 14 testes T06.1 com casos adversariais novos, preservado corte histórico. Não é QA independente nem homologação editorial.
 - Escopo M00/M01/M02-P/M02, 10^4–10^7, partições 60/20/20, prefixos aninhados dependentes; zero par; sem seleção/calibração empírica. 10^8 e outras famílias condicionais a novo gate. E00/E01/E02 preservadas; E02 C APRESENTADO, S CONCLUÍDO NO ESCOPO, X VERIFICADO; ciência empírica por eixo S PREPARADO, X NÃO INICIADO.
 - Revisão E03: autoverificação focalizada do código, testes adversariais, invariantes e logs; sem decisão científica crítica nova. Política simplificada de 18/12 aplicada; não é revisão independente humana ou parecer editorial no SHA final. T02.6 E00–E10 continuam PENDENTE. PR #93 aberto draft, sem merge/publicação/gastos adicionais/processamento oneroso; R e Stan exclusivos para ciência.
 - Fonte operacional autogerada, sem dígitos versionados ou artefato volumoso; direitos de terceiros não homologados, não redistribuir. Próxima base deverá verificar hashes da forma canônica, não do download.
+
+## Dimensão educacional — recuperação E00–E03 (22/12/2026)
+
+- E00: retomada da probabilidade condicionada à informação (π determinístico), hipóteses concorrentes e diferença marginal/dependência. C APRESENTADO.
+- E01: conjugação Beta e contraste de paridades novamente apresentados; base real didática de dez decimais, sem reexecutar ou observar teste final. C APRESENTADO; domínio global não demonstrado.
+- E02: diferença entre volume de dados e informação por contexto, posterior igual à prior quando uma linha independente não é observada. C APRESENTADO.
+- E03: efeito da ordenação e da integridade na verossimilhança. O responsável respondeu “porque as transições são informação” à questão sobre alternância e frequências iguais: evidência específica de compreensão, não domínio integral. Sobre distinguir efeito de flutuação respondeu que não sabia; relevância prática e generalização foram apresentadas, não presumidas demonstradas. C APRESENTADO, com demonstração parcial focalizada.
+- O responsável confirmou avanço sem provas formais ou burocracia adicional e autorizou o registro e a abertura E04. Condução corrigida: problema e fundamentação antes de implementação, matemática associada ao R/Stan, interpretação e limites após execução; não confundir CI, validade científica e aprendizagem. Preservam-se S/X das etapas E00–E03 e estados editoriais T02.6 PENDENTE.
+
+## E04 — formulação inicial
+
+Base regenerável e efêmera por prefixo: seis colunas inteiras (position, digit, parity, previous, partition, previous_parity); posição 1 sem predecessor (NA estrutural, não ausência do dado); paridade 0 par, 1 ímpar; partition 1 treino, 2 validação, 3 teste. Por bloco, contagens de todos os dígitos, alvos j>=2, matriz identidade anterior x identidade seguinte 10x10, paridade anterior x identidade seguinte 2x10 e paridade anterior x paridade seguinte 2x2; zeros válidos e linhas vazias conservadas. Comparações de evidência usam mesmo d1 e mesmos alvos j>=2 mesmo nos baselines. Agregação preserva likelihood ordenada sob primeira ordem homogênea, não a ordem para previsão online nem estrutura ampliada. Nenhum coeficiente multinomial acrescentado à likelihood da sequência. Workflow [E04](../../.github/workflows/pi-bayesian-e04.yml) preparado, versões E03 fixadas, quatro hashes conferidos antes de transformar; controle sintético de fronteiras, células e equivalência das log-likelihoods, sem calcular scores empíricos. Construção real apenas mecânica, sem exposição de contagens empíricas, ajuste ou calibração. X PREPARADO, S PREPARADO, C APRESENTADO. Referências consultadas: Jaynes cap. 8 §§8.1–8.2 e Stan User's Guide 2.40 §30.9, suficiência relativa ao modelo.
 
 ## Hashes de controle E03 — bytes ASCII, sem parte inteira, separador ou newline
 
@@ -19,7 +31,7 @@
 
 ## Próxima ação única
 
-E04 — construir em R uma base analítica regenerável, com verificação obrigatória dos quatro SHA-256 antes de qualquer transformação, posição 1..N, divisão cronológica, identidade/paridade e contexto autorizado, totais estruturais para primeira rodada, sem revelar métricas de avaliação ou calibração empírica. A geração E03 foi efêmera, não há bruto persistido; na falta de arquivo compatível, regenerar uma única vez com versões fixadas e conferir hashes. Não ajustar, calibrar ou iniciar E05/E06 automaticamente.
+E04 — executar e inspecionar o workflow preparado para construir em R uma base analítica regenerável, com verificação obrigatória dos quatro SHA-256 antes de qualquer transformação, posição 1..N, divisão cronológica, identidade/paridade e contexto autorizado, totais estruturais para primeira rodada, sem revelar métricas de avaliação ou calibração empírica. A geração E03 foi efêmera, não há bruto persistido; na falta de arquivo compatível, regenerar uma única vez com versões fixadas e conferir hashes. Não ajustar, calibrar ou iniciar E05/E06 automaticamente.
 
 ## Backlog delimitado
 

@@ -21,6 +21,12 @@ Normalidade infinita, ausência universal de estrutura e causalidade: NÃO IDENT
 
 Preservado o contrato: sequência decimal determinística em bytes ASCII 48..57, posição j=1..N após retirar exclusivamente parte inteira 3, sem separador ou newline; zero par, repetição de valor preservada. Partições cronológicas aprovadas 60/20/20, N-1 alvos de primeira ordem (j=2..N); predecessor j−1 nas fronteiras, condicionado ao histórico autorizado, protocolos congelado/online separados. Verificação mecânica não identifica linhas, frequências, efeitos, predição ou normalidade. Hashes canônicos dos quatro prefixos em ESTADO_ATUAL.md e DIARIO_EVIDENCIAS.md, run 51153890859. E04 deverá conferir hashes antes das transformações; nenhum estimando/modelo/prior alterado.
 
+## Condução educacional e base E04 — 22/12/2026
+
+Decisão posterior do responsável: recuperar ensino E00–E03, manter registros oficiais padronizados e avançar sem prova de aprendizagem como portão burocrático. Aprendizagem integrada à investigação: pergunta/informação, matemática, implementação R/Stan, resultado observado, interpretação/limites. C separado de S/X. A confirmação de que transições são informação demonstra apenas esse conceito; não inferir domínio de contraste, detectabilidade ou decisão. Sem alterar escopo, modelos, priors candidatas, estimandos, partições, critérios ou estados editoriais.
+
+E04: para um alvo j>=2, a informação autorizada do predecessor é d[j−1], também nas fronteiras; a partição é a do alvo. Preservar a sequência ordenada e as contagens por bloco. Para p(i,j) da primeira ordem homogênea, L(D|theta,d1)=produto(i,j) theta[i,j]^n[i,j]; matriz de contagens suficiente para essa likelihood condicional, não para avaliar qualquer dependência não estacionária/ordem maior ou evolução online. M02-P agrega linhas de identidade por paridade anterior, M01 agrega todas as linhas, M00 fixa 0,1. Para comparação de evidência, todos avaliam a mesma sequência d2:N e não se introduz fator multinomial de contagem de arranjos. Para descrição marginal de todo o prefixo, usar N, distinguindo-o dos N−1 alvos comparáveis. Jaynes cap. 8 §§8.1–8.2 (suficiência e fatoração), Stan User's Guide 2.40 §30.9 (agregação eficiente de log-likelihood); nenhuma inferência sobre π nesta abertura.
+
 ## Histórico do contrato e decisões aprovadas (preservado; estados históricos não prevalecem sobre o início vigente)
 
 # pi-bayesian — contrato científico aprovado em 18/12/2026

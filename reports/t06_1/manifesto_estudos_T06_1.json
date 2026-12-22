@@ -3726,6 +3726,11 @@
           "caminho": ".github/workflows/pi-bayesian-e03.yml",
           "git_blob_sha": "16a5bb594fd13360e370b3f1040e2a4e56305877",
           "bytes": 7687
+        },
+        "workflow_base_analitica": {
+          "caminho": ".github/workflows/pi-bayesian-e04.yml",
+          "git_blob_sha": "18506ec2d7fcad12490a49eacfce14565a4cc93f",
+          "bytes": 10889
         }
       }
     ]
