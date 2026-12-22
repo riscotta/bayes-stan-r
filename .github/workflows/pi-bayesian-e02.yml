@@ -78,20 +78,20 @@ jobs:
           stopifnot(startsWith(system2("sha256sum", f, stdout=TRUE), "46059c61a4de67d6c916fa958168789da324a03ee8a85c30e9ca292c3712eb25"))
           z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
           stopifnot(startsWith(z,"3."), nchar(z)==n+2L)
-          bits <- ceiling((n+40)*log2(10))
-          decimal_string <- function(x, digits) {
-            x <- Rmpfr::mpfr(x, precBits=Rmpfr::getPrec(x))
-            stopifnot(methods::is(x, "mpfr"))
-            formatter <- methods::selectMethod("format", "mpfr")
-            s <- formatter(x, digits=digits, scientific=FALSE, trim=TRUE)
-            s <- gsub("[[:space:]]", "", s)
-            cat("Formatted length:", nchar(s), "prefix:", substr(s,1L,32L), "\n")
+          decimal_integer <- function(n, guard) {
+            bits <- as.integer(ceiling((n+guard)*log2(10)))
+            p <- Rmpfr::Const("pi", prec=bits)
+            scale <- Rmpfr::mpfr(10, precBits=bits)^n
+            v <- floor(p*scale)
+            s <- as.character(gmp::as.bigz(v))
+            stopifnot(nchar(s)==n+1L, grepl("^[0-9]+$",s))
             s
           }
-          stopifnot(startsWith(decimal_string(Rmpfr::Const("pi", prec=256L), 50L), "3.14159265358979323846"))
-          p <- Rmpfr::Const("pi", prec=as.integer(bits))
-          s <- decimal_string(p, n+20L)
-          stopifnot(startsWith(s,"3."), identical(substr(s,1L,n+2L),z))
-          cat("Independent MPFR computation matches all", n, "decimal digits.\n")
+          stopifnot(identical(decimal_integer(20L,40L),"314159265358979323846"))
+          expected <- paste0("3",substr(z,3L,n+2L))
+          a <- decimal_integer(n,40L)
+          b <- decimal_integer(n,80L)
+          stopifnot(identical(a,b), identical(a,expected))
+          cat("Independent MPFR computation matches all", n, "decimal digits at two guard precisions.\n")
           print(packageVersion("Rmpfr"))
           unlink(f)
