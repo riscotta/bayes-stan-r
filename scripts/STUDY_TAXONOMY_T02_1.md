@@ -60,3 +60,7 @@
 5. **QA independente:** comparar a lista com a árvore `scripts/` e o catálogo, testar links/contagens e julgar especialmente a fronteira entre exemplos com dados reais e estudos aplicados. Ajustar com justificativa antes de mesclar. CI verde comprova apenas os checks nela programados.
 
 **Fontes de decisão:** [catálogo de scripts](README.md), [README principal](../README.md), READMEs de cada pasta (links acima) e [Plano de Correção v1.1](https://github.com/riscotta/bayes-stan-r) como controle externo. Não foram lidos conteúdos dos datasets prioritários de privacidade.
+
+## Registro posterior à base de 03/11/2026
+
+- [pi-bayesian](pi-bayesian/README.md) — **Estudo aplicado**, pergunta substantiva sobre estruturas de dependência e previsão de dígitos de π; registro de 22/12/2026. Cobertura atual: 34 unidades (12 laboratórios + 22 aplicados). O inventário histórico 33/33 acima permanece inalterado. Não constitui parecer independente ou homologação científica.

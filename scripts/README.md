@@ -441,6 +441,10 @@ O [inventário T10.1](../reports/t10_1/README.md) distingue templates, registros
 - Nota: `reports/pnadc_estudo_i/nota_cientifica.md`
 - Limites: os fontes foram preservados, mas a execução pública não reproduz E04–E09 nem MCMC; os scripts requerem insumos externos.
 
+### 34) pi-bayesian — dígitos de π
+
+Registro posterior ao corte dos 33 READMEs históricos: `scripts/pi-bayesian/` — [README](pi-bayesian/README.md). Estudo aplicado; sem ajuste empírico no corte de 22/12/2026.
+
 ## Convenções
 
 - **1 pasta = 1 tema/exemplo** (com `README.md` curto)

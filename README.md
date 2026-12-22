@@ -9,6 +9,8 @@ Portfólio de Ricardo Scotta sobre inferência e modelagem estatística em **R e
 
 O catálogo reúne 21 estudos aplicados e 12 laboratórios de modelos, com a [classificação por pasta](scripts/STUDY_TAXONOMY_T02_1.md) e os identificadores históricos.
 
+**Registro posterior (22/12/2026):** [pi-bayesian — dígitos de π](scripts/pi-bayesian/README.md). O catálogo histórico de 33 unidades é preservado; cobertura atual 34 (12 laboratórios, 22 aplicados). Sem inferência empírica ou homologação editorial do novo estudo.
+
 ## Cinco estudos para começar
 
 - [Baseball — modelo hierárquico](scripts/hierarchical/README.md). Como estimar o desempenho de jogadores com poucas observações? O laboratório ilustra o compartilhamento parcial de informação entre liga, posição e jogador.

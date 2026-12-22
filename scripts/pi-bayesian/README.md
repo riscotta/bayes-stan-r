@@ -1,0 +1,16 @@
+# pi-bayesian — dígitos de π
+
+**Classe:** Estudo aplicado (registro editorial posterior ao corte de 12/11/2026).
+
+- **Pergunta:** quais estruturas probabilísticas de primeira ordem, se houver, recebem evidência e melhoram a previsão nos prefixos decimais finitos de π? Ver pergunta e estimandos aprovados no [contrato científico](CONTRATO.md).
+- **Objeto:** dígitos decimais ordenados, zero par; prefixos 10^4–10^7, sem inferência sobre normalidade infinita.
+- **Dados:** geração matemática própria em R/MPFR; `pi_bayesian_generated`, `pi_bayesian_angio` e `pi_bayesian_pilookup` no [inventário de proveniência](../../data/DATA_PROVENANCE.csv). Escopo data/raw/pi-bayesian/; nenhum bruto versionado; fontes externas somente para confronto, direitos de redistribuição não homologados.
+- **Método:** M00/M01/M02-P/M02; evidência marginal, previsão cronológica e calibração sintética; R e Stan. Nenhum ajuste empírico declarado. Workflows E02 de preflight, smoke Stan e recursos: [preflight](../../.github/workflows/pi-bayesian-e02.yml), [Stan](../../.github/workflows/pi-bayesian-e02-stan.yml), [recursos](../../.github/workflows/pi-bayesian-e02-resources.yml).
+- **Estado:** acompanhar [estado vigente](ESTADO_ATUAL.md); E00–E02 científicas encerradas no escopo em 22/12/2026, E03 ainda não iniciada nesse corte. T02.6 editorial distinto.
+- **Resultados:** viabilidade operacional E02 demonstrada; evidências e limites no [diário](DIARIO_EVIDENCIAS.md). Nenhum resultado inferencial, N3/N4 ou licença homologada.
+- **Limites:** dependência entre prefixos, cobertura condicional de contextos, custo e escala restritos; 10^8 e demais modelos condicionais. Sem merge, gasto adicional ou execução onerosa não autorizada.
+- **Responsável:** Ricardo Scotta. Revisão editorial independente ainda pendente.
+
+## Reprodução e continuidade
+
+Não há comando canônico de análise empírica nem seed científica congelada neste corte. Os workflows E02 são testes de viabilidade, não reprodução do estudo. Consultar o contrato e o estado atual antes de qualquer execução; não disparar os testes de viabilidade novamente sem necessidade. O registro T06.1 é inventário N1, não homologação editorial integral ou de dados.

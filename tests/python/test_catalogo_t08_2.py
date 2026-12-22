@@ -184,6 +184,23 @@ class TestCatalogoT082(unittest.TestCase):
                                  self.scientific, self.modes))
         self.assertTrue(PROVENANCE.is_file())
 
+    def test_registro_posterior_sem_reescrever_snapshot(self) -> None:
+        self.assertTrue(validate(self.content, self.taxonomy, self.manifest,
+                                 self.scientific, self.modes))
+        supplement = self.manifest["suplemento_pos_corte"]["estudos"]
+        self.assertEqual([s["id"] for s in supplement], ["pi-bayesian"])
+        self.assertEqual(supplement[0]["classificacao_editorial"], "Estudo aplicado")
+        suffix = self.content.split("## Registro posterior ao corte histórico — 22/12/2026", 1)[1]
+        for marker in ("[README do estudo](pi-bayesian/README.md)",
+                       "`pi_bayesian_angio`", "`pi_bayesian_pilookup`",
+                       "`pi_bayesian_generated`", "Sem resultado empírico",
+                       "34 estudos", "22 aplicados", "12 laboratórios"):
+            self.assertIn(marker, suffix)
+        self.assertIn("[pi-bayesian](pi-bayesian/README.md) — **Estudo aplicado**",
+                      self.taxonomy)
+        self.assertIn("scripts/pi-bayesian/", (ROOT / "scripts/README.md").read_text(encoding="utf-8"))
+        self.assertTrue((ROOT / "scripts/pi-bayesian/README.md").is_file())
+
     def reject_mutation(self, needle: str, replacement: str,
                         expected_error: str) -> None:
         # Precondicao: a fonte intacta deve ser valida antes de testar defeitos.
