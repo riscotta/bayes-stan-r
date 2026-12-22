@@ -1,0 +1,47 @@
+name: Pi Bayesian E02 preflight
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: R and data integrity only
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion() == "4.5.1")
+          print(sessionInfo())
+          options(timeout = 60)
+          urls <- c("https://www.angio.net/pi/digits/pi1000000.txt", "https://files.pilookup.com/pi/1000000.txt")
+          read_digits <- function(url) {
+            f <- tempfile()
+            on.exit(unlink(f))
+            stopifnot(download.file(url, f, mode="wb", quiet=TRUE) == 0)
+            stopifnot(file.size(f) <= 2000000)
+            cat("Source:", url, "bytes:", file.size(f), "\n")
+            print(system2("sha256sum", f, stdout=TRUE))
+            x <- paste(readLines(f, warn=FALSE), collapse="")
+            x <- gsub("[[:space:]]", "", x)
+            if (startsWith(x, "3.")) x <- substring(x, 3L)
+            stopifnot(grepl("^[0-9]+$", x), nchar(x)==1000000L)
+            stopifnot(startsWith(x, "14159265358979323846"))
+            x
+          }
+          a <- read_digits(urls[1])
+          b <- read_digits(urls[2])
+          stopifnot(identical(a,b))
+          cat("Exact agreement: 1000000 decimal digits; no scientific metrics computed.\n")
+      - name: Verify pinned Stan compiler
+        run: |
+          curl -fL --max-time 90 https://github.com/stan-dev/stanc3/releases/download/v2.40.0/linux-stanc -o "$RUNNER_TEMP/stanc"
+          echo "29306a35092c7f6c1aa20df903ddb9dcd83af5995ba37630324a2e019d05e6f4  $RUNNER_TEMP/stanc" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/stanc"
+          "$RUNNER_TEMP/stanc" --version
