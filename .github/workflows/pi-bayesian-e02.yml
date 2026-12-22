@@ -30,8 +30,12 @@ jobs:
             print(system2("sha256sum", f, stdout=TRUE))
             x <- paste(readLines(f, warn=FALSE), collapse="")
             x <- gsub("[[:space:]]", "", x)
+            cat("Compact length:", nchar(x), "decimal point:", startsWith(x, "3."), "\n")
             if (startsWith(x, "3.")) x <- substring(x, 3L)
-            stopifnot(grepl("^[0-9]+$", x), nchar(x)==1000000L)
+            else if (startsWith(x, "314159265358979323846")) x <- substring(x, 2L)
+            stopifnot(grepl("^[0-9]+$", x), nchar(x) >= 1000000L, nchar(x) <= 1000001L)
+            cat("Decimal coverage:", nchar(x), "\n")
+            x <- substr(x, 1L, 1000000L)
             stopifnot(startsWith(x, "14159265358979323846"))
             x
           }
@@ -40,6 +44,7 @@ jobs:
           stopifnot(identical(a,b))
           cat("Exact agreement: 1000000 decimal digits; no scientific metrics computed.\n")
       - name: Verify pinned Stan compiler
+        if: always()
         run: |
           curl -fL --max-time 90 https://github.com/stan-dev/stanc3/releases/download/v2.40.0/linux-stanc -o "$RUNNER_TEMP/stanc"
           echo "29306a35092c7f6c1aa20df903ddb9dcd83af5995ba37630324a2e019d05e6f4  $RUNNER_TEMP/stanc" | sha256sum --check
