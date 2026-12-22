@@ -1,3 +1,24 @@
+# pi-bayesian — contrato científico vigente (22/12/2026)
+
+**ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado, com escopo e condicionantes abaixo. Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
+
+## Matriz viva de identificabilidade após E02
+
+Base da revisão: HEAD `8aca6f248984448bdaaacfdca93be044f7003bfd`; evidências no DIARIO_EVIDENCIAS.md. Observação: posição decimal após a vírgula, 1..N; valor inteiro 0..9; zero par; sequência determinística. Geração matemática própria em R/MPFR preferencial; fontes externas apenas para comparação, sem redistribuição. Escalas 10^4, 10^5, 10^6, 10^7; 10^8 não comprovada. Não há amostra probabilística, pesos, junções ou população infinita identificada.
+
+| Eixo | Pergunta/estimando e critério | Viabilidade E02 | Estado S empírico | Evidência, dependência e próxima ação |
+|---|---|---|---|---|
+| Frequências | theta_j - 0,1; proporções do prefixo e incerteza condicional sob M01 | VIÁVEL | PREPARADO | N dígitos completos; E03 estrutura/denominadores, E04 agregação |
+| Dependência | Delta_j, Delta_P, transições de identidade e informação mútua com pesos fixos observados; M02-P/M02 | VIÁVEL para primeira ordem como método, CONDICIONAL à cobertura de cada linha/contexto e adequação; ordens maiores condicionais | PREPARADO | N-1 pares observáveis; presença e quantidades por contexto ainda não avaliadas; E03 integridade, E04/E05 inspecionar contagens sem divulgar testes finais |
+| Estruturas | Contrastes por fase/bloco/regime/contexto | CONDICIONAL | PREPARADO | Não inferir de tabelas agregadas de primeira ordem; E06 identificação, controles e custo por família |
+| Evidência | log BF de sequência ordenada condicional ao contexto inicial comum, com priors próprias | VIÁVEL analiticamente para M00/M01/M02-P/M02, condicionada à especificação e cobertura; outras famílias condicionais | PREPARADO | Demonstração de suficiência no diário; E06 congelar priors e comparações por simulação sintética; não substituir por likelihood multinomial de tabelas |
+| Predição | média da diferença de log-score em bits por dígito frente a M00/M01; identidade e paridade separadas | VIÁVEL sob protocolo pré-congelado, CONDICIONAL à cobertura/adequação; famílias ampliadas condicionais | PREPARADO | Sequência e posições disponíveis; manter ordem e fronteiras; E03 validar índices sem expor alvos; E06 congelar protocolo |
+| Detectabilidade | P_G(decidir/falso alarme/inconclusão) por gerador, escala e efeito; precisão Monte Carlo | CONDICIONAL | PREPARADO | Réplicas e custo ainda não executados; E06 desenho e benchmark sintético; não confundir pi com replicações independentes |
+
+Normalidade infinita, ausência universal de estrutura e causalidade: NÃO IDENTIFICÁVEL em prefixo finito. Replicação 10^8: NÃO COMPROVADO, novo gate antes de aquisição/geração e ajuste. Não autorizar processamento oneroso. O encerramento de viabilidade não congela uma especificação posterior nem resolve identificação prática, adequação ou detectabilidade; a etapa própria tratará cada condicionante.
+
+## Histórico do contrato e decisões aprovadas (preservado; estados históricos não prevalecem sobre o início vigente)
+
 # pi-bayesian — contrato científico aprovado em 18/12/2026
 DOCUMENTACAO_ATUAL; estudo aplicado (proposta editorial). Responsável pelas decisões: usuário Scotta, aprovação explícita na conversa de 18/12/2026. Revisor independente ainda não identificado.
 ## Pergunta
