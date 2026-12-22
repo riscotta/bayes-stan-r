@@ -83,7 +83,7 @@ jobs:
             p <- Rmpfr::Const("pi", prec=bits)
             scale <- Rmpfr::mpfr(10, precBits=bits)^n
             v <- floor(p*scale)
-            s <- as.character(gmp::as.bigz(v))
+            s <- as.character(methods::as(v, "bigz"))
             stopifnot(nchar(s)==n+1L, grepl("^[0-9]+$",s))
             s
           }
