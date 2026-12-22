@@ -1,0 +1,20 @@
+name: Pi Bayesian E02 resource inspection
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e02-resources.yml']
+permissions:
+  contents: read
+jobs:
+  resources:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Inspect actual runner resources
+        run: |
+          nproc
+          free -b
+          df -B1 "$RUNNER_TEMP"
+          cat /proc/meminfo | head -5
+          if [ -r /sys/fs/cgroup/memory.max ]; then cat /sys/fs/cgroup/memory.max; fi
+          if [ -r /sys/fs/cgroup/cpu.max ]; then cat /sys/fs/cgroup/cpu.max; fi
