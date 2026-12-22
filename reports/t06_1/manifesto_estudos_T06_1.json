@@ -3721,7 +3721,12 @@
             "git_blob_sha": "76ba02ea73abd3572f198d51afa25ff0a04ba641",
             "bytes": 591
           }
-        ]
+        ],
+        "workflow_integridade": {
+          "caminho": ".github/workflows/pi-bayesian-e03.yml",
+          "git_blob_sha": "16a5bb594fd13360e370b3f1040e2a4e56305877",
+          "bytes": 7687
+        }
       }
     ]
   }

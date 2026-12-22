@@ -1,0 +1,169 @@
+name: Pi Bayesian E03 integrity
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e03.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  integrity:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Install pinned mathematical dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libmpfr-dev libgmp-dev
+        shell: bash
+      - name: Verify package versions
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion() == "4.5.1")
+          options(timeout=90)
+          install_exact <- function(pkg, ver) {
+            f <- tempfile(fileext=".tar.gz")
+            on.exit(unlink(f))
+            name <- paste0(pkg, "_", ver, ".tar.gz")
+            locations <- c(paste0("https://cloud.r-project.org/src/contrib/", name),
+                           paste0("https://cloud.r-project.org/src/contrib/Archive/", pkg, "/", name))
+            downloaded <- FALSE
+            for (url in locations) {
+              unlink(f)
+              status <- tryCatch(suppressWarnings(download.file(url, f, mode="wb", quiet=TRUE)),
+                                 error=function(e) 1L)
+              if (identical(as.integer(status), 0L) && file.exists(f) && file.size(f)>0) {
+                downloaded <- TRUE
+                break
+              }
+            }
+            stopifnot(downloaded)
+            install.packages(f, repos=NULL, type="source")
+            stopifnot(identical(packageDescription(pkg)$Version, ver))
+          }
+          install_exact("gmp", "0.7-5.1")
+          install_exact("Rmpfr", "1.1-3")
+          print(sessionInfo())
+      - name: E03 synthetic controls and positional integrity
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1",
+                    packageDescription("Rmpfr")$Version=="1.1-3",
+                    packageDescription("gmp")$Version=="0.7-5.1")
+          suppressPackageStartupMessages(library(Rmpfr))
+          decimal_integer <- function(n, guard=40L) {
+            stopifnot(length(n)==1L, n>=1L, n<=10000000L, n==as.integer(n))
+            bits <- as.integer(ceiling((n+guard)*log2(10)))
+            p <- Rmpfr::Const("pi", prec=bits)
+            scale <- Rmpfr::mpfr(10, precBits=bits)^n
+            as.character(methods::as(floor(p*scale), "bigz"))
+          }
+          canonical <- function(s, n) {
+            stopifnot(length(s)==1L, !is.na(s), nchar(s, type="bytes")==n+1L,
+                      startsWith(s,"3"))
+            z <- substring(s, 2L, n+1L)
+            validate_bytes(charToRaw(z), n)
+            z
+          }
+          validate_bytes <- function(b, n) {
+            stopifnot(is.raw(b), length(b)==n,
+                      all(as.integer(b)>=48L & as.integer(b)<=57L))
+            invisible(TRUE)
+          }
+          validate_positions <- function(pos, n) {
+            stopifnot(is.integer(pos), length(pos)==n, !anyNA(pos),
+                      pos[1L]==1L, pos[n]==n, all(diff(pos)==1L))
+            invisible(TRUE)
+          }
+          validate_partition <- function(n, bounds) {
+            stopifnot(n%%5L==0L, is.matrix(bounds), identical(dim(bounds), c(3L,2L)),
+                      all(bounds==as.integer(bounds)))
+            a <- as.integer(n*3/5)
+            b <- as.integer(n*4/5)
+            expected <- matrix(c(1L,a+1L,b+1L,a,b,n), nrow=3L)
+            stopifnot(all(bounds==expected))
+            sizes <- bounds[,2L]-bounds[,1L]+1L
+            stopifnot(sum(sizes)==n, all(sizes==c(a,b-a,n-b)))
+            # First-order target positions: only d1 has no predecessor.
+            target_start <- pmax(2L,bounds[,1L])
+            target_end <- bounds[,2L]
+            stopifnot(all(target_start<=target_end),
+                      target_start[1L]==2L, target_end[3L]==n,
+                      all(target_start[-1L]==target_end[-3L]+1L),
+                      sum(target_end-target_start+1L)==n-1L,
+                      target_start[2L]-1L==a, target_start[3L]-1L==b)
+            invisible(sizes)
+          }
+          sha_bytes <- function(b) {
+            f <- tempfile()
+            on.exit(unlink(f))
+            writeBin(b,f)
+            stopifnot(file.size(f)==length(b),
+                      identical(readBin(f,"raw",n=length(b)),b))
+            ans <- system2("sha256sum",shQuote(f),stdout=TRUE,stderr=TRUE)
+            stopifnot(is.null(attr(ans,"status")), length(ans)==1L)
+            hash <- substr(ans,1L,64L)
+            stopifnot(grepl("^[0-9a-f]{64}$",hash))
+            hash
+          }
+          fails <- function(expr) {
+            stopifnot(inherits(tryCatch({force(expr); NULL},error=identity),"error"))
+          }
+          toy <- canonical("300120990",8L)
+          stopifnot(identical(toy,"00120990"),
+                    identical(as.integer(charToRaw(toy))-48L,c(0L,0L,1L,2L,0L,9L,9L,0L)),
+                    identical((as.integer(charToRaw(toy))-48L)%%2L,c(0L,0L,1L,0L,0L,1L,1L,0L)),
+                    identical(sha_bytes(charToRaw(toy)),"af7bb3969dde42c44f67eb760379ef091c606e1b2cb71e0487711d08c5dc146f"))
+          fails(canonical("3.00120990",8L))
+          fails(canonical("30012099\n",8L))
+          fails(canonical("30012X990",8L))
+          fails(canonical("30012099",8L))
+          fails(canonical("400120990",8L))
+          validate_positions(seq_len(8L),8L)
+          fails(validate_positions(c(1L,2L,2L,4:8),8L))
+          fails(validate_positions(c(1:3,5:8),8L))
+          fails(validate_positions(c(1:3,5L,4L,6:8),8L))
+          fails(validate_positions(c(1:7,NA_integer_),8L))
+          validate_partition(10L,matrix(c(1L,7L,9L,6L,8L,10L),nrow=3L))
+          fails(validate_partition(10L,matrix(c(1L,6L,9L,6L,8L,10L),nrow=3L)))
+          fails(validate_partition(10L,matrix(c(1L,8L,9L,6L,8L,10L),nrow=3L)))
+          stopifnot(identical(decimal_integer(20L),"314159265358979323846"))
+          cat("SYNTHETIC_CONTROLS=PASS\n")
+          n <- 10000000L
+          start <- proc.time()[["elapsed"]]
+          z <- canonical(decimal_integer(n),n)
+          stopifnot(startsWith(z,"14159265358979323846"))
+          b <- charToRaw(z)
+          validate_bytes(b,n)
+          digits <- as.integer(b)-48L
+          stopifnot(length(digits)==n,!anyNA(digits),all(digits>=0L & digits<=9L))
+          parity <- digits%%2L
+          stopifnot(all(parity==(digits %in% c(1L,3L,5L,7L,9L))))
+          pos <- seq_len(n)
+          validate_positions(pos,n)
+          previous <- NULL
+          previous_n <- 0L
+          for (k in c(10000L,100000L,1000000L,10000000L)) {
+            idx <- seq_len(k)
+            pk <- b[idx]
+            validate_bytes(pk,k)
+            validate_positions(pos[idx],k)
+            stopifnot(identical(pk,charToRaw(substr(z,1L,k))),
+                      identical(as.integer(pk)-48L,digits[idx]))
+            if (!is.null(previous)) stopifnot(identical(pk[seq_len(previous_n)],previous))
+            a <- as.integer(k*3/5)
+            v <- as.integer(k*4/5)
+            bounds <- matrix(c(1L,a+1L,v+1L,a,v,k),nrow=3L)
+            sizes <- validate_partition(k,bounds)
+            cat("INTEGRITY N=",k," SHA256=",sha_bytes(pk),
+                " PARTITION=",paste(sizes,collapse="/"),
+                " TRANSITION_POSITIONS=",k-1L,"\n",sep="")
+            previous <- pk
+            previous_n <- k
+          }
+          cat("CANONICAL_BYTES_POSITION_PARITY_SPLITS=PASS\n")
+          cat("ELAPSED_SECONDS=",round(proc.time()[["elapsed"]]-start,3),"\n",sep="")
+          cat("Only mechanical invariants; no target values, frequencies, transition counts, scores or model fits.\n")
