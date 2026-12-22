@@ -79,7 +79,14 @@ jobs:
           stopifnot(startsWith(z,"3."), nchar(z)==n+2L)
           bits <- ceiling((n+40)*log2(10))
           p <- Rmpfr::Const("pi", prec=as.integer(bits))
-          s <- format(p, digits=n+20L, scientific=FALSE, trim=TRUE)
+          decimal_string <- function(x, digits) {
+            s <- format(x, digits=digits, scientific=FALSE, trim=TRUE)
+            s <- gsub("[[:space:]]", "", s)
+            cat("Formatted length:", nchar(s), "prefix:", substr(s,1L,32L), "\n")
+            s
+          }
+          stopifnot(startsWith(decimal_string(Rmpfr::Const("pi", prec=256L), 50L), "3.14159265358979323846"))
+          s <- decimal_string(p, n+20L)
           stopifnot(startsWith(s,"3."), identical(substr(s,1L,n+2L),z))
           cat("Independent MPFR computation matches all", n, "decimal digits.\n")
           print(packageVersion("Rmpfr"))
