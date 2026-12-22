@@ -1,6 +1,6 @@
 # ESTADO VIGENTE — 22/12/2026
 
-**pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 INICIADA: formulação e implementação da base preparadas, execução ainda não observada.** E05–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
+**pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 INICIADA: base analítica construída em memória e verificada; revisão de encerramento ainda não realizada.** E05–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
 
 - E03: [workflow](../../.github/workflows/pi-bayesian-e03.yml), commit `9ef14bb7397c1cb014b71f8047fad564ead5853b`, [run 51153890859](https://github.com/riscotta/bayes-stan-r/actions/runs/51153890859), job 157981280817 SUCCESS; controles sintéticos/mecânicos aprovados, etapa real 15,799 s. R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, Ubuntu 24.04, runner padrão público/timeout 10 min. E02 já confrontou 10^7 dígitos em duas precisões e fonte externa; E03 não repetiu o download. Não é prova formal de exatidão.
 - CI geral do commit de execução [51153909376](https://github.com/riscotta/bayes-stan-r/actions/runs/51153909376): 3/3 jobs SUCCESS (Stan 157981339347, Python/governança 157981338649, R 157981784344); 14 testes T06.1 com casos adversariais novos, preservado corte histórico. Não é QA independente nem homologação editorial.
@@ -18,7 +18,7 @@
 
 ## E04 — formulação inicial
 
-Base regenerável e efêmera por prefixo: seis colunas inteiras (position, digit, parity, previous, partition, previous_parity); posição 1 sem predecessor (NA estrutural, não ausência do dado); paridade 0 par, 1 ímpar; partition 1 treino, 2 validação, 3 teste. Por bloco, contagens de todos os dígitos, alvos j>=2, matriz identidade anterior x identidade seguinte 10x10, paridade anterior x identidade seguinte 2x10 e paridade anterior x paridade seguinte 2x2; zeros válidos e linhas vazias conservadas. Comparações de evidência usam mesmo d1 e mesmos alvos j>=2 mesmo nos baselines. Agregação preserva likelihood ordenada sob primeira ordem homogênea, não a ordem para previsão online nem estrutura ampliada. Nenhum coeficiente multinomial acrescentado à likelihood da sequência. Workflow [E04](../../.github/workflows/pi-bayesian-e04.yml) preparado, versões E03 fixadas, quatro hashes conferidos antes de transformar; controle sintético de fronteiras, células e equivalência das log-likelihoods, sem calcular scores empíricos. Construção real apenas mecânica, sem exposição de contagens empíricas, ajuste ou calibração. X PREPARADO, S PREPARADO, C APRESENTADO. Referências consultadas: Jaynes cap. 8 §§8.1–8.2 e Stan User's Guide 2.40 §30.9, suficiência relativa ao modelo.
+Base regenerável e efêmera por prefixo: seis colunas inteiras (position, digit, parity, previous, partition, previous_parity); posição 1 sem predecessor (NA estrutural, não ausência do dado); paridade 0 par, 1 ímpar; partition 1 treino, 2 validação, 3 teste. Por bloco, contagens de todos os dígitos, alvos j>=2, matriz identidade anterior x identidade seguinte 10x10, paridade anterior x identidade seguinte 2x10 e paridade anterior x paridade seguinte 2x2; zeros válidos e linhas vazias conservadas. Comparações de evidência usam mesmo d1 e mesmos alvos j>=2 mesmo nos baselines. Agregação preserva likelihood ordenada sob primeira ordem homogênea, não a ordem para previsão online nem estrutura ampliada. Nenhum coeficiente multinomial acrescentado à likelihood da sequência. Workflow [E04](../../.github/workflows/pi-bayesian-e04.yml) executado em R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1: [run 51160721964](https://github.com/riscotta/bayes-stan-r/actions/runs/51160721964), job 158004983794 SUCCESS, commit `8cc31bfcfbf79f342366882d5975f1411eac6771`. Testes sintéticos das matrizes e da equivalência das log-likelihoods dos quatro modelos PASS; quatro hashes E03 idênticos antes de transformar. Construção de quatro bases efêmeras, 16,356 s para geração/auditoria; X VERIFICADO no escopo estrutural, S VERIFICADO para construção, C APRESENTADO (não demonstrado nesta etapa); sem ajuste/calibração ou métricas empíricas. E04 permanece aberta por escopo da solicitação de início; revisão focalizada de encerramento local antes de iniciar E05. Referências consultadas: Jaynes cap. 8 §§8.1–8.2 e Stan User's Guide 2.40 §30.9, suficiência relativa ao modelo.
 
 ## Hashes de controle E03 — bytes ASCII, sem parte inteira, separador ou newline
 
@@ -29,9 +29,18 @@ Base regenerável e efêmera por prefixo: seis colunas inteiras (position, digit
 | 1000000 | `7806ee47461b49ef1f578e14461b2c83c09c6d7a9a914275da1d71e9cbbf7069` | 600000/200000/200000 | 999999 |
 | 10000000 | `c3d3dd4bd5d1051fd5995db983eb898ac0308189a20c46e80e5f67d5f415edf1` | 6000000/2000000/2000000 | 9999999 |
 
+## Totais estruturais E04 efetivamente verificados
+
+| N | Linhas | Alvos treino | Alvos validação | Alvos teste |
+|---:|---:|---:|---:|---:|
+| 10000 | 10000 | 5999 | 2000 | 2000 |
+| 100000 | 100000 | 59999 | 20000 | 20000 |
+| 1000000 | 1000000 | 599999 | 200000 | 200000 |
+| 10000000 | 10000000 | 5999999 | 2000000 | 2000000 |
+
 ## Próxima ação única
 
-E04 — executar e inspecionar o workflow preparado para construir em R uma base analítica regenerável, com verificação obrigatória dos quatro SHA-256 antes de qualquer transformação, posição 1..N, divisão cronológica, identidade/paridade e contexto autorizado, totais estruturais para primeira rodada, sem revelar métricas de avaliação ou calibração empírica. A geração E03 foi efêmera, não há bruto persistido; na falta de arquivo compatível, regenerar uma única vez com versões fixadas e conferir hashes. Não ajustar, calibrar ou iniciar E05/E06 automaticamente.
+E04 — revisão focalizada de encerramento da base construída e dos invariantes/limites, sem repetir geração válida. A base em memória é regenerável pelo workflow, com verificação obrigatória dos quatro SHA-256 antes de qualquer transformação, posição 1..N, divisão cronológica, identidade/paridade e contexto autorizado, totais estruturais para primeira rodada, sem revelar métricas de avaliação ou calibração empírica. A geração E03/E04 foi efêmera; nas etapas seguintes, reutilizar código/insumo compatível ou regenerar uma única vez, conferindo hashes antes de transformar. Não ajustar, calibrar ou iniciar E05/E06 automaticamente.
 
 ## Backlog delimitado
 
