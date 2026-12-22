@@ -3621,8 +3621,8 @@
           "documentacao": [
             {
               "caminho": "scripts/pi-bayesian/README.md",
-              "git_blob_sha": "7ce0bfe28760acb3bf1017bc12569b4ac1780e05",
-              "bytes": 2882
+              "git_blob_sha": "e9df77be0ac929bf08f2b3e93a7a482a35fa0234",
+              "bytes": 3173
             }
           ],
           "codigo": [],
@@ -3731,6 +3731,11 @@
           "caminho": ".github/workflows/pi-bayesian-e04.yml",
           "git_blob_sha": "18506ec2d7fcad12490a49eacfce14565a4cc93f",
           "bytes": 10889
+        },
+        "workflow_exploracao": {
+          "caminho": ".github/workflows/pi-bayesian-e05.yml",
+          "git_blob_sha": "a0798c048afde6f049488cca9c60d6939e316bcd",
+          "bytes": 5529
         }
       }
     ]

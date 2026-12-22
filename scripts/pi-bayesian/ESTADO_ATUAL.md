@@ -1,4 +1,13 @@
-# ESTADO VIGENTE — 22/12/2026
+# ESTADO VIGENTE — 22/12/2026, após E05
+
+**E00–E04 ENCERRADAS cientificamente nos escopos anteriores. E05 ENCERRADA cientificamente no recorte descritivo seguro 1–6000 (S CONCLUÍDO NO ESCOPO; X VERIFICADO; C APRESENTADO, não demonstrado). E06–E10 NÃO INICIADAS.** Escalas mais amplas não exploradas; nenhum teste final revelado. PR #93 aberto/draft, sem merge, publicação, gasto adicional, amostragem onerosa ou inferência empírica. T02.6 editorial PENDENTE.
+
+- E05: [workflow](../../.github/workflows/pi-bayesian-e05.yml), [run 51165000061](https://github.com/riscotta/bayes-stan-r/actions/runs/51165000061) SUCCESS, commit `6fda33e239b9ec785f5c5795b10f05ec9d0ad617`. Hash E03, exclusão de todos os testes finais e invariantes PASS. [CI geral 51165018820](https://github.com/riscotta/bayes-stan-r/actions/runs/51165018820) SUCCESS (3/3).
+- N=6000 marginais; 5999 pares; denominadores por identidade anterior 556,626,594,572,613,622,619,606,582,609, sem linhas vazias; paridade anterior 2964/3035. Cinco blocos de 1200, matrizes completas e limitações no DIARIO_EVIDENCIAS.md. Nenhum BF, fit, score, posterior ou calibração empírica; descrição não permite afirmar estrutura preditiva nem normalidade infinita.
+- Aprendizagem E05: proporções e condicionamento apresentados, sem resposta demonstrativa nova do responsável. E03/E04 preservadas sem reexecução.
+- **Próxima ação única:** E06 — especificação inequívoca e congelamento com controles sintéticos dos modelos M00/M01/M02-P/M02, priors, evidência, previsão e plano de validação, sem escolhas calibradas em π; nenhuma E07 nem ajuste oneroso sem gate.
+
+## Histórico preservado — encerramento E04
 
 **pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 científica ENCERRADA no escopo de construção e auditoria da base da primeira rodada (S CONCLUÍDO NO ESCOPO; X VERIFICADO; C APRESENTADO, não demonstrado).** E05–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
 

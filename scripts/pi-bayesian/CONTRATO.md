@@ -1,6 +1,6 @@
 # pi-bayesian — contrato científico vigente (22/12/2026)
 
-**ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado; E03 científica encerrada em 22/12 no escopo de integridade estrutural e posicional, com execução R verificada (DIARIO_EVIDENCIAS.md); E04 científica encerrada em 22/12/2026 no escopo de construção e auditoria estrutural da base, E05 não iniciada. Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
+**ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado; E03 científica encerrada em 22/12 no escopo de integridade estrutural e posicional, com execução R verificada (DIARIO_EVIDENCIAS.md); E04 científica encerrada em 22/12/2026 no escopo de construção e auditoria estrutural da base, E05 encerrada cientificamente somente na exploração restrita 1–6000; E06 não iniciada. Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
 
 ## Matriz viva de identificabilidade após E02
 
@@ -8,14 +8,47 @@ Base da revisão: HEAD `8aca6f248984448bdaaacfdca93be044f7003bfd`; evidências n
 
 | Eixo | Pergunta/estimando e critério | Viabilidade E02 | Estado S empírico | Evidência, dependência e próxima ação |
 |---|---|---|---|---|
-| Frequências | theta_j - 0,1; proporções do prefixo e incerteza condicional sob M01 | VIÁVEL | PREPARADO | N dígitos completos; E03 estrutura/denominadores e E04 agregação verificados; E05 exploração controlada |
-| Dependência | Delta_j, Delta_P, transições de identidade e informação mútua com pesos fixos observados; M02-P/M02 | VIÁVEL para primeira ordem como método, CONDICIONAL à cobertura de cada linha/contexto e adequação; ordens maiores condicionais | PREPARADO | N-1 pares observáveis; presença e quantidades por contexto ainda não avaliadas; E03 integridade e E04 agregação verificadas; E05 avaliar cobertura sem divulgar testes finais |
+| Frequências | theta_j - 0,1; proporções do prefixo e incerteza condicional sob M01 | VIÁVEL | PREPARADO | N dígitos completos; E03 estrutura/denominadores e E04 agregação verificados; E05 exploração restrita verificada |
+| Dependência | Delta_j, Delta_P, transições de identidade e informação mútua com pesos fixos observados; M02-P/M02 | VIÁVEL para primeira ordem como método, CONDICIONAL à cobertura de cada linha/contexto e adequação; ordens maiores condicionais | PREPARADO | N-1 pares observáveis; presença e quantidades por contexto ainda não avaliadas; E03 integridade e E04 agregação verificadas; E05 verificou cobertura apenas de 1–6000 sem divulgar testes finais |
 | Estruturas | Contrastes por fase/bloco/regime/contexto | CONDICIONAL | PREPARADO | Não inferir de tabelas agregadas de primeira ordem; E06 identificação, controles e custo por família |
 | Evidência | log BF de sequência ordenada condicional ao contexto inicial comum, com priors próprias | VIÁVEL analiticamente para M00/M01/M02-P/M02, condicionada à especificação e cobertura; outras famílias condicionais | PREPARADO | Demonstração de suficiência no diário; E06 congelar priors e comparações por simulação sintética; não substituir por likelihood multinomial de tabelas |
 | Predição | média da diferença de log-score em bits por dígito frente a M00/M01; identidade e paridade separadas | VIÁVEL sob protocolo pré-congelado, CONDICIONAL à cobertura/adequação; famílias ampliadas condicionais | PREPARADO | Sequência e posições disponíveis; manter ordem e fronteiras; E03 validar índices sem expor alvos; E06 congelar protocolo |
 | Detectabilidade | P_G(decidir/falso alarme/inconclusão) por gerador, escala e efeito; precisão Monte Carlo | CONDICIONAL | PREPARADO | Réplicas e custo ainda não executados; E06 desenho e benchmark sintético; não confundir pi com replicações independentes |
 
 Normalidade infinita, ausência universal de estrutura e causalidade: NÃO IDENTIFICÁVEL em prefixo finito. Replicação 10^8: NÃO COMPROVADO, novo gate antes de aquisição/geração e ajuste. Não autorizar processamento oneroso. O encerramento de viabilidade não congela uma especificação posterior nem resolve identificação prática, adequação ou detectabilidade; a etapa própria tratará cada condicionante.
+
+## E05 — Exploração controlada (22/12/2026)
+
+**Escopo observado:** posições 1–6000, inteiramente fora da união dos testes finais aninhados (8001–10000, 80001–100000, 800001–1000000, 8000001–10000000). Regenerado somente o prefixo 10^4 para conferir SHA E03 `7406a2be66766f832c8d1e1b66491ef7b2f366b0393d21c4684181044b507ab5` antes de transformar; apenas posições 1–6000 foram exploradas, sem usar validação/teste final. Partições 60/20/20 e modelos M00/M01/M02-P/M02 preservados. 
+
+**Execução real R:** [.github/workflows/pi-bayesian-e05.yml](../../.github/workflows/pi-bayesian-e05.yml), SHA `6fda33e239b9ec785f5c5795b10f05ec9d0ad617`, [run 51165000061](https://github.com/riscotta/bayes-stan-r/actions/runs/51165000061), job 158019835833 SUCCESS, R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, Ubuntu 24.04. SHA E03 PASS, exclusão dos testes PASS, invariantes de agregação PASS. [CI geral 51165018820](https://github.com/riscotta/bayes-stan-r/actions/runs/51165018820) SUCCESS, três jobs. Nenhum ajuste ou MCMC executado.
+
+**Marginais brutas** 0..9 (N=6000): `557,626,594,572,613,622,619,606,582,609`. **Denominadores condicionais por dígito anterior** 0..9 (N-1=5999): `556,626,594,572,613,622,619,606,582,609`; zero contextos de identidade vazios neste recorte. Paridade anterior par=2964, ímpar=3035. Tabela anterior→próximo (par/ímpar): `[[1460,1504],[1505,1530]]`. Contraste **descritivo** P(próximo par|anterior par)-P(próximo par|anterior ímpar) = 1460/2964-1505/3035 ≈ -0,0033; não é estimativa posterior de efeito ou ganho preditivo.
+
+**Contagens condicionais 10×10**, linha = dígito anterior 0..9; colunas = dígitos seguintes 0..9:
+```text
+0: 42,61,45,58,57,51,64,52,48,78
+1: 57,61,56,68,76,57,65,58,58,70
+2: 61,73,57,53,52,65,64,60,63,46
+3: 64,63,52,51,61,61,51,59,60,50
+4: 49,63,58,51,64,64,67,70,64,63
+5: 51,64,70,56,68,51,62,66,61,73
+6: 69,54,70,58,62,75,58,62,56,55
+7: 50,68,65,61,54,59,52,74,65,58
+8: 57,60,61,51,55,73,71,47,46,61
+9: 57,58,60,65,64,66,65,58,61,55
+```
+**Cinco blocos cronológicos** de 1200 posições; contagem por dígito 0..9:
+```text
+1: 112,137,123,122,107,124,108,114,124,129
+2: 101,103,128,93,136,129,135,115,125,135
+3: 110,146,106,105,119,135,120,117,116,126
+4: 124,127,123,115,123,118,131,118,110,111
+5: 110,113,114,137,128,116,125,142,107,108
+```
+Todos os somatórios reconstituem os denominadores; diferenças entre blocos são apenas **heterogeneidade descritiva**, não diagnóstico de regime ou periodicidade. Cobertura empírica não garante identificabilidade prática ou precisão dos efeitos. Frequência bruta não constitui amostra aleatória de um π infinito. Não há BF, posterior, log-score, ajuste, calibração, avaliação final, inferência de normalidade infinita ou predição verificada.
+
+**Encerramento local:** E05 S CONCLUÍDO NO ESCOPO (somente 1–6000), X VERIFICADO, C APRESENTADO sem domínio demonstrado nesta etapa. O restante dos prefixos de 10^4–10^7 não foi explorado; não se alega E05 completa de toda a escala. Revisão focalizada do cálculo, sem revisão humana independente; T02.6 PENDENTE. **Próxima ação E06:** congelar priors, likelihoods normalizadas, alternativas, plano preditivo e critérios exclusivamente com teoria e dados sintéticos, sem adaptar-se aos resultados exploratórios reais.
 
 ## E03 — integridade operacional verificada
 

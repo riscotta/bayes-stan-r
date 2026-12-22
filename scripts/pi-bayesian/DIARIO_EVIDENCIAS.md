@@ -1,5 +1,41 @@
 # Diário de evidências — índice vigente em 22/12/2026
 
+**E05 executada e encerrada somente no recorte descritivo 1–6000; ver evidência abaixo.** E00–E04 científicas preservadas; T02.6 editorial pendente.
+
+## E05 — Exploração controlada (22/12/2026)
+
+**Escopo observado:** posições 1–6000, inteiramente fora da união dos testes finais aninhados (8001–10000, 80001–100000, 800001–1000000, 8000001–10000000). Regenerado somente o prefixo 10^4 para conferir SHA E03 `7406a2be66766f832c8d1e1b66491ef7b2f366b0393d21c4684181044b507ab5` antes de transformar; apenas posições 1–6000 foram exploradas, sem usar validação/teste final. Partições 60/20/20 e modelos M00/M01/M02-P/M02 preservados. 
+
+**Execução real R:** [.github/workflows/pi-bayesian-e05.yml](../../.github/workflows/pi-bayesian-e05.yml), SHA `6fda33e239b9ec785f5c5795b10f05ec9d0ad617`, [run 51165000061](https://github.com/riscotta/bayes-stan-r/actions/runs/51165000061), job 158019835833 SUCCESS, R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, Ubuntu 24.04. SHA E03 PASS, exclusão dos testes PASS, invariantes de agregação PASS. [CI geral 51165018820](https://github.com/riscotta/bayes-stan-r/actions/runs/51165018820) SUCCESS, três jobs. Nenhum ajuste ou MCMC executado.
+
+**Marginais brutas** 0..9 (N=6000): `557,626,594,572,613,622,619,606,582,609`. **Denominadores condicionais por dígito anterior** 0..9 (N-1=5999): `556,626,594,572,613,622,619,606,582,609`; zero contextos de identidade vazios neste recorte. Paridade anterior par=2964, ímpar=3035. Tabela anterior→próximo (par/ímpar): `[[1460,1504],[1505,1530]]`. Contraste **descritivo** P(próximo par|anterior par)-P(próximo par|anterior ímpar) = 1460/2964-1505/3035 ≈ -0,0033; não é estimativa posterior de efeito ou ganho preditivo.
+
+**Contagens condicionais 10×10**, linha = dígito anterior 0..9; colunas = dígitos seguintes 0..9:
+```text
+0: 42,61,45,58,57,51,64,52,48,78
+1: 57,61,56,68,76,57,65,58,58,70
+2: 61,73,57,53,52,65,64,60,63,46
+3: 64,63,52,51,61,61,51,59,60,50
+4: 49,63,58,51,64,64,67,70,64,63
+5: 51,64,70,56,68,51,62,66,61,73
+6: 69,54,70,58,62,75,58,62,56,55
+7: 50,68,65,61,54,59,52,74,65,58
+8: 57,60,61,51,55,73,71,47,46,61
+9: 57,58,60,65,64,66,65,58,61,55
+```
+**Cinco blocos cronológicos** de 1200 posições; contagem por dígito 0..9:
+```text
+1: 112,137,123,122,107,124,108,114,124,129
+2: 101,103,128,93,136,129,135,115,125,135
+3: 110,146,106,105,119,135,120,117,116,126
+4: 124,127,123,115,123,118,131,118,110,111
+5: 110,113,114,137,128,116,125,142,107,108
+```
+Todos os somatórios reconstituem os denominadores; diferenças entre blocos são apenas **heterogeneidade descritiva**, não diagnóstico de regime ou periodicidade. Cobertura empírica não garante identificabilidade prática ou precisão dos efeitos. Frequência bruta não constitui amostra aleatória de um π infinito. Não há BF, posterior, log-score, ajuste, calibração, avaliação final, inferência de normalidade infinita ou predição verificada.
+
+**Encerramento local:** E05 S CONCLUÍDO NO ESCOPO (somente 1–6000), X VERIFICADO, C APRESENTADO sem domínio demonstrado nesta etapa. O restante dos prefixos de 10^4–10^7 não foi explorado; não se alega E05 completa de toda a escala. Revisão focalizada do cálculo, sem revisão humana independente; T02.6 PENDENTE. **Próxima ação E06:** congelar priors, likelihoods normalizadas, alternativas, plano preditivo e critérios exclusivamente com teoria e dados sintéticos, sem adaptar-se aos resultados exploratórios reais.
+
+
 E04 encerrada cientificamente em 22/12/2026 no escopo estrutural; revisão focalizada no fim deste arquivo. Recuperação educacional E00–E03 preservada; E03 verificada na execução 51153890859, job 157981280817, commit `9ef14bb7397c1cb014b71f8047fad564ead5853b`; hashes e revisão no registro cronológico final. CI geral 51153909376 SUCCESS. Parecer E02 preservado no histórico. Fonte oficial: branch study/pi-bayesian, PR #93; HEAD revisado `8aca6f248984448bdaaacfdca93be044f7003bfd`. Evidências operacionais reconsultadas nesta revisão: 51106041727, 51106725218, 51114171264, 51115075246, 51142357781; três workflows cotejados com blobs dos commits exitosos. A revisão é documental/matemática sobre saídas reais, não nova execução dos testes. Histórico integral abaixo.
 
 # Diário de evidências — 18/12/2026
