@@ -71,6 +71,7 @@ jobs:
           options(timeout=90)
           install.packages("Rmpfr", repos="https://cloud.r-project.org")
           stopifnot(requireNamespace("Rmpfr", quietly=TRUE))
+          library(Rmpfr)
           n <- 10000000L
           f <- tempfile()
           stopifnot(download.file("https://files.pilookup.com/pi/10000000.txt", f, mode="wb", quiet=TRUE)==0)
@@ -78,16 +79,17 @@ jobs:
           z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
           stopifnot(startsWith(z,"3."), nchar(z)==n+2L)
           bits <- ceiling((n+40)*log2(10))
-          p <- Rmpfr::Const("pi", prec=as.integer(bits))
           decimal_string <- function(x, digits) {
             x <- Rmpfr::mpfr(x, precBits=Rmpfr::getPrec(x))
             stopifnot(methods::is(x, "mpfr"))
-            s <- format(x, digits=digits, scientific=FALSE, trim=TRUE)
+            formatter <- methods::selectMethod("format", "mpfr")
+            s <- formatter(x, digits=digits, scientific=FALSE, trim=TRUE)
             s <- gsub("[[:space:]]", "", s)
             cat("Formatted length:", nchar(s), "prefix:", substr(s,1L,32L), "\n")
             s
           }
           stopifnot(startsWith(decimal_string(Rmpfr::Const("pi", prec=256L), 50L), "3.14159265358979323846"))
+          p <- Rmpfr::Const("pi", prec=as.integer(bits))
           s <- decimal_string(p, n+20L)
           stopifnot(startsWith(s,"3."), identical(substr(s,1L,n+2L),z))
           cat("Independent MPFR computation matches all", n, "decimal digits.\n")
