@@ -61,3 +61,21 @@ jobs:
           echo "29306a35092c7f6c1aa20df903ddb9dcd83af5995ba37630324a2e019d05e6f4  $RUNNER_TEMP/stanc" | sha256sum --check
           chmod +x "$RUNNER_TEMP/stanc"
           "$RUNNER_TEMP/stanc" --version
+      - name: Independent decimal verification with MPFR
+        shell: Rscript {0}
+        run: |
+          options(timeout=90)
+          install.packages("Rmpfr", repos="https://cloud.r-project.org")
+          n <- 10000000L
+          f <- tempfile()
+          stopifnot(download.file("https://files.pilookup.com/pi/10000000.txt", f, mode="wb", quiet=TRUE)==0)
+          stopifnot(startsWith(system2("sha256sum", f, stdout=TRUE), "46059c61a4de67d6c916fa958168789da324a03ee8a85c30e9ca292c3712eb25"))
+          z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
+          stopifnot(startsWith(z,"3."), nchar(z)==n+2L)
+          bits <- ceiling((n+40)*log2(10))
+          p <- Rmpfr::Const("pi", prec=bits)
+          s <- format(p, digits=n+20L, scientific=FALSE, trim=TRUE)
+          stopifnot(startsWith(s,"3."), identical(substr(s,1L,n+2L),z))
+          cat("Independent MPFR computation matches all", n, "decimal digits.\n")
+          print(packageVersion("Rmpfr"))
+          unlink(f)
