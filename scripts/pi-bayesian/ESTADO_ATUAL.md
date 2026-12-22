@@ -1,5 +1,37 @@
 # ESTADO VIGENTE — 22/12/2026
 
+**pi-bayesian — E00, E01, E02 científicas ENCERRADAS nos respectivos escopos; E03 científica ENCERRADA no escopo de integridade da primeira rodada (S CONCLUÍDO NO ESCOPO, X VERIFICADO; C APRESENTADO, não demonstrado). E04 liberada, NÃO INICIADA.** E04–E10 não iniciadas. Nenhuma inferência/seleção/calibração empírica.
+
+- E03: [workflow](../../.github/workflows/pi-bayesian-e03.yml), commit `9ef14bb7397c1cb014b71f8047fad564ead5853b`, [run 51153890859](https://github.com/riscotta/bayes-stan-r/actions/runs/51153890859), job 157981280817 SUCCESS; controles sintéticos/mecânicos aprovados, etapa real 15,799 s. R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, Ubuntu 24.04, runner padrão público/timeout 10 min. E02 já confrontou 10^7 dígitos em duas precisões e fonte externa; E03 não repetiu o download. Não é prova formal de exatidão.
+- CI geral do commit de execução [51153909376](https://github.com/riscotta/bayes-stan-r/actions/runs/51153909376): 3/3 jobs SUCCESS (Stan 157981339347, Python/governança 157981338649, R 157981784344); 14 testes T06.1 com casos adversariais novos, preservado corte histórico. Não é QA independente nem homologação editorial.
+- Escopo M00/M01/M02-P/M02, 10^4–10^7, partições 60/20/20, prefixos aninhados dependentes; zero par; sem seleção/calibração empírica. 10^8 e outras famílias condicionais a novo gate. E00/E01/E02 preservadas; E02 C APRESENTADO, S CONCLUÍDO NO ESCOPO, X VERIFICADO; ciência empírica por eixo S PREPARADO, X NÃO INICIADO.
+- Revisão E03: autoverificação focalizada do código, testes adversariais, invariantes e logs; sem decisão científica crítica nova. Política simplificada de 18/12 aplicada; não é revisão independente humana ou parecer editorial no SHA final. T02.6 E00–E10 continuam PENDENTE. PR #93 aberto draft, sem merge/publicação/gastos adicionais/processamento oneroso; R e Stan exclusivos para ciência.
+- Fonte operacional autogerada, sem dígitos versionados ou artefato volumoso; direitos de terceiros não homologados, não redistribuir. Próxima base deverá verificar hashes da forma canônica, não do download.
+
+## Hashes de controle E03 — bytes ASCII, sem parte inteira, separador ou newline
+
+| N | SHA-256 canônico | treino/validação/teste | posições de transição |
+|---:|---|---|---:|
+| 10000 | `7406a2be66766f832c8d1e1b66491ef7b2f366b0393d21c4684181044b507ab5` | 6000/2000/2000 | 9999 |
+| 100000 | `5ebe8007d764bce33aba7a85a0da0924e96663fbb2e0fd089b9e8cd3be482bc2` | 60000/20000/20000 | 99999 |
+| 1000000 | `7806ee47461b49ef1f578e14461b2c83c09c6d7a9a914275da1d71e9cbbf7069` | 600000/200000/200000 | 999999 |
+| 10000000 | `c3d3dd4bd5d1051fd5995db983eb898ac0308189a20c46e80e5f67d5f415edf1` | 6000000/2000000/2000000 | 9999999 |
+
+## Próxima ação única
+
+E04 — construir em R uma base analítica regenerável, com verificação obrigatória dos quatro SHA-256 antes de qualquer transformação, posição 1..N, divisão cronológica, identidade/paridade e contexto autorizado, totais estruturais para primeira rodada, sem revelar métricas de avaliação ou calibração empírica. A geração E03 foi efêmera, não há bruto persistido; na falta de arquivo compatível, regenerar uma única vez com versões fixadas e conferir hashes. Não ajustar, calibrar ou iniciar E05/E06 automaticamente.
+
+## Backlog delimitado
+
+- E04/E05/E06: contagens e linhas por contexto, denominadores e linhas vazias; tamanho N não demonstra identificação por contexto. Não revelar teste final nem usar resultados de π para seleção/calibração. E06 congelar priors, métricas, magnitude, multiplicidade e regras exclusivamente com controles sintéticos; benchmark antes de processamento ampliado.
+- E03: índices atribuídos por ordem dos bytes; teste não detecta alteração de valores preservando comprimento sem confronto com hash de referência. E04 deve comparar todos os hashes E03. Concordância E02 em duas margens e fonte externa não prova exatidão formal.
+- Proveniência: geração própria resolve a dependência operacional, não concede licença externa; ampliar literatura antes de reivindicar originalidade/publicação.
+- Recursos: runner padrão público; armazenamento/retencão faturáveis não comprovados, não utilizados. E10 reprodução integral não testada. Preservar T06.1 e demais controles históricos ao integrar código. Revisão editorial independente pendente.
+
+## Histórico — estado anterior integral, superado quanto a E03
+
+# ESTADO VIGENTE — 22/12/2026
+
 **pi-bayesian — E02 científica ENCERRADA no escopo de viabilidade da primeira rodada; E03 INICIADA, execução de integridade preparada; resultado ainda não observado.** Parecer de revisão crítica em contexto separado favorável após saneamento documental (DIARIO_EVIDENCIAS.md, base revisada `8aca6f248984448bdaaacfdca93be044f7003bfd`). Revisão por GPT-6.2 em outra conversa, sem certificação humana ou garantia de independência de modelo; compatível com a política científica simplificada aprovada pelo responsável em 18/12/2026. A avaliação final das correções documentais é autoverificação focalizada, não novo parecer independente no SHA sucessor.
 
 - E00 V8 ENCERRADA; E01 V8 ENCERRADA no escopo didático; E02 V8 ENCERRADA no escopo de viabilidade, S CONCLUÍDO NO ESCOPO, X VERIFICADO (testes operacionais de dados, R/Stan e runner, auditoria de evidência, não reprodução integral). C APRESENTADO; aprendizagem demonstrada não verificada. Ciência empírica por todos os eixos S PREPARADO, X NÃO INICIADO. E03 S PREPARADO / X PREPARADO; E04–E10 NÃO INICIADAS.

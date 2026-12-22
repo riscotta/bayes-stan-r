@@ -1,6 +1,6 @@
 # pi-bayesian — contrato científico vigente (22/12/2026)
 
-**ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado, com escopo e condicionantes abaixo. Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
+**ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado; E03 científica encerrada em 22/12 no escopo de integridade estrutural e posicional, com execução R verificada (DIARIO_EVIDENCIAS.md). Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
 
 ## Matriz viva de identificabilidade após E02
 
@@ -16,6 +16,10 @@ Base da revisão: HEAD `8aca6f248984448bdaaacfdca93be044f7003bfd`; evidências n
 | Detectabilidade | P_G(decidir/falso alarme/inconclusão) por gerador, escala e efeito; precisão Monte Carlo | CONDICIONAL | PREPARADO | Réplicas e custo ainda não executados; E06 desenho e benchmark sintético; não confundir pi com replicações independentes |
 
 Normalidade infinita, ausência universal de estrutura e causalidade: NÃO IDENTIFICÁVEL em prefixo finito. Replicação 10^8: NÃO COMPROVADO, novo gate antes de aquisição/geração e ajuste. Não autorizar processamento oneroso. O encerramento de viabilidade não congela uma especificação posterior nem resolve identificação prática, adequação ou detectabilidade; a etapa própria tratará cada condicionante.
+
+## E03 — integridade operacional verificada
+
+Preservado o contrato: sequência decimal determinística em bytes ASCII 48..57, posição j=1..N após retirar exclusivamente parte inteira 3, sem separador ou newline; zero par, repetição de valor preservada. Partições cronológicas aprovadas 60/20/20, N-1 alvos de primeira ordem (j=2..N); predecessor j−1 nas fronteiras, condicionado ao histórico autorizado, protocolos congelado/online separados. Verificação mecânica não identifica linhas, frequências, efeitos, predição ou normalidade. Hashes canônicos dos quatro prefixos em ESTADO_ATUAL.md e DIARIO_EVIDENCIAS.md, run 51153890859. E04 deverá conferir hashes antes das transformações; nenhum estimando/modelo/prior alterado.
 
 ## Histórico do contrato e decisões aprovadas (preservado; estados históricos não prevalecem sobre o início vigente)
 
