@@ -31,14 +31,15 @@ jobs:
             x <- paste(readLines(f, warn=FALSE), collapse="")
             x <- gsub("[[:space:]]", "", x)
             cat("Compact length:", nchar(x), "decimal point:", startsWith(x, "3."), "\n")
-            if (startsWith(x, "3.")) x <- substring(x, 3L)
-            else if (startsWith(x, "314159265358979323846")) x <- substring(x, 2L)
+            if (startsWith(x, "3.")) x <- substring(x, 3L, nchar(x))
+            else if (startsWith(x, "314159265358979323846")) x <- substring(x, 2L, nchar(x))
             stopifnot(grepl("^[0-9]+$", x), nchar(x) >= 1000000L, nchar(x) <= 1000001L)
             cat("Decimal coverage:", nchar(x), "\n")
             x <- substr(x, 1L, 1000000L)
             stopifnot(startsWith(x, "14159265358979323846"))
             x
           }
+          stopifnot(nchar(substring(paste0("3.", strrep("1", 1000000L)), 3L, 1000002L)) == 1000000L)
           a <- read_digits(urls[1])
           b <- read_digits(urls[2])
           stopifnot(identical(a,b))
