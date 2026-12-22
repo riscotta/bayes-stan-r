@@ -32,3 +32,21 @@ EXE: run [51114171264](https://github.com/riscotta/bayes-stan-r/actions/runs/511
 ## E02 — CmdStan operacional (2026-12-22)
 
 EXE: run [51115075246](https://github.com/riscotta/bayes-stan-r/actions/runs/51115075246), commit `76bf74b5b985094d69873302ea007aaf5b32ef7e`, sucesso integral. CmdStan 2.40.0 com hash verificado, compilação e amostragem de modelo normal padrão sem dados, 50 warmup e 50 draws finitos verificados em R 4.5.1, Ubuntu 24.04.5. Aviso esperado de adaptação curta; não demonstra convergência nem escalabilidade dos modelos científicos. Runner padrão público, teste limitado a 10 minutos. E02 permanece aberta para parecer de viabilidade por família de modelos, proveniência e revisão final. E00/E01 preservadas; sem merge ou inferência empírica.
+
+
+## E02 — Parecer de viabilidade por eixo (2026-12-22)
+
+| Eixo | Classificação | Fundamento e condição |
+|---|---|---|
+| Frequências | VIÁVEL | Prefixos 10^4–10^7 verificados; contagens suficientes para M00/M01. |
+| Dependência | VIÁVEL para primeira ordem; CONDICIONAL para ordens maiores | Transições observáveis; linhas raras e dimensão 9*10^k limitam identificação prática. |
+| Estruturas | CONDICIONAL | Fases, regimes, defasagens e contextos exigem especificação, controles e identificação em E06; não demonstrados por smoke test. |
+| Evidência | VIÁVEL para primeira rodada conjugada; CONDICIONAL para demais | Priors próprias e contexto comum; cálculo marginal analítico em R para M00/M01/M02-P/M02; métodos adicionais sujeitos a validação. |
+| Predição | VIÁVEL para primeira rodada; CONDICIONAL para demais | Protocolo cronológico congelado e sem consulta ao alvo; não equivale a previsão de dígitos desconhecidos matematicamente. |
+| Detectabilidade | CONDICIONAL | Calibração sintética e precisão Monte Carlo dependem de orçamento e benchmarks; não executadas. |
+| Normalidade infinita, causalidade, ausência universal de estrutura | NÃO IDENTIFICÁVEL | Prefixo finito não determina tais propriedades. |
+| Replicação 10^8 | NÃO COMPROVADO | Fora da cobertura testada; exige novo portão de custo e integridade. |
+
+Proveniência: unidade é dígito decimal após o separador, posição 1 a N, zero par; sequência determinística, sem desenho amostral, junções ou pesos. Fonte externa e hashes registrados acima; licença de redistribuição não confirmada. Adotar geração própria Rmpfr 1.1-3 como fonte operacional preferencial, validada no run 51114171264; não redistribuir brutos externos. Fixação de dependências e geração da base analítica em E04. Escalas aninhadas não independentes. Acesso e integridade demonstrados; nenhuma inferência empírica.
+
+Recursos: runner público padrão ubuntu-24.04, R 4.5.1, CmdStan 2.40.0, testes limitados a dez minutos; memória/disco efetivos ainda não medidos. Primeira rodada admite processamento linear em N e armazenamento de contagens de dimensão fixa (10, 20, 100 células); modelos ampliados e replicações requerem benchmark sintético antes de custo. Nenhum processamento oneroso autorizado. Parecer do executor, não revisão independente. E02 ainda aberta para inspeção de recursos e revisão conforme política aprovada.
