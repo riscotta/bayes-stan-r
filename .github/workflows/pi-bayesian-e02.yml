@@ -80,6 +80,8 @@ jobs:
           bits <- ceiling((n+40)*log2(10))
           p <- Rmpfr::Const("pi", prec=as.integer(bits))
           decimal_string <- function(x, digits) {
+            x <- Rmpfr::mpfr(x, precBits=Rmpfr::getPrec(x))
+            stopifnot(methods::is(x, "mpfr"))
             s <- format(x, digits=digits, scientific=FALSE, trim=TRUE)
             s <- gsub("[[:space:]]", "", s)
             cat("Formatted length:", nchar(s), "prefix:", substr(s,1L,32L), "\n")
