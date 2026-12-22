@@ -29,3 +29,8 @@ EXE: run [51106725218](https://github.com/riscotta/bayes-stan-r/actions/runs/511
 ## E02 — Validação independente integral aprovada (2026-12-22)
 
 EXE: run [51114171264](https://github.com/riscotta/bayes-stan-r/actions/runs/51114171264), commit `b5ed5a7a8bdf26618c07b3911dbad2cb8c37513f`, sucesso. Rmpfr 1.1-3; cálculo de floor(10^N*pi) com margens de 40 e 80 dígitos, coerção S4 para bigz; concordância exata entre ambos os cálculos e os 10^7 dígitos da fonte externa. Run 51113175362 falhou na coerção gmp::as.bigz, corrigida por methods::as. Evidência computacional, não prova formal de exatidão. Alternativa de aquisição por cálculo próprio demonstrada; licença de redistribuição externa não confirmada, arquivos brutos não redistribuídos. E02 aberta: execução CmdStan completa e revisão final pendentes. Sem inferência empírica ou merge.
+
+
+## E02 — CmdStan operacional (2026-12-22)
+
+EXE: run [51115075246](https://github.com/riscotta/bayes-stan-r/actions/runs/51115075246), commit `76bf74b5b985094d69873302ea007aaf5b32ef7e`, sucesso integral. CmdStan 2.40.0 com hash verificado, compilação e amostragem de modelo normal padrão sem dados, 50 warmup e 50 draws finitos verificados em R 4.5.1, Ubuntu 24.04.5. Aviso esperado de adaptação curta; não demonstra convergência nem escalabilidade dos modelos científicos. Runner padrão público, teste limitado a 10 minutos. E02 permanece aberta para parecer de viabilidade por família de modelos, proveniência e revisão final. E00/E01 preservadas; sem merge ou inferência empírica.
