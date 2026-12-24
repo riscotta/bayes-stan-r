@@ -1,3 +1,12 @@
+# ESTADO VIGENTE — 24/12/2026, E06 em execução
+
+E00–E05 ENCERRADAS cientificamente em seus escopos (E05 descrição 1–6000); E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação candidata), X PREPARADO (piloto sintético a executar). E07–E10 NÃO INICIADAS. T02.6 editorial PENDENTE. PR #93 draft, sem merge, gastos adicionais, publicação, ciência empírica ou exposição de testes.
+
+Quatro modelos, suporte, likelihood, priors candidatas, posterior, estimandos, evidência, protocolos e desenho de validação especificados no CONTRATO. Não congelados: priors/odds definitivas, cobertura e regra conjunta, PPC/ganho/relevância, calibração das quatro escalas e revisão crítica independente das decisões materiais. Piloto base R em dois prefixos sintéticos aninhados; não representa calibração completa. Nenhuma execução Stan nova; conjugação exata é solução principal. E05 evidências válidas preservadas.
+
+Próxima ação única: verificar execução do piloto no commit que o introduz, inspecionar CI e saídas por gerador, delimitar calibração restante/decisões materiais antes de congelar. Sem E07 automática.
+
+## Estado anterior preservado
 # ESTADO VIGENTE — 24/12/2026, após recuperação educacional E05
 
 **E00–E04 ENCERRADAS cientificamente nos escopos anteriores. E05 ENCERRADA cientificamente no recorte descritivo seguro 1–6000 (S CONCLUÍDO NO ESCOPO; X VERIFICADO; C APRESENTADO, não demonstrado). E06–E10 NÃO INICIADAS.** Escalas mais amplas não exploradas; nenhum teste final revelado. PR #93 aberto/draft, sem merge, publicação, gasto adicional, amostragem onerosa ou inferência empírica. T02.6 editorial PENDENTE.

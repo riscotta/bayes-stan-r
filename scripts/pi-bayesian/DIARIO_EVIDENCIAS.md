@@ -1,5 +1,10 @@
 # Diário de evidências — índice vigente em 24/12/2026
 
+## E06 — preparação pré-piloto
+DOC: HEAD PR #93 conferido em 840e34602dc72a41cb2eab79449dd70aa05129f1, draft aberto, branch study/pi-bayesian, blobs dos três registros idênticos ao pacote (SHA256SUMS PASS e norma V9 idêntica à fonte). Inspecionados README, CONTRIBUTING, índices scripts/tests, workflow E05, CI e controle T06.1 pós-corte. Referências Jaynes cap.20 p.602–603 eq.20.1–20.4 e Stan UG 2.40 §35.1 (predição), cap.34 (prior/PPC), capítulos 30/33. Especificação candidata no CONTRATO, teste de normalização por enumeração completa de 100 continuações de comprimento 2 e identidade de atualização online em R, nenhum processamento de pi. Workflow E06 sintético com plano, sementes, limites e B definidos antes do disparo; execução/CI novas NÃO observadas ainda. Revisão crítica focalizada própria, não revisão independente. E05 e anteriores preservadas; nenhuma E07.
+## Histórico anterior preservado
+# Diário de evidências — índice vigente em 24/12/2026
+
 **E05 executada e encerrada somente no recorte descritivo 1–6000; ver evidência abaixo.** E00–E04 científicas preservadas; T02.6 editorial pendente.
 
 ## E05 — recuperação educacional V9 (24/12/2026)

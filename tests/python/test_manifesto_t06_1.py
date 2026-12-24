@@ -347,6 +347,12 @@ def validate(manifest, tree, provenance):
                     or expected_exploration not in tree
                     or tree[expected_exploration] != exploration.get("git_blob_sha")):
                 raise ValueError("workflow de exploracao omitido ou SHA divergente")
+            pilot = study.get("workflow_piloto_sintetico", {})
+            expected_pilot = ".github/workflows/pi-bayesian-e06.yml"
+            if (pilot.get("caminho") != expected_pilot
+                    or expected_pilot not in tree
+                    or tree[expected_pilot] != pilot.get("git_blob_sha")):
+                raise ValueError("workflow de piloto sintetico omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -425,6 +431,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_base_analitica"), "workflow de base analitica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_exploracao"), "workflow de exploracao"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_exploracao"].update(git_blob_sha="0" * 40), "workflow de exploracao"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_piloto_sintetico"), "workflow de piloto sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_piloto_sintetico"].update(git_blob_sha="0" * 40), "workflow de piloto sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["registros_vivos"].pop(), "registros vivos"),
             (lambda d: d["suplemento_pos_corte"]["escopo"].update(total_estudos_atual=33), "contagens do suplemento"),
