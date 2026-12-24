@@ -353,6 +353,12 @@ def validate(manifest, tree, provenance):
                     or expected_pilot not in tree
                     or tree[expected_pilot] != pilot.get("git_blob_sha")):
                 raise ValueError("workflow de piloto sintetico omitido ou SHA divergente")
+            validation = study.get("workflow_validacao_sintetica", {})
+            expected_validation = ".github/workflows/pi-bayesian-e06-validation.yml"
+            if (validation.get("caminho") != expected_validation
+                    or expected_validation not in tree
+                    or tree[expected_validation] != validation.get("git_blob_sha")):
+                raise ValueError("workflow de validacao sintetica omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -433,6 +439,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_exploracao"].update(git_blob_sha="0" * 40), "workflow de exploracao"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_piloto_sintetico"), "workflow de piloto sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_piloto_sintetico"].update(git_blob_sha="0" * 40), "workflow de piloto sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_validacao_sintetica"), "workflow de validacao sintetica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_validacao_sintetica"].update(git_blob_sha="0" * 40), "workflow de validacao sintetica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["registros_vivos"].pop(), "registros vivos"),
             (lambda d: d["suplemento_pos_corte"]["escopo"].update(total_estudos_atual=33), "contagens do suplemento"),

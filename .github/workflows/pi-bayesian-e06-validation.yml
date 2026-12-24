@@ -1,0 +1,113 @@
+name: Pi Bayesian E06 synthetic validation checks
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e06-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  diagnostic-pilot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Small synthetic prior-predictive, SBC, PPC and scale benchmark
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1")
+          RNGkind("Mersenne-Twister","Inversion","Rejection"); set.seed(6122407)
+          start <- proc.time()[["elapsed"]]
+          budget <- function() if(proc.time()[["elapsed"]]-start>120) stop("120s cap; incomplete diagnostics")
+          # Design fixed before run: 100 prior-predictive trajectories of N=300
+          # per a/model, 200 SBC datasets per a=1,50/model, 99 posterior predictive
+          # replications for one synthetic path per scenario/model (not calibrated test).
+          # Max binomial Monte Carlo SE sqrt(.25/200) for SBC bin frequencies;
+          # PPC resolution 1/100, SE <=.05 for a fixed observed path.
+          rowid <- function(prev,G) if(G==1L) 1L else if(G==2L) prev%%2L+1L else prev+1L
+          draw <- function(alpha) {
+            z <- matrix(rgamma(length(alpha),shape=as.vector(alpha)),nrow(alpha),ncol(alpha))
+            z/rowSums(z)
+          }
+          path <- function(theta,n,first=0L) {
+            G <- nrow(theta); cum <- t(apply(theta,1,cumsum)); u <- runif(n-1L)
+            x <- integer(n); x[1L] <- first
+            if(G==1L) x[-1L] <- findInterval(u,c(0,cum[1L,]))-1L
+            else for(i in 2:n) x[i] <- sum(u[i-1L]>cum[rowid(x[i-1L],G),])
+            stopifnot(all(x>=0L & x<=9L))
+            x
+          }
+          cts <- function(x,G) {
+            g <- if(G==1L) rep.int(0L,length(x)-1L) else if(G==2L) x[-length(x)]%%2L else x[-length(x)]
+            matrix(tabulate(10L*g+x[-1L]+1L,10L*G),G,10L,byrow=TRUE)
+          }
+          stats <- function(x) {
+            n <- length(x); p <- x%%2L
+            # Conditional sequence discrepancy, phase, lag2, and block heterogeneity.
+            block <- ((seq_len(n)-1L)%/%100L)+1L
+            counts <- matrix(tabulate((block-1L)*10L+x+1L,max(block)*10L),ncol=10L,byrow=TRUE)
+            f <- counts/rowSums(counts)
+            c(marginal=max(abs(tabulate(x+1L,10L)/n-.1)),
+              same=mean(p[-1L]==p[-n]),
+              phase=abs(mean(p[seq(1L,n,2L)])-mean(p[seq(2L,n,2L)])),
+              lag2=mean(p[seq(3L,n)]==p[seq_len(n-2L)]),
+              block=max(abs(sweep(f,2L,tabulate(x+1L,10L)/n))))
+          }
+          for(G in c(1L,2L,10L)) for(a in c(.5,1,10,50)) {
+            ans <- replicate(100L,stats(path(draw(matrix(a,G,10L)),300L)))
+            q <- apply(ans,1,quantile,probs=c(.05,.5,.95))
+            cat(sprintf("PRIOR_PRED G=%d a=%g marginal_q05_q50_q95=%s same_q05_q50_q95=%s\n",G,a,paste(round(q[,1],4),collapse=","),paste(round(q[,2],4),collapse=",")))
+            budget()
+          }
+          # SBC on two scalar estimands: row 1 digit 0 and row 1 next-even probability.
+          # Exact marginal posterior draws from Beta; independent given the posterior.
+          for(G in c(1L,2L,10L)) for(a in c(1,50)) {
+            ranks <- matrix(0L,200L,2L)
+            for(b in 1:200) {
+              th <- draw(matrix(a,G,10L)); x <- path(th,300L); post <- cts(x,G)+a
+              z <- post[1L,]; even <- sum(z[seq(1,9,2)])
+              ranks[b,] <- c(sum(rbeta(99L,z[1L],sum(z[-1L]))<th[1L,1L]),
+                sum(rbeta(99L,even,sum(z)-even)<sum(th[1L,seq(1,9,2)])))
+            }
+            cat(sprintf("SBC G=%d a=%g rank_deciles_digit=%s parity=%s (expected 20 each; diagnostic)\n",G,a,paste(tabulate(ranks[,1L]%/%10L+1L,10L),collapse=","),paste(tabulate(ranks[,2L]%/%10L+1L,10L),collapse=",")))
+            budget()
+          }
+          # Four fixed a=1 synthetic case examples, not calibrated frequentist thresholds.
+          n <- 2000L
+          uniform <- sample.int(10L,n,TRUE)-1L
+          parity <- (sample.int(2L,1L)-1L+c(0L,cumsum(runif(n-1L)>.55)))%%2L
+          markov <- 2L*(sample.int(5L,n,TRUE)-1L)+parity
+          phase <- (seq_len(n)+sample.int(2L,1L))%%2L
+          periodic <- 2L*(sample.int(5L,n,TRUE)-1L)+ifelse(runif(n)<.65,phase,1L-phase)
+          regime <- sample.int(10L,n,TRUE)-1L
+          b <- ((seq_len(n)-1L)%/%100L)%%2L; f <- runif(n)<.8
+          regime[b==0L & regime==1L & f] <- 0L; regime[b==1L & regime==0L & f] <- 1L
+          scenarios <- list(uniform=uniform,markov=markov,periodic=periodic,regime=regime)
+          for(label in names(scenarios)) {
+            x <- scenarios[[label]]; G <- if(label=="uniform") 1L else 2L
+            obs <- stats(x); post <- cts(x,G)+1
+            y <- replicate(99L,stats(path(draw(post),length(x),x[1L])))
+            tail <- (1+rowSums(y>=obs))/100
+            cat(sprintf("PPC case=%s G=%d observed=%s upper_tail=%s stats=marginal,same,phase,lag2,block\n",label,G,paste(round(obs,4),collapse=","),paste(round(tail,3),collapse=",")))
+            budget()
+          }
+          # One large synthetic path per generator, each measuring prefix 10^6 and 10^7.
+          # This is a benchmark ONLY, not detectability simulation.
+          for(label in c("uniform","parity")) {
+            t <- proc.time()[["elapsed"]]; n <- 10000000L
+            if(label=="uniform") x <- sample.int(10L,n,TRUE)-1L
+            else {
+              p <- (sample.int(2L,1L)-1L+c(0L,cumsum(runif(n-1L)>.51)))%%2L
+              x <- 2L*(sample.int(5L,n,TRUE)-1L)+p
+              rm(p)
+            }
+            for(N in c(1000000L,n)) {
+              z <- cts(x[seq_len(N)],10L)
+              stopifnot(sum(z)==N-1L)
+              cat(sprintf("BENCH generator=%s N=%d elapsed_cumulative=%.3f digit_bytes=%d\n",label,N,proc.time()[["elapsed"]]-t,as.numeric(object.size(x))))
+            }
+            rm(x,z); gc(); budget()
+          }
+          cat(sprintf("E06_DIAGNOSTIC_PILOT_PASS elapsed=%.3f R=%s seed=6122407\n",proc.time()[["elapsed"]]-start,getRversion()))

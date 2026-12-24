@@ -1,10 +1,10 @@
 # ESTADO VIGENTE — 24/12/2026, E06 em execução
 
-E00–E05 ENCERRADAS cientificamente em seus escopos (E05 descrição 1–6000); E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação candidata), X PREPARADO (piloto sintético a executar). E07–E10 NÃO INICIADAS. T02.6 editorial PENDENTE. PR #93 draft, sem merge, gastos adicionais, publicação, ciência empírica ou exposição de testes.
+E00–E05 ENCERRADAS cientificamente em seus escopos (E05 descrição 1–6000); E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação candidata), X VERIFICADO no piloto sintético limitado. E07–E10 NÃO INICIADAS. T02.6 editorial PENDENTE. PR #93 draft, sem merge, gastos adicionais, publicação, ciência empírica ou exposição de testes.
 
 Quatro modelos, suporte, likelihood, priors candidatas, posterior, estimandos, evidência, protocolos e desenho de validação especificados no CONTRATO. Não congelados: priors/odds definitivas, cobertura e regra conjunta, PPC/ganho/relevância, calibração das quatro escalas e revisão crítica independente das decisões materiais. Piloto base R em dois prefixos sintéticos aninhados; não representa calibração completa. Nenhuma execução Stan nova; conjugação exata é solução principal. E05 evidências válidas preservadas.
 
-Próxima ação única: verificar execução do piloto no commit que o introduz, inspecionar CI e saídas por gerador, delimitar calibração restante/decisões materiais antes de congelar. Sem E07 automática.
+Piloto verificado: run 51597225234, commit 05d114fe7fbf5e88d23ec017dc635b4cb95453fb, CI 51597230810 3/3 SUCCESS; 200 caminhos por gerador, 20.584 s. Efeito fraco muito sensível à prior; nenhuma regra congelada. Próxima ação única: verificar teste adicional pré-especificado de prior predictive, SBC, PPC e benchmark grande (sem replicações grandes). Sem E07 automática.
 
 ## Estado anterior preservado
 # ESTADO VIGENTE — 24/12/2026, após recuperação educacional E05

@@ -1,5 +1,25 @@
 # Diário de evidências — índice vigente em 24/12/2026
 
+## E06 — piloto sintético verificado (24/12/2026)
+
+EXE: commit 05d114fe7fbf5e88d23ec017dc635b4cb95453fb, [run 51597225234](https://github.com/riscotta/bayes-stan-r/actions/runs/51597225234), job 159476853805 SUCCESS, R 4.5.1, seed 6122406, B=200 por gerador, 20.584 s, MCSE máximo .035355. Normalização de 100 continuações, equivalência de evidência/online e linha vazia PASS. Prior SD de um dígito teórica/MC (.5: .122474/.120241; 1: .090453/.091275; 10: .029851/.028940; 50: .013403/.013220); paridade (.5: .204124/.204254; 1: .150756/.153372; 10: .049752/.049054; 50: .022338/.022612). CI do commit [51597230810](https://github.com/riscotta/bayes-stan-r/actions/runs/51597230810) 3/3 SUCCESS (governança, Stan sintaxe, R). Nenhum Stan científico executado.
+
+Resultados em 10^5, 200 caminhos por gerador, robusto + = BF>=10 nas quatro priors; robusto - = BF<=.1 nas quatro; caso contrário indeciso. Ganho congelado mediano a=1 em bits/alvo identidade/paridade:
+| Gerador | Contraste | + / - / indeciso | ganho I/P |
+|---|---|---|---|
+| uniforme | M02-P/M01 | 0/200/0 | -.0000838/-.0000040 |
+| iid enviesado | M01/M00 | 200/0/0 | .0236195/.0047159 |
+| paridade +.05 | M02-P/M01 | 200/0/0 | .0070968/.0072020 |
+| paridade -.05 | M02-P/M01 | 200/0/0 | .0070511/.0071335 |
+| paridade +.01 | M02-P/M01 | 1/14/185 | .0002106/.0002589 |
+| identidade somente | M02/M02-P | 200/0/0 | .0484918/-.0000534 |
+| periódico | M02-P/M01 | 200/0/0 | .0057809/.0058315 |
+| regime | M02-P/M01 | 0/118/82 | .0000913/.0000134 |
+
+Sob uniforme, qualquer preferência por modelo de índice maior em qualquer dos seis pares/qualquer a/ambas escalas 7/200 (IC 95% binomial exato .014–.071); robusta a todos a 0/200 (.000–.018); sob IID enviesado, 0/200 falsa dependência robusta nas comparações M02-P/M01, M02/M01, M02/M02-P. Caso paridade +.01 em 10^5: detecções por a=.5,1,10,50: 1,5,64,146 de 200; em 10^4: 0,0,0,12. No caso +.05 em 10^4, 199/200 robusto; -.05 200/200. Controle periódico não pertence à família Markov homogênea; BF forte não identifica mecanismo/adequação. Champernowne determinístico, não estimativa de taxa. Não escolher prior a=50 por detecção; consenso reduz falso alarme aparente mas pode perder efeito fraco; regra robusta candidata não congelada. Logs completos no job; as taxas são condicionais aos geradores e duas escalas, não evidência sobre pi.
+
+Próximo teste pequeno (pré-especificado, sem repetir piloto válido): workflow E06-validation, R 4.5.1 seed 6122407, 100 prior-predictive trajetórias por modelo/a N=300; SBC 200 conjuntos por G=1,2,10 e a=1,50, 99 draws Beta marginais, ranks em 10 bins; PPC 99 trajetórias para um caso por gerador, N=2000, não calibração definitiva; 1 caminho por gerador uniforme/paridade em 10^7 e prefixo 10^6 para benchmark. 120s teto cálculo, 5 min job público, sem dados pi nem amostragem onerosa, sem inferência empírica. Verificar cobertura, resultados e custo antes de propor desenho definitivo.
+
 ## E06 — preparação pré-piloto
 DOC: HEAD PR #93 conferido em 840e34602dc72a41cb2eab79449dd70aa05129f1, draft aberto, branch study/pi-bayesian, blobs dos três registros idênticos ao pacote (SHA256SUMS PASS e norma V9 idêntica à fonte). Inspecionados README, CONTRIBUTING, índices scripts/tests, workflow E05, CI e controle T06.1 pós-corte. Referências Jaynes cap.20 p.602–603 eq.20.1–20.4 e Stan UG 2.40 §35.1 (predição), cap.34 (prior/PPC), capítulos 30/33. Especificação candidata no CONTRATO, teste de normalização por enumeração completa de 100 continuações de comprimento 2 e identidade de atualização online em R, nenhum processamento de pi. Workflow E06 sintético com plano, sementes, limites e B definidos antes do disparo; execução/CI novas NÃO observadas ainda. Revisão crítica focalizada própria, não revisão independente. E05 e anteriores preservadas; nenhuma E07.
 ## Histórico anterior preservado
