@@ -1,3 +1,14 @@
+# ESTADO VIGENTE — 24/12/2026, E06 em andamento
+
+**E00–E05 ENCERRADAS cientificamente nos escopos anteriores (E05 descrição 1–6000). E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação e critérios candidatos), X VERIFICADO no escopo de dois pilotos sintéticos. E06 NÃO ENCERRADA. E07–E10 NÃO INICIADAS.** T02.6 editorial PENDENTE. PR #93 draft, sem merge, gasto adicional, publicação, inferência empírica ou exposição de teste final.
+
+- E06 primeiro piloto: commit 05d114fe7fbf5e88d23ec017dc635b4cb95453fb; run 51597225234 SUCCESS, 20.584 s, CI 51597230810 3/3 SUCCESS. Normalização/identidade online exata PASS; controles sintéticos 200 caminhos por gerador 10^4/10^5. Efeito de paridade .01 em 10^5: 1/5/64/146 detecções em a=.5/1/10/50; consenso 1/200. Uniforme global qualquer prior 7/200, consenso 0/200 (IC exato até .018). Não escolher prior pela detecção nem declarar risco zero.
+- E06 verificações: commit 5cbc2fe3cc6ce60a590dcbb4c6ab1be47fa5b7b2; run 51597969964 SUCCESS, 3.879 s; CI 51597979578 3/3 SUCCESS. Prior predictive, SBC limitado, PPC casos didáticos e benchmark 10^6/10^7 verificados; PPC periódico e regime revelam inadequação em fase/lag2 e blocos, respectivamente. Benchmark unitário ~.8–1.05 s por caminho de 10^7 (vetor 40 MB, não pico RAM); calibração ampla não executada. R 4.5.1, sementes 6122406/6122407. Stan científico não executado (conjugação exata); CI sintaxe Stan representativa.
+- Não congelados: priors e odds, regra conjunta BF/relevância/PPC/cobertura, precisão e custo de calibração completa em quatro escalas, revisão crítica independente de decisão material. Sem exposição de pi. Sem avanço automático.
+
+**Próxima ação única:** responsável decidir se aprova 5% como limite de falso alarme global por gerador nulo (avaliado pelo limite superior do IC binomial de 95%, não pela estimativa pontual), mantendo curva de detectabilidade sem poder mínimo arbitrário. Só então dimensionar calibração sintética independente, custo e regras, com novo aceite se onerosa; obter revisão crítica aplicável e congelar antes de E07.
+
+## Estado anterior E06 preservado
 # ESTADO VIGENTE — 24/12/2026, E06 em execução
 
 E00–E05 ENCERRADAS cientificamente em seus escopos (E05 descrição 1–6000); E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação candidata), X VERIFICADO no piloto sintético limitado. E07–E10 NÃO INICIADAS. T02.6 editorial PENDENTE. PR #93 draft, sem merge, gastos adicionais, publicação, ciência empírica ou exposição de testes.
