@@ -1,4 +1,4 @@
-# pi-bayesian — contrato científico vigente (22/12/2026)
+# pi-bayesian — contrato científico vigente (24/12/2026)
 
 **ESTADO VIGENTE:** E00/E01 científicas encerradas em 18/12/2026; E02 científica encerrada em 22/12/2026 após revisão crítica em contexto separado; E03 científica encerrada em 22/12 no escopo de integridade estrutural e posicional, com execução R verificada (DIARIO_EVIDENCIAS.md); E04 científica encerrada em 22/12/2026 no escopo de construção e auditoria estrutural da base, E05 encerrada cientificamente somente na exploração restrita 1–6000; E06 não iniciada. Esta consolidação não altera pergunta, estimandos, modelos, escalas, priors candidatas ou protocolo aprovados. Estados editoriais T02.6 permanecem PENDENTE (ver ESTADO_ATUAL.md); não há aprovação editorial ou merge. Ciência empírica ainda não executada.
 
@@ -9,7 +9,7 @@ Base da revisão: HEAD `8aca6f248984448bdaaacfdca93be044f7003bfd`; evidências n
 | Eixo | Pergunta/estimando e critério | Viabilidade E02 | Estado S empírico | Evidência, dependência e próxima ação |
 |---|---|---|---|---|
 | Frequências | theta_j - 0,1; proporções do prefixo e incerteza condicional sob M01 | VIÁVEL | PREPARADO | N dígitos completos; E03 estrutura/denominadores e E04 agregação verificados; E05 exploração restrita verificada |
-| Dependência | Delta_j, Delta_P, transições de identidade e informação mútua com pesos fixos observados; M02-P/M02 | VIÁVEL para primeira ordem como método, CONDICIONAL à cobertura de cada linha/contexto e adequação; ordens maiores condicionais | PREPARADO | N-1 pares observáveis; presença e quantidades por contexto ainda não avaliadas; E03 integridade e E04 agregação verificadas; E05 verificou cobertura apenas de 1–6000 sem divulgar testes finais |
+| Dependência | Delta_j, Delta_P, transições de identidade e informação mútua com pesos fixos observados; M02-P/M02 | VIÁVEL para primeira ordem como método, CONDICIONAL à cobertura de cada linha/contexto e adequação; ordens maiores condicionais | PREPARADO | N-1 pares observáveis; presença e quantidades por contexto verificadas somente em 1–6000; E03 integridade e E04 agregação verificadas; demais escalas e inferência não avaliadas |
 | Estruturas | Contrastes por fase/bloco/regime/contexto | CONDICIONAL | PREPARADO | Não inferir de tabelas agregadas de primeira ordem; E06 identificação, controles e custo por família |
 | Evidência | log BF de sequência ordenada condicional ao contexto inicial comum, com priors próprias | VIÁVEL analiticamente para M00/M01/M02-P/M02, condicionada à especificação e cobertura; outras famílias condicionais | PREPARADO | Demonstração de suficiência no diário; E06 congelar priors e comparações por simulação sintética; não substituir por likelihood multinomial de tabelas |
 | Predição | média da diferença de log-score em bits por dígito frente a M00/M01; identidade e paridade separadas | VIÁVEL sob protocolo pré-congelado, CONDICIONAL à cobertura/adequação; famílias ampliadas condicionais | PREPARADO | Sequência e posições disponíveis; manter ordem e fronteiras; E03 validar índices sem expor alvos; E06 congelar protocolo |
@@ -49,6 +49,8 @@ Normalidade infinita, ausência universal de estrutura e causalidade: NÃO IDENT
 Todos os somatórios reconstituem os denominadores; diferenças entre blocos são apenas **heterogeneidade descritiva**, não diagnóstico de regime ou periodicidade. Cobertura empírica não garante identificabilidade prática ou precisão dos efeitos. Frequência bruta não constitui amostra aleatória de um π infinito. Não há BF, posterior, log-score, ajuste, calibração, avaliação final, inferência de normalidade infinita ou predição verificada.
 
 **Encerramento local:** E05 S CONCLUÍDO NO ESCOPO (somente 1–6000), X VERIFICADO, C APRESENTADO sem domínio demonstrado nesta etapa. O restante dos prefixos de 10^4–10^7 não foi explorado; não se alega E05 completa de toda a escala. Revisão focalizada do cálculo, sem revisão humana independente; T02.6 PENDENTE. **Próxima ação E06:** congelar priors, likelihoods normalizadas, alternativas, plano preditivo e critérios exclusivamente com teoria e dados sintéticos, sem adaptar-se aos resultados exploratórios reais.
+
+**Adendo V9 (24/12/2026):** recuperação educativa e revisão de evidências E05 solicitadas pelo responsável; mantido o encerramento descritivo e as decisões científicas. Sem recalibrar a partir de π, repetir geração válida ou avançar E06. A exposição reconstrói distinções entre marginais, condicionais, identificação por contexto, agregação e predição; C APRESENTADO, não demonstrado. Ver ESTADO_ATUAL e DIARIO_EVIDENCIAS.
 
 ## E03 — integridade operacional verificada
 

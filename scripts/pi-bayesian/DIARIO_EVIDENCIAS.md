@@ -1,6 +1,19 @@
-# Diário de evidências — índice vigente em 22/12/2026
+# Diário de evidências — índice vigente em 24/12/2026
 
 **E05 executada e encerrada somente no recorte descritivo 1–6000; ver evidência abaixo.** E00–E04 científicas preservadas; T02.6 editorial pendente.
+
+## E05 — recuperação educacional V9 (24/12/2026)
+
+A solicitação de reexecução aplica V9 §1.3/5.1 à etapa já encerrada: reavaliar evidências e reconstruir a aula, sem repetir geração/contagem válida nem revelar dados adicionais. Pergunta e protocolo, S/X e escopo 1–6000 preservados; E06 permanece não iniciada. Não há nova aprovação de priors, calibração, ajustes, evidência marginal ou predição.
+
+- Probabilidade epistemológica condicionada à informação: a sequência de π é determinística; M00 usa 0,1 para cada identidade sob simetria e supõe ausência de informação preditiva do histórico, não uma propriedade física de π. Uniformidade marginal não implica independência.
+- Estimandos descritivos: n_j/6000, n_ij/n_i para N−1 pares adjacentes e contraste de paridade (1460/2964 − 1505/3035 ≈ −0,0033). Identidade e paridade seguinte são alvos distintos; compensações entre dígitos podem anular contraste agregado. Heterogeneidade dos cinco blocos é observada, não evidência concluída de regime.
+- Modelos concorrentes: M00, M01 (9 parâmetros livres), M02-P (18), M02 (90); cobertura de dez contextos não implica precisão das linhas, dependência ou ganho preditivo. Uma linha vazia não traz informação direta sobre seus parâmetros. Para hipóteses homogêneas de primeira ordem, cadeia de probabilidades condicionais dá L=prod_ij(theta_ij^n_ij), suficiente pela fatoração; não adicionar coeficiente multinomial de rearranjos. Para regimes, ordens superiores e avaliação online, conservar sequência.
+- Ponte para E06, apenas simbólica: Dirichlet(alpha) com likelihood categórica agrupada produz Dirichlet(alpha+n), e a preditiva é (alpha_j+n_j)/(sum(alpha)+sum(n)); prior própria, comparação de evidência e protocolo de validação ainda a especificar/congelar exclusivamente com teoria e sintéticos. Exemplo sem ajuste empírico; distinguir posterior de proporção observada e previsão de ajuste interno. A escolha de modelo depende de suporte relativo, adequação e avaliação preditiva futura, não da maior flexibilidade.
+- Referências DOC consultadas novamente: Jaynes, Probability Theory: The Logic of Science, prefácio pp. xxiii–xxiv (fase exploratória e hipóteses), cap. 2 p. 40 eq. (2.95), cap. 8 §§8.1–8.2 pp. 243–246, em especial eq. (8.9); Stan User's Guide 2.40 §30.9 pp. 373–374 (log PMF ponderada por contagens, estatísticas suficientes). Não foi escolhido prior por máxima entropia nem aplicado Stan.
+- C APRESENTADO (recuperação em conversa, sem evidência de aprendizagem demonstrada); S CONCLUÍDO NO ESCOPO; X VERIFICADO pela execução anterior reconsultada, não reprodução nova. T02.6 PENDENTE.
+
+**EXE anterior reconsultada em 24/12:** PR #93 HEAD `0ce792eb3150c21578bc8c6b8de77c329b0fe4fe` aberto/draft; workflow E05 blob `a0798c048afde6f049488cca9c60d6939e316bcd`. Log integral do job 158019835833 recuperado, com saída E03_HASH_10000=PASS, FINAL_HOLDOUT_EXCLUSION=PASS, E05_DENOM_MARGINAL=6000, E05_DENOM_TRANSITIONS=5999, matrizes e cinco blocos iguais aos registros, EMPTY_IDENTITY_CONTEXTS=0, E05_COUNTS_INVARIANTS=PASS; nenhum novo cálculo científico executado. Run E05 51165000061 SUCCESS; CI de execução 51165018820 SUCCESS 3/3; CI do HEAD documental anterior 51165661313 SUCCESS 3/3 (governança 158022120868, Stan 158022121418, R 158022535725). Revisão focalizada, não QA independente. Classificação: auditoria de evidências e recuperação educativa; não nova reprodução integral. Sem alterar código, workflow, manifesto, README, demais estudos ou decisões. Sem merge, gasto adicional ou processamento oneroso.
 
 ## E05 — Exploração controlada (22/12/2026)
 
