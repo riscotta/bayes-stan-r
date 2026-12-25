@@ -10,4 +10,4 @@ O resultado não prova que π seja normal nem que não exista uma estrutura de o
 
 Uma lição de inferência bayesiana: posterior de um efeito, evidência entre modelos e desempenho preditivo são perguntas diferentes. Confundi-las é transformar uma observação interessante em conclusão que os dados não autorizam.
 
-Código R, protocolo e relatório: https://github.com/riscotta/bayes-stan-r/pull/93 (branch de estudo; integração final ainda sujeita à revisão).
+Código R, protocolo e relatório: https://github.com/riscotta/bayes-stan-r/tree/main/scripts/pi-bayesian (estudo integrado ao repositório; ressalvas científicas e editoriais preservadas).

@@ -11,7 +11,7 @@
 - A classificação é **editorial, provisória até QA**, baseada no catálogo e nas descrições das pastas. Dúvidas metodológicas e condições de publicação serão enfrentadas em T02.2–T02.7 e nas etapas científicas correspondentes.
 - `scripts/_setup/` é infraestrutura e **não constitui unidade de estudo**. O N/A é justificado, sem forçá-lo em uma das duas classes.
 
-## Inventário integral das 33 unidades de estudo
+## Inventário integral das 34 unidades de estudo
 
 | Pasta (identificador preservado) | Classe | Fundamento observável no catálogo/README |
 | --- | --- | --- |
@@ -35,6 +35,7 @@
 | [`missing_migrants/`](missing_migrants/README.md) | Estudo aplicado | Contagens registradas de mortes/desaparecimentos por rota-mês |
 | [`mortalidade_sp_0_74/`](mortalidade_sp_0_74/README.md) | Estudo aplicado | Mortalidade de 0–74 anos em São Paulo, 2006–2023 |
 | [`mortality/`](mortality/README.md) | Laboratório de modelos | Exemplo de Poisson hierárquico com offset e shrinkage |
+| [`pi-bayesian/`](pi-bayesian/README.md) | Estudo aplicado | Estruturas de dependência e previsão em prefixos decimais de π |
 | [`pms_servicos/`](pms_servicos/README.md) | Estudo aplicado | Indicadores da PMS e serviços em período definido |
 | [`pnadc_desocupacao/`](pnadc_desocupacao/README.md) | Estudo aplicado | Desocupação na PNAD Contínua com cortes por sexo/período |
 | [`pnadc_estudo_i/`](pnadc_estudo_i/README.md) | Estudo aplicado | Estudo multidimensional de indicadores do trabalho |
@@ -49,7 +50,7 @@
 | [`sobrevivencia_cadastral_poa/`](sobrevivencia_cadastral_poa/README.md) | Estudo aplicado | Sobrevivência cadastral de estabelecimentos em Porto Alegre |
 | [`therapeutic_touch/`](therapeutic_touch/README.md) | Laboratório de modelos | Exemplo comparativo pooled/unpooled/hierárquico e diagnóstico |
 
-**Controle de cobertura:** 33/33 pastas de estudos do catálogo `scripts/README.md` classificadas: **12 Laboratórios de modelos** e **21 Estudos aplicados**; 1 pasta de infraestrutura (`_setup/`) **N/A**. Identificadores, caminhos e nomes originais foram mantidos.
+**Controle de cobertura:** 34/34 pastas de estudos do catálogo `scripts/README.md` classificadas: **12 Laboratórios de modelos** e **22 Estudos aplicados** (33 no corte de 03/11/2026, mais pi-bayesian registrado em 22/12/2026); 1 pasta de infraestrutura (`_setup/`) **N/A**. Identificadores, caminhos e nomes originais foram mantidos.
 
 ## Limites e interfaces com tarefas seguintes
 
@@ -60,7 +61,3 @@
 5. **QA independente:** comparar a lista com a árvore `scripts/` e o catálogo, testar links/contagens e julgar especialmente a fronteira entre exemplos com dados reais e estudos aplicados. Ajustar com justificativa antes de mesclar. CI verde comprova apenas os checks nela programados.
 
 **Fontes de decisão:** [catálogo de scripts](README.md), [README principal](../README.md), READMEs de cada pasta (links acima) e [Plano de Correção v1.1](https://github.com/riscotta/bayes-stan-r) como controle externo. Não foram lidos conteúdos dos datasets prioritários de privacidade.
-
-## Registro posterior à base de 03/11/2026
-
-- [pi-bayesian](pi-bayesian/README.md) — **Estudo aplicado**, pergunta substantiva sobre estruturas de dependência e previsão de dígitos de π; registro de 22/12/2026. Cobertura atual: 34 unidades (12 laboratórios + 22 aplicados). O inventário histórico 33/33 acima permanece inalterado. Não constitui parecer independente ou homologação científica.

@@ -7,9 +7,8 @@ Portfólio de Ricardo Scotta sobre inferência e modelagem estatística em **R e
 
 **[Catálogo dos 34 estudos](scripts/STUDY_CATALOG_T08_2.md)** · [Índice de scripts e comandos](scripts/README.md) · [Relatórios e evidências](reports/README.md)
 
-O catálogo atual reúne 22 estudos aplicados e 12 laboratórios de modelos (33 unidades no corte histórico e um estudo posterior), com a [classificação por pasta](scripts/STUDY_TAXONOMY_T02_1.md) e os identificadores históricos.
+O catálogo atual reúne 22 estudos aplicados e 12 laboratórios de modelos, com a [classificação por pasta](scripts/STUDY_TAXONOMY_T02_1.md) e os identificadores históricos.
 
-**Registro posterior (22/12/2026):** [pi-bayesian — dígitos de π](scripts/pi-bayesian/README.md). O catálogo histórico de 33 unidades é preservado; cobertura atual 34 (12 laboratórios, 22 aplicados). No corte de 25/12/2026, E00–E09 encerradas nos escopos científicos e E10 consolidação final, com [parecer QA](reports/pi-bayesian/QA-E10-20261225.md) e [CI 51859663731](https://github.com/riscotta/bayes-stan-r/actions/runs/51859663731) (3/3 SUCCESS no SHA `cb6b57fbdeb6da6b47b3dedbe6b7417a5f70458f`); [relatório científico](reports/pi-bayesian/relatorio_cientifico.md), execução E07 e auditoria N2 E08 documentadas. Sem homologação editorial independente, reprodução integral, merge ou publicação final.
 
 ## Cinco estudos para começar
 
