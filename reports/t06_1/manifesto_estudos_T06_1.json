@@ -3756,6 +3756,11 @@
           "caminho": ".github/workflows/pi-bayesian-e06-qa.yml",
           "git_blob_sha": "e53c6f262a3e6d9ca5301f0c8c4d2de5855f5231",
           "bytes": 9396
+        },
+        "workflow_qa_complementar": {
+          "caminho": ".github/workflows/pi-bayesian-e06-qa-complement.yml",
+          "git_blob_sha": "c088b3e622e5e6d734d3002c744ccd6d65617835",
+          "bytes": 16047
         }
       }
     ]

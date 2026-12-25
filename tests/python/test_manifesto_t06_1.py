@@ -371,6 +371,12 @@ def validate(manifest, tree, provenance):
                     or expected_qa not in tree
                     or tree[expected_qa] != qa.get("git_blob_sha")):
                 raise ValueError("workflow de QA sintetico omitido ou SHA divergente")
+            qa_complement = study.get("workflow_qa_complementar", {})
+            expected_complement = ".github/workflows/pi-bayesian-e06-qa-complement.yml"
+            if (qa_complement.get("caminho") != expected_complement
+                    or expected_complement not in tree
+                    or tree[expected_complement] != qa_complement.get("git_blob_sha")):
+                raise ValueError("workflow de QA complementar omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -455,6 +461,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_validacao_sintetica"].update(git_blob_sha="0" * 40), "workflow de validacao sintetica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_sintetico"), "workflow de QA sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_complementar"), "workflow de QA complementar"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_complementar"].update(git_blob_sha="0" * 40), "workflow de QA complementar"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_sintetico"].update(git_blob_sha="0" * 40), "workflow de QA sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_calibracao_independente"].update(git_blob_sha="0" * 40), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),

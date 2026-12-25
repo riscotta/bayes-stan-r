@@ -1,5 +1,8 @@
 # Diário de evidências — índice vigente em 25/12/2026
 
+## Regularização complementar — pré-registro
+DOC: revisão focalizada do SHA afc73c49a4caba0c166d298cbe26486503367177 e autorização posterior; achados 02,03,04,06,07,10 tratados por workflow separado, conforme adendo do CONTRATO. Resultado ainda não observado. Não reexecutar nulos nem usar π.
+
 ## 25/12/2026 — validação focal dos nulos adicionais, QA-01
 EXE: commit 6282d2096e78eab3624de4dde26e10713c9d18c1, [run 51788074474](https://github.com/riscotta/bayes-stan-r/actions/runs/51788074474); quatro jobs de calibração completados SUCCESS, logs consultados. R 4.5.1, 80 caminhos por gerador, quatro prefixos; todos 80 indicadores globais iguais a zero, limite superior bilateral exato 0.04506403507, PASS.
 | Gerador | Job | Seed | Tempo s | M02/M02-P +/−/0 em 10^4 | 10^5–10^7 |

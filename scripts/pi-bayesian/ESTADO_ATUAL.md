@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: regularização complementar E06 pré-registrada
+
+Parecer focalizado em afc73c49a4caba0c166d298cbe26486503367177: 02/03 bloqueantes parciais; 04/06/07/10 parciais. Novo workflow complementar exclusivamente sintético, sem repetir os seis nulos (480 trajetórias), sem retuning. E06 aberta; E00–E05 preservadas, E07–E10 não iniciadas, T02.6 pendente. Resultados novos ainda não observados. Próxima ação: consultar jobs e CI, registrar evidências e limites antes de nova revisão. Sem merge, publicação ou custo adicional.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: saneamento E06 executado, revisão pendente
 
 E00–E05 preservadas; E06 aberta, E07–E10 não iniciadas, T02.6 PENDENTE. QA-01: quatro nulos condicionais aprovados, 0/80 cada, limite bilateral exato .04506403507; dois iid anteriores preservados. Commit de pré-registro 6282d2096e78eab3624de4dde26e10713c9d18c1, [run 51788074474](https://github.com/riscotta/bayes-stan-r/actions/runs/51788074474), quatro jobs de nulos SUCCESS, job checks SUCCESS na repetição focal 160104833394, logs consultados; [CI 51788079264](https://github.com/riscotta/bayes-stan-r/actions/runs/51788079264) 3/3 SUCCESS. QA-02/03/04/05/07/08/09: regras e limites especificados; QA-06: verificações adversariais R PASS; QA-10: estado e documentos atualizados. PPC de execução: caso adequado flag 6, periódico nenhuma flag, regime flags 1,2,3,5,6,8; não é validação de poder ou taxa de flags. Não retunar. A implementação e evidência de isolamento empírico são futuras; nenhum dado de pi consultado. Próxima ação: revisão independente do saneamento e elegibilidade ao congelamento; não confundir autoverificação com novo QA. Não encerrar E06 nem iniciar E07. Sem merge ou despesa adicional.
