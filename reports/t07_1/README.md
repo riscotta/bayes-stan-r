@@ -4,6 +4,10 @@
 
 **Base inspecionada:** `main` em `4716ef3eadebe1a5ad8d8ec2e7802ecceb6a7902` (16/11/2026). **Estado:** execução documental em branch, **QA anterior REPROVADO** no SHA `3930a3afddb5c9fc83997999cc04f09c4a412212` (review #5926425633); correção E07 reencaminhada para **novo QA independente no SHA corretivo**. Escopo da Etapa 07: integrar scripts históricos sem alterar os originais. **Nenhuma rotina inferencial ou dado institucional foi executado** nesta tarefa; não há novos wrappers.
 
+## Suplemento posterior — 25/12/2026
+
+A árvore atual contém 61 scripts: os 59 do corte original e os dois R de `pi-bayesian` (executor e teste). O inventário CSV acrescenta ambos, com leitura/escrita, sem alterar as 59 linhas históricas. Totais atuais: 52 leitura, 53 escrita; demais categorias permanecem iguais. A cobertura exata continua obrigatória, inclusive para novos arquivos. O teste verifica 61/61; o relato abaixo descreve o corte original.
+
 ## Cobertura e classificação
 
 O [inventário CSV](inventario_scripts_T07_1.csv) enumera **59/59 scripts executáveis** em `scripts/` com extensões `.R`, `.py` ou `.ps1`, sem excluir os dois PowerShell históricos. Os indícios são **categorias não exclusivas** extraídas por leitura estática e triagem manual:

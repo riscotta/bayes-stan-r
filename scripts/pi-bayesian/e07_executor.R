@@ -44,9 +44,15 @@ path <- function(th,first,n) {
   G <- nrow(th); y <- integer(n+1L); y[1] <- first
   stopifnot(all(is.finite(th)), all(th>=0), all(abs(rowSums(th)-1)<1e-12))
   cum <- t(apply(th,1,cumsum)); cum[,10] <- 1; u <- runif(n)
-  for(t in 2:(n+1L)) {
-    g <- if(G==1L) 1L else if(G==2L) y[t-1L]%%2L+1L else y[t-1L]+1L
-    y[t] <- sum(u[t-1L]>cum[g,])
+  # Inverse CDF for every candidate context, computed once per trajectory.
+  # left.open matches the original strict comparison u > cum, including ties.
+  next_by_context <- matrix(vapply(seq_len(G),
+    function(g) findInterval(u,cum[g,],left.open=TRUE),integer(n)),
+    nrow=n,ncol=G)
+  if(G==1L) return(c(first,next_by_context[,1L]))
+  for(t in seq_len(n)) {
+    g <- if(G==2L) y[t]%%2L+1L else y[t]+1L
+    y[t+1L] <- next_by_context[t,g]
   }
   y
 }

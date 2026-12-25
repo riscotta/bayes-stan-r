@@ -1,3 +1,11 @@
+# ESTADO VIGENTE — 25/12/2026: E07 regularização focalizada preparada
+
+**Recuperação educacional integrada E05–E07 (V10, 25/12/2026):** na conversa foram apresentados os 6000 dígitos explorados (5999 transições), frequências, matriz 10×10, paridade e heterogeneidade por bloco, os quatro modelos, priors Dirichlet, likelihood ordenada, posterior, evidência, predição cronológica e trechos efetivos de `cts`, `rows`, `pm`, `loge`, `theta_draws` e `scores` em R. Correção de transcrição didática: a linha agregada anterior par (0..9) é 278,311,291,271,290,328,324,291,277,303 (2964; 1460 alvos pares); anterior ímpar 279,314,303,301,323,294,295,315,305,306 (3035; 1505 alvos pares). A matriz original e o contraste descritivo não mudam. C APRESENTADO, não demonstrado. Nenhuma escolha empírica de modelo/prior, ajuste Stan ou análise dos testes finais.
+
+E00–E06 científicas preservadas; E07 S/X PREPARADO, sem execução empírica. Teste anterior [51808885729](https://github.com/riscotta/bayes-stan-r/actions/runs/51808885729) PASS, 29.928 s escala máxima, estimativa 149.712 s >120 s, RSS 526728 KiB; [CI 51808894502](https://github.com/riscotta/bayes-stan-r/actions/runs/51808894502) falhou no inventário T07.1 (61 vs 59). Correção focal: inventário e suplemento T07.2 preservam os originais; otimização exata da inversão da CDF com mesmos uniformes e sementes, teste de equivalência e benchmark focal a verificar. Nenhuma mudança na E06. Próxima ação: observar CI e benchmark corretivos; somente então avaliar viabilidade de executor empírico fechado. Sem merge/gasto adicional; E08–E10 não iniciadas; T02.6 PENDENTE.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: E07 executor preparado, verificação sintética solicitada
 
 E00–E06 cientificamente encerradas no escopo; D06-02 inalterada. CI documental 51806999414 observada SUCCESS (3/3 jobs). E07 C APRESENTADO, S PREPARADO, X PREPARADO (executor R, teste/benchmark ainda não verificados). Sem exposição de π ou reprodução empírica. Próxima ação: consultar execução sintética única e custo antes de autorizar tecnicamente o caminho fechado para π. E08–E10 não iniciadas; T02.6 PENDENTE; PR #93 draft, sem merge/gasto adicional/publicação.

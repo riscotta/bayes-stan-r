@@ -2,6 +2,10 @@
 
 **ESTADO VIGENTE:** E00–E06 cientificamente encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada e verificações sintéticas no escopo revisado). E07 aberta para implementação e verificação; execução empírica não iniciada. E08–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
 
+**Recuperação educacional integrada E05–E07 (V10, 25/12/2026):** na conversa foram apresentados os 6000 dígitos explorados (5999 transições), frequências, matriz 10×10, paridade e heterogeneidade por bloco, os quatro modelos, priors Dirichlet, likelihood ordenada, posterior, evidência, predição cronológica e trechos efetivos de `cts`, `rows`, `pm`, `loge`, `theta_draws` e `scores` em R. Correção de transcrição didática: a linha agregada anterior par (0..9) é 278,311,291,271,290,328,324,291,277,303 (2964; 1460 alvos pares); anterior ímpar 279,314,303,301,323,294,295,315,305,306 (3035; 1505 alvos pares). A matriz original e o contraste descritivo não mudam. C APRESENTADO, não demonstrado. Nenhuma escolha empírica de modelo/prior, ajuste Stan ou análise dos testes finais.
+
+Regularização operacional sem alteração do congelamento D06-02: implementar inversão exata CDF por contexto com teste de equivalência de trajetória e estado RNG; manter teto 120 s, quatro escalas, PPC, sementes, decisões e isolamento. Resultado corretivo pendente de evidência. Não executar π antes de verificar custo/isolamento.
+
 ## E07 — implementação e pré-verificação (25/12/2026)
 
 Executor conjugado R 4.5.1 implementado a partir dos kernels E06, grades e critérios imutáveis. O teste focal compara scores congelado/online dos dois alvos com loop direto, testa futuro, fronteiras, conjunção, publicação atômica e execução sintética de uma escala 10^7 (todas as priors, modelos, splits, PPC e estimandos), com medição de tempo e memória. Nenhuma repetição dos 480 nulos. Execução empírica somente após inspeção da evidência e viabilidade; código não acessa π neste commit. E08 não iniciada. Não mudar critérios.

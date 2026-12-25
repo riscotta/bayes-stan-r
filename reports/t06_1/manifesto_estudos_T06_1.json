@@ -3628,13 +3628,13 @@
           "codigo": [
             {
               "caminho": "scripts/pi-bayesian/e07_executor.R",
-              "git_blob_sha": "1ad61da4907f6a7795d9d7c53220f060cd79586e",
-              "bytes": 11442
+              "git_blob_sha": "8e1245f18d209a8609cdf49551184886c996572e",
+              "bytes": 11760
             },
             {
               "caminho": "scripts/pi-bayesian/e07_test.R",
-              "git_blob_sha": "ca377859a3d56df03e3ad8ebdde92949a318d7b4",
-              "bytes": 3946
+              "git_blob_sha": "944fbc8d641553f7716a464ba8d34fb0ba63adf5",
+              "bytes": 4772
             }
           ],
           "relatorios_versionados": [],

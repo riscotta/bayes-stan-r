@@ -55,6 +55,28 @@ stopifnot(pair_results(e,cov,flags,pred)[[1]]$joint)
 flags[1,1,1] <- TRUE
 stopifnot(!pair_results(e,cov,flags,pred)[[1]]$joint)
 cat("E07_SCORE_POSTERIOR_INDEX_ATOMIC_GATES=PASS\n")
+# Exact path equivalence to the former scalar inverse CDF with fixed RNG.
+scalar_path <- function(th,first,n) {
+  G <- nrow(th); y <- integer(n+1L); y[1] <- first
+  cum <- t(apply(th,1,cumsum)); cum[,10] <- 1; u <- runif(n)
+  for(t in 2:(n+1L)) {
+    g <- if(G==1L) 1L else if(G==2L) y[t-1L]%%2L+1L else y[t-1L]+1L
+    y[t] <- sum(u[t-1L]>cum[g,])
+  }
+  y
+}
+for(G in c(1L,2L,10L)) for(a in aa) {
+  set.seed(6150003L)
+  th <- draw(matrix(1L,G,10L),a)
+  set.seed(6150004L); ref <- scalar_path(th,0L,2000L); rng <- .Random.seed
+  set.seed(6150004L); got <- path(th,0L,2000L)
+  stopifnot(identical(ref,got),identical(rng,.Random.seed))
+}
+v <- c(0,.1,.1,.2,1)
+u <- c(0,.05,.1,.15,.2,1)
+stopifnot(identical(findInterval(u,v,left.open=TRUE),
+  vapply(u,function(x) sum(x>v),integer(1))))
+cat("E07_PATH_EXACT_RNG_EQUIVALENCE=PASS\n")
 # One representative full-scale synthetic run, not four cohorts of calibration.
 # Exact production routines: full 10^7 size, all models/priors, 3 posterior
 # splits, 399 PPC replicates, both predictive protocols, 10 subblocks.

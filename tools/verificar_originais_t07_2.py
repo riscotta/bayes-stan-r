@@ -13,6 +13,8 @@ from pathlib import Path, PurePosixPath
 BASE_SHA = "c0fab905ed1bd3ca61926885ca1eed32f8470269"
 MANIFEST = "reports/t07_2/manifesto_codigos_originais_sha256.csv"
 HEADER = ["path", "sha256", "bytes", "git_blob_sha1"]
+SUPPLEMENT = "reports/t07_2/suplemento_pi_bayesian.csv"
+SUPPLEMENT_PATHS = {"scripts/pi-bayesian/e07_executor.R", "scripts/pi-bayesian/e07_test.R"}
 EXTENSIONS = {".R", ".py", ".ps1", ".stan"}
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 HEX40 = re.compile(r"[0-9a-f]{40}\Z")
@@ -80,6 +82,13 @@ def observed_files(root: Path) -> dict[str, Path]:
 
 def verify_tree(root: Path, manifest: dict[str, tuple[str, int, str]]) -> None:
     actual = observed_files(root)
+    # Preserve the pinned historical manifest; check the post-cut additions separately.
+    supplemental_file = root / SUPPLEMENT
+    if supplemental_file.exists():
+        supplemental = load_manifest(supplemental_file)
+        if set(supplemental) != SUPPLEMENT_PATHS or set(manifest) & set(supplemental):
+            raise IntegrityError("escopo invalido do suplemento pi-bayesian")
+        manifest = {**manifest, **supplemental}
     missing, added = sorted(manifest.keys() - actual.keys()), sorted(actual.keys() - manifest.keys())
     errors = [f"original removido: {p}" for p in missing]
     errors += [f"codigo novo fora do manifesto: {p}" for p in added]
