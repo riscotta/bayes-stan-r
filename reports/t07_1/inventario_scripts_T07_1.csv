@@ -32,6 +32,8 @@
 "scripts/mortalidade_sp_0_74/mortalidade_sp_0_74.R","LEITURA,ESCRITA","41","file.copy(...,overwrite=TRUE) pode substituir copias em outputs/tables; risco condicional; sem execucao"
 "scripts/mortalidade_sp_0_74/reproduzir_E10.R","LEITURA,ESCRITA,SHELL","18","system2 Rscript e modo completo potencialmente oneroso"
 "scripts/mortality/mortality_poisson_offset_cmdstanr_v2.R","LEITURA,ESCRITA","155","Excel externo e tempdir"
+"scripts/pi-bayesian/e07_executor.R","LEITURA,ESCRITA","256","saveRDS em temporario e file.rename para resultado atomico; testa existencia e nao sobrescreve destino declarado"
+"scripts/pi-bayesian/e07_test.R","LEITURA,ESCRITA","45","source do executor; readRDS, arquivo temporario e unlink no teste sintetico; sem dados reais"
 "scripts/pms_servicos/pms_servicos_rstan.R","LEITURA,ESCRITA,AMBIENTE","105","install.packages(pkg) condicional altera biblioteca R mesmo sem exportacao; sem execucao"
 "scripts/pnadc_desocupacao/pnadc_desocupacao_rstan.R","LEITURA,ESCRITA,AMBIENTE","121","install.packages(pkg) condicional altera biblioteca R mesmo sem exportacao; sem execucao"
 "scripts/pnadc_estudo_i/auditar_e10.py","LEITURA","15","auditoria E10 sem remodular ajuste"

@@ -156,3 +156,7 @@ A página do [dataset Morrill et al., 2022](https://datadryad.org/dataset/doi%3A
 - O [diretório ICRC do Missing Migrants Project](https://missingpersons.icrc.org/directory/iom-missing-migrants-project) menciona CC BY 4.0 para dados MMP, mas esta referência **secundária** não confirma a versão exata do CSV republicado nem substitui a verificação dos termos primários da IOM.
 
 **Os registros `review_required` permanecem pendentes.** A inspeção de nomes de colunas em alguns CSVs não é análise de anonimização nem verificação de direitos autorais; o conteúdo do ZIP ISUS/SIA e da planilha de mortalidade não foi examinado integralmente nesta etapa.
+
+## Registro posterior — pi-bayesian (22/12/2026)
+
+O CSV registra `pi_bayesian_angio`, `pi_bayesian_pilookup` (duas escalas) e `pi_bayesian_generated` no escopo `data/raw/pi-bayesian/`. Angio e PiLookup: `not_identified`, somente confronto de integridade; não redistribuir. Geração matemática própria em R/MPFR: `self_generated`, distinta de licença do software; as três entradas são `not_versioned`, sem dados brutos no Git. Links, hashes e limites constam do CSV e do [diário](../scripts/pi-bayesian/DIARIO_EVIDENCIAS.md). Não há homologação de licença de terceiros.

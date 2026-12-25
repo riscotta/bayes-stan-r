@@ -4,7 +4,7 @@ Esta pasta **não é apenas um placeholder**. Contém relatórios científicos p
 
 ## Guias de leitura do estado comprovado
 
-- [T06.1 — manifesto e integridade documental](t06_1/README.md): inventário N1 dos 33 estudos, sem certificar licenças ou resultados.
+- [T06.1 — manifesto e integridade documental](t06_1/README.md): inventário N1 de 33 estudos no corte histórico, com suplemento posterior pi-bayesian (34 estudos ao todo), sem certificar licenças ou resultados.
 - [T06.2 — cinco estados independentes](t06_2/README.md): integridade, síntese, pipeline, inferência e validação científica; o corte original documentou duas auditorias N2.
 - [T06.3 — modos operacionais](t06_3/README.md): auditoria rápida, reexecução do modelo e reprodução desde fontes são processos distintos.
 - [T06.4 — custódia de resultados](t06_4/README.md): preservar produtos históricos e separar novas saídas.
@@ -25,3 +25,5 @@ Os relatórios [Cães F5](caes_raca_f5/relatorio_cientifico.md), [mortalidade SP
 **Governança (26/11/2026):** [issue #14 P0](https://github.com/riscotta/bayes-stan-r/issues/14) fechada no [escopo documental da decisão de proveniência](../data/DATA_PROVENANCE_DECISIONS.md), sem homologação geral das licenças, sem resolver automaticamente alertas semânticos ou autorizar release. As issues [#15](https://github.com/riscotta/bayes-stan-r/issues/15) (Stan e diagnóstico científico) e [#16](https://github.com/riscotta/bayes-stan-r/issues/16) (governança) seguem abertas. Código MIT não licencia automaticamente dados de terceiros. Não foram realizados nesta atualização de README novos ajustes, downloads institucionais ou verificações de permissões.
 
 Fontes de novos relatórios podem usar [modelo Quarto — não é resultado de estudo](template/template.qmd); saídas HTML/PDF regeneráveis devem ir a caminhos ignorados pelo Git, sem substituir documentos históricos.
+
+**Estudo posterior ao corte histórico:** [pi-bayesian](pi-bayesian/relatorio_cientifico.md) — E10 consolidação final com [parecer QA](pi-bayesian/QA-E10-20261225.md) incorporado e [CI 51859663731](https://github.com/riscotta/bayes-stan-r/actions/runs/51859663731) (3/3 SUCCESS no SHA `cb6b57fbdeb6da6b47b3dedbe6b7417a5f70458f`), relatório científico, [fonte Quarto](pi-bayesian/relatorio_cientifico.qmd), [resumo RDS](pi-bayesian/e07-summary.rds), [T02.6](pi-bayesian/estados_e00_e10.md), [post](pi-bayesian/post_linkedin.md) e [artigo](pi-bayesian/artigo_linkedin.md). Execução E07 e síntese N2 verificada em E08, sem reprodução integral nem publicação externa. A cobertura histórica de 33 adendos permanece inalterada.

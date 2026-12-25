@@ -1,0 +1,37 @@
+name: Pi Bayesian E02 Stan smoke
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e02-stan.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Download pinned CmdStan
+        run: |
+          curl -fL --max-time 90 https://github.com/stan-dev/cmdstan/releases/download/v2.40.0/cmdstan-2.40.0.tar.gz -o "$RUNNER_TEMP/cmdstan.tar.gz"
+          echo "26d21c9737b35728e926f9b7a5d7362b38dc23e2e7d5e166c890e1fa74dac90c  $RUNNER_TEMP/cmdstan.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/cmdstan.tar.gz" -C "$RUNNER_TEMP"
+      - name: Compile minimal synthetic model
+        run: |
+          cd "$RUNNER_TEMP/cmdstan-2.40.0"
+          printf '%s\n' 'parameters { real theta; } model { theta ~ normal(0, 1); }' > e02_smoke.stan
+          make -j2 e02_smoke
+      - name: Execute sampler and verify output in R
+        shell: Rscript {0}
+        run: |
+          exe <- file.path(Sys.getenv("RUNNER_TEMP"), "cmdstan-2.40.0", "e02_smoke")
+          f <- tempfile(fileext=".csv")
+          status <- system2(exe, c("sample", "num_warmup=50", "num_samples=50", "random", "seed=20261222", "output", paste0("file=",f), "refresh=0"))
+          stopifnot(status==0L, file.exists(f))
+          d <- read.csv(f, comment.char="#", check.names=FALSE)
+          stopifnot(nrow(d)==50L, all(is.finite(d$theta)), all(is.finite(d$lp__)))
+          cat("CmdStan synthetic execution verified:", nrow(d), "finite draws; no empirical data.\n")
+          print(sessionInfo())

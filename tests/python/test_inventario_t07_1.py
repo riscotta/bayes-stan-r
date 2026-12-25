@@ -9,6 +9,8 @@ CSV = ROOT / "reports/t07_1/inventario_scripts_T07_1.csv"
 EXT = {".r", ".py", ".ps1"}
 TAGS = {"LEITURA", "ESCRITA", "SHELL", "LEGADO", "ABSOLUTO", "AMBIENTE", "SEM_SINAL_REGEX"}
 IMPORTANT = {
+    "scripts/pi-bayesian/e07_executor.R": "ESCRITA",
+    "scripts/pi-bayesian/e07_test.R": "ESCRITA",
     "scripts/isus_sia/mc_isus_sia.R": "ABSOLUTO",
     "scripts/caes_raca_f5/caes_raca_f5_cmdstanr.R": "SHELL",
     "scripts/_setup/init_renv.R": "AMBIENTE",
@@ -134,9 +136,9 @@ class TestInventarioT071(unittest.TestCase):
         )
         cls.rows = load_rows()
 
-    def test_59_scripts_cobertos_e_nenhum_faltante(self):
-        self.assertEqual(len(self.paths), 59)
-        self.assertEqual(len(self.rows), 59)
+    def test_61_scripts_cobertos_e_nenhum_faltante(self):
+        self.assertEqual(len(self.paths), 61)
+        self.assertEqual(len(self.rows), 61)
         self.assertEqual(validate(self.rows, self.paths), [])
 
     def test_documentacao_e_riscos_prioritarios(self):
@@ -218,7 +220,7 @@ class TestInventarioT071(unittest.TestCase):
         ), errors)
         self.assertEqual(sum(
             "ESCRITA" in r["indicios_lexicais"].split(",") for r in self.rows
-        ), 51)
+        ), 53)
 
     def test_strict_lines_e_risco_de_sobrescrita(self):
         from copy import deepcopy

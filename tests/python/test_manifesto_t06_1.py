@@ -94,6 +94,16 @@ EXPECTED_DATASET_LINKS = {
         "therapeutic_touch"
     ]
 }
+# Registro posterior explícito, não derivado do manifesto sob teste.
+EXPECTED_POST_CUT_LINKS = {
+    "pi-bayesian": ["pi_bayesian_angio", "pi_bayesian_pilookup", "pi_bayesian_generated"]
+}
+EXPECTED_POST_CUT_BASE = "9b287e316008e3daf513deaed2bbc6b5874a08db"
+EXPECTED_POST_CUT_WORKFLOWS = {
+    ".github/workflows/pi-bayesian-e02.yml",
+    ".github/workflows/pi-bayesian-e02-stan.yml",
+    ".github/workflows/pi-bayesian-e02-resources.yml",
+}
 EXPECTED_README_SEEDS = {
     "censo_escolar_tempo_integral": 42,
     "consumer_shopping_trends_beta": 20260410,
@@ -155,6 +165,16 @@ def validate(manifest, tree, provenance):
     studies = manifest.get("estudos", [])
     if len(studies) != 33 or len({s["id"] for s in studies}) != 33:
         raise ValueError("cobertura de 33 estudos")
+    historical = studies
+    supplement = manifest.get("suplemento_pos_corte", {})
+    later = supplement.get("estudos", [])
+    if (supplement.get("data_registro") != "2026-12-22"
+            or supplement.get("base_git_commit") != EXPECTED_POST_CUT_BASE
+            or len(later) != len(EXPECTED_POST_CUT_LINKS)
+            or {s["id"] for s in later} != set(EXPECTED_POST_CUT_LINKS)
+            or {s["id"] for s in historical} & set(EXPECTED_POST_CUT_LINKS)):
+        raise ValueError("registro posterior omitido, duplicado ou inconsistente")
+    studies = historical + later
     expected = {
         p.split("/")[1] for p in tree
         if re.fullmatch(r"scripts/[^/]+/README\.md", p) and p != "scripts/_setup/README.md"
@@ -163,13 +183,13 @@ def validate(manifest, tree, provenance):
         raise ValueError("unidades omitidas ou inventadas")
     for study in studies:
         ident = study["id"]
-        if not re.fullmatch(r"[a-z0-9_]+", ident):
+        if not re.fullmatch(r"[a-z0-9_]+(?:-[a-z0-9_]+)*", ident):
             raise ValueError("id")
         if study["licenca_e_permissoes"]["estado"] != "PENDENTE_DE_HOMOLOGACAO":
             raise ValueError("homologação indevida")
         if study["estado_reproducao"] != "NAO_CERTIFICADO_PELA_T06_1":
             raise ValueError("falso PASS reprodução")
-        if study["versao"]["git_commit_de_referencia"] != manifest["base_git_commit"]:
+        if study["versao"]["git_commit_de_referencia"] != (EXPECTED_POST_CUT_BASE if ident in EXPECTED_POST_CUT_LINKS else manifest["base_git_commit"]):
             raise ValueError("versão inconsistente")
         if study["seed"]["estado"] == "PENDENTE_DE_VERIFICACAO" and study["seed"]["valor"] is not None:
             raise ValueError("seed não documentada")
@@ -212,19 +232,33 @@ def validate(manifest, tree, provenance):
     # Confronto independente: contrato curado de vínculos, CSV e READMEs públicos.
     actual_links = {s["id"]: [e["dataset_id"] for e in s["entradas"]]
                     for s in studies if s["entradas"]}
-    if actual_links != EXPECTED_DATASET_LINKS:
+    if actual_links != {**EXPECTED_DATASET_LINKS, **EXPECTED_POST_CUT_LINKS}:
         raise ValueError("vínculo obrigatório ausente, duplicado ou atribuído ao estudo errado")
-    if set(provenance) != {dataset for links in EXPECTED_DATASET_LINKS.values()
-                          for dataset in links}:
+    historical_ids = {dataset for links in EXPECTED_DATASET_LINKS.values() for dataset in links}
+    later_ids = {dataset for links in EXPECTED_POST_CUT_LINKS.values() for dataset in links}
+    if set(provenance) != historical_ids | later_ids:
         raise ValueError("dataset do catálogo sem cobertura ou dataset não catalogado no contrato")
-    if manifest.get("escopo", {}).get("total_registros_proveniencia") != len(provenance):
+    if manifest.get("escopo", {}).get("total_registros_proveniencia") != len(historical_ids):
         raise ValueError("contagem de catálogo divergente")
     if manifest["escopo"].get("total_vinculos_catalogo_por_estudo") != sum(
             map(len, EXPECTED_DATASET_LINKS.values())):
         raise ValueError("contagem de vínculos divergente")
     if manifest["escopo"].get("total_seeds_documentadas_em_readmes") != len(EXPECTED_README_SEEDS):
         raise ValueError("contagem de seeds divergente")
+    expected_supplement = {
+        "total_estudos": len(later),
+        "total_registros_proveniencia_novos": len(later_ids - historical_ids),
+        "total_vinculos_catalogo_por_estudo": sum(map(len, EXPECTED_POST_CUT_LINKS.values())),
+        "total_seeds_documentadas_em_readmes": 0,
+        "total_placeholders_de_saida": 0,
+        "total_estudos_atual": len(studies),
+        "total_registros_proveniencia_atual": len(provenance),
+        "total_vinculos_catalogo_atual": sum(map(len, actual_links.values())),
+    }
+    if supplement.get("escopo") != expected_supplement:
+        raise ValueError("contagens do suplemento divergentes")
     n_placeholders = 0
+    later_placeholders = 0
     for study in studies:
         ident = study["id"]
         readme = _readme(ident)
@@ -281,7 +315,108 @@ def validate(manifest, tree, provenance):
         keeps = files.get("placeholders_diretorio_versionados")
         if not isinstance(keeps, list):
             raise ValueError("placeholders não classificados: " + ident)
-        n_placeholders += len(keeps)
+        if ident in EXPECTED_POST_CUT_LINKS:
+            later_placeholders += len(keeps)
+            if study["classificacao_editorial"] != "Estudo aplicado":
+                raise ValueError("classe posterior incorreta")
+            expected_records = {f"scripts/{ident}/{name}.md" for name in
+                                ("CONTRATO", "ESTADO_ATUAL", "DIARIO_EVIDENCIAS")}
+            records = study.get("registros_vivos", [])
+            if set(records) != expected_records or len(records) != len(expected_records) or not expected_records <= set(tree):
+                raise ValueError("registros vivos incompletos")
+            workflows = study.get("workflows_viabilidade", [])
+            if (len(workflows) != len(EXPECTED_POST_CUT_WORKFLOWS)
+                    or {entry["caminho"] for entry in workflows} != EXPECTED_POST_CUT_WORKFLOWS
+                    or any(tree.get(entry["caminho"]) != entry["git_blob_sha"] for entry in workflows)):
+                raise ValueError("workflows de viabilidade omitidos ou SHA divergente")
+            integrity = study.get("workflow_integridade", {})
+            expected_integrity = ".github/workflows/pi-bayesian-e03.yml"
+            if (integrity.get("caminho") != expected_integrity
+                    or expected_integrity not in tree
+                    or tree[expected_integrity] != integrity.get("git_blob_sha")):
+                raise ValueError("workflow de integridade omitido ou SHA divergente")
+            analytic = study.get("workflow_base_analitica", {})
+            expected_analytic = ".github/workflows/pi-bayesian-e04.yml"
+            if (analytic.get("caminho") != expected_analytic
+                    or expected_analytic not in tree
+                    or tree[expected_analytic] != analytic.get("git_blob_sha")):
+                raise ValueError("workflow de base analitica omitido ou SHA divergente")
+            exploration = study.get("workflow_exploracao", {})
+            expected_exploration = ".github/workflows/pi-bayesian-e05.yml"
+            if (exploration.get("caminho") != expected_exploration
+                    or expected_exploration not in tree
+                    or tree[expected_exploration] != exploration.get("git_blob_sha")):
+                raise ValueError("workflow de exploracao omitido ou SHA divergente")
+            pilot = study.get("workflow_piloto_sintetico", {})
+            expected_pilot = ".github/workflows/pi-bayesian-e06.yml"
+            if (pilot.get("caminho") != expected_pilot
+                    or expected_pilot not in tree
+                    or tree[expected_pilot] != pilot.get("git_blob_sha")):
+                raise ValueError("workflow de piloto sintetico omitido ou SHA divergente")
+            validation = study.get("workflow_validacao_sintetica", {})
+            expected_validation = ".github/workflows/pi-bayesian-e06-validation.yml"
+            if (validation.get("caminho") != expected_validation
+                    or expected_validation not in tree
+                    or tree[expected_validation] != validation.get("git_blob_sha")):
+                raise ValueError("workflow de validacao sintetica omitido ou SHA divergente")
+            calibration = study.get("workflow_calibracao_independente", {})
+            expected_calibration = ".github/workflows/pi-bayesian-e06-calibration.yml"
+            if (calibration.get("caminho") != expected_calibration
+                    or expected_calibration not in tree
+                    or tree[expected_calibration] != calibration.get("git_blob_sha")):
+                raise ValueError("workflow de calibracao independente omitido ou SHA divergente")
+            qa = study.get("workflow_qa_sintetico", {})
+            expected_qa = ".github/workflows/pi-bayesian-e06-qa.yml"
+            if (qa.get("caminho") != expected_qa
+                    or expected_qa not in tree
+                    or tree[expected_qa] != qa.get("git_blob_sha")):
+                raise ValueError("workflow de QA sintetico omitido ou SHA divergente")
+            qa_complement = study.get("workflow_qa_complementar", {})
+            expected_complement = ".github/workflows/pi-bayesian-e06-qa-complement.yml"
+            if (qa_complement.get("caminho") != expected_complement
+                    or expected_complement not in tree
+                    or tree[expected_complement] != qa_complement.get("git_blob_sha")):
+                raise ValueError("workflow de QA complementar omitido ou SHA divergente")
+            e07 = study.get("workflow_executor_e07", {})
+            expected_e07 = ".github/workflows/pi-bayesian-e07-check.yml"
+            if (e07.get("caminho") != expected_e07
+                    or expected_e07 not in tree
+                    or tree[expected_e07] != e07.get("git_blob_sha")):
+                raise ValueError("workflow de executor E07 omitido ou SHA divergente")
+            empirical = study.get("workflow_empirico_e07", {})
+            expected_empirical = ".github/workflows/pi-bayesian-e07-empirical.yml"
+            if (empirical.get("caminho") != expected_empirical
+                    or expected_empirical not in tree
+                    or tree[expected_empirical] != empirical.get("git_blob_sha")):
+                raise ValueError("workflow empirico E07 omitido ou SHA divergente")
+            e08 = study.get("workflow_diagnostico_e08", {})
+            expected_e08 = ".github/workflows/pi-bayesian-e08-summary.yml"
+            if (e08.get("caminho") != expected_e08
+                    or expected_e08 not in tree
+                    or tree[expected_e08] != e08.get("git_blob_sha")):
+                raise ValueError("workflow de diagnostico E08 omitido ou SHA divergente")
+            if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
+                raise ValueError("bruto de pi versionado sem autorização")
+            for entry in study["entradas"]:
+                source = provenance[entry["dataset_id"]]
+                expected_fields = {
+                    "fonte_declarada": source["source_name"],
+                    "origem_url": source["source_url"],
+                    "prioridade_revisao": source["review_priority"],
+                    "observacao": source["notes"],
+                    "versioned_declarado": False,
+                    "arquivos_git": [],
+                    "documento": "data/DATA_PROVENANCE.csv",
+                }
+                if (source["versioned"] != "no" or source["redistribution_status"] != "not_versioned"
+                        or source["license_status"] != ("self_generated" if entry["dataset_id"] == "pi_bayesian_generated" else "not_identified")
+                        or any(entry.get(k) != v for k, v in expected_fields.items())
+                        or entry["dataset_id"] not in readme):
+                    raise ValueError("proveniência posterior incoerente")
+            if study["comandos_documentados"]:
+                raise ValueError("comando empírico posterior não demonstrado")
+        else:
+            n_placeholders += len(keeps)
         for item in keeps:
             path = item["caminho"]
             if not path.startswith("outputs/" + ident + "/") or not path.endswith("/.gitkeep"):
@@ -310,6 +445,8 @@ def validate(manifest, tree, provenance):
                 raise ValueError("cobertura de arquivos incompleta: " + ident + "/" + category)
     if n_placeholders != manifest["escopo"].get("total_placeholders_de_saida"):
         raise ValueError("contagem de placeholders divergente")
+    if later_placeholders != supplement["escopo"]["total_placeholders_de_saida"]:
+        raise ValueError("placeholders do suplemento divergentes")
 
 
 class ManifestTest(unittest.TestCase):
@@ -322,6 +459,48 @@ class ManifestTest(unittest.TestCase):
 
     def test_33_unidades_e_contratos(self):
         validate(self.data, self.tree, self.prov)
+
+    def test_registro_posterior_sem_omissao_ou_falsa_promocao(self):
+        # A base íntegra é precondição dos casos adversariais.
+        validate(self.data, self.tree, self.prov)
+        for mutate, expected in (
+            (lambda d: d["suplemento_pos_corte"]["estudos"].clear(), "registro posterior"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["entradas"].pop(), "vínculo obrigatório"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["licenca_e_permissoes"].update(estado="HOMOLOGADA"), "homologação indevida"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflows_viabilidade"].pop(), "workflows de viabilidade"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_integridade"), "workflow de integridade"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_integridade"].update(git_blob_sha="0" * 40), "workflow de integridade"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_base_analitica"), "workflow de base analitica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_exploracao"), "workflow de exploracao"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_exploracao"].update(git_blob_sha="0" * 40), "workflow de exploracao"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_piloto_sintetico"), "workflow de piloto sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_piloto_sintetico"].update(git_blob_sha="0" * 40), "workflow de piloto sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_validacao_sintetica"), "workflow de validacao sintetica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_validacao_sintetica"].update(git_blob_sha="0" * 40), "workflow de validacao sintetica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_sintetico"), "workflow de QA sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_complementar"), "workflow de QA complementar"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_empirico_e07"), "workflow empirico E07"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_executor_e07"), "workflow de executor E07"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_executor_e07"].update(git_blob_sha="0" * 40), "workflow de executor E07"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_complementar"].update(git_blob_sha="0" * 40), "workflow de QA complementar"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_sintetico"].update(git_blob_sha="0" * 40), "workflow de QA sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_calibracao_independente"].update(git_blob_sha="0" * 40), "workflow de calibracao independente"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["registros_vivos"].pop(), "registros vivos"),
+            (lambda d: d["suplemento_pos_corte"]["escopo"].update(total_estudos_atual=33), "contagens do suplemento"),
+        ):
+            bad = copy.deepcopy(self.data)
+            mutate(bad)
+            with self.subTest(expected=expected), self.assertRaisesRegex(ValueError, expected):
+                validate(bad, self.tree, self.prov)
+        bad_tree = dict(self.tree, **{"data/raw/pi-bayesian/digits.txt": "0" * 40})
+        with self.assertRaisesRegex(ValueError, "bruto de pi versionado"):
+            validate(self.data, bad_tree, self.prov)
+        bad_prov = dict(self.prov)
+        bad_prov["fonte_sem_estudo"] = dict(self.prov["pi_bayesian_angio"])
+        with self.assertRaisesRegex(ValueError, "dataset do catálogo sem cobertura"):
+            validate(self.data, self.tree, bad_prov)
 
     def test_sem_falsa_homologacao(self):
         bad = copy.deepcopy(self.data)

@@ -1,0 +1,97 @@
+name: Pi Bayesian E02 preflight
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e02.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: R and data integrity only
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion() == "4.5.1")
+          print(sessionInfo())
+          options(timeout = 60)
+          urls <- c("https://www.angio.net/pi/digits/pi1000000.txt", "https://files.pilookup.com/pi/1000000.txt")
+          read_digits <- function(url) {
+            f <- tempfile()
+            on.exit(unlink(f))
+            stopifnot(download.file(url, f, mode="wb", quiet=TRUE) == 0)
+            stopifnot(file.size(f) <= 2000000)
+            cat("Source:", url, "bytes:", file.size(f), "\n")
+            print(system2("sha256sum", f, stdout=TRUE))
+            x <- paste(readLines(f, warn=FALSE), collapse="")
+            x <- gsub("[[:space:]]", "", x)
+            cat("Compact length:", nchar(x), "decimal point:", startsWith(x, "3."), "\n")
+            if (startsWith(x, "3.")) x <- substring(x, 3L, nchar(x))
+            else if (startsWith(x, "314159265358979323846")) x <- substring(x, 2L, nchar(x))
+            stopifnot(grepl("^[0-9]+$", x), nchar(x) >= 1000000L, nchar(x) <= 1000001L)
+            cat("Decimal coverage:", nchar(x), "\n")
+            x <- substr(x, 1L, 1000000L)
+            stopifnot(startsWith(x, "14159265358979323846"))
+            x
+          }
+          stopifnot(nchar(substring(paste0("3.", strrep("1", 1000000L)), 3L, 1000002L)) == 1000000L)
+          a <- read_digits(urls[1])
+          b <- read_digits(urls[2])
+          stopifnot(identical(a,b))
+          cat("Exact agreement: 1000000 decimal digits; no scientific metrics computed.\n")
+          f <- tempfile()
+          stopifnot(download.file("https://files.pilookup.com/pi/10000000.txt", f, mode="wb", quiet=TRUE)==0)
+          stopifnot(file.size(f) <= 11000000)
+          print(system2("sha256sum", f, stdout=TRUE))
+          z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
+          stopifnot(startsWith(z, "3."))
+          z <- substring(z, 3L, nchar(z))
+          stopifnot(nchar(z)==10000000L, grepl("^[0-9]+$", z), identical(substr(z, 1L, 1000000L), a))
+          cat("Validated coverage: 10000000; common prefix matches both earlier sources.\n")
+          unlink(f)
+      - name: Verify pinned Stan compiler
+        if: always()
+        run: |
+          curl -fL --max-time 90 https://github.com/stan-dev/stanc3/releases/download/v2.40.0/linux-stanc -o "$RUNNER_TEMP/stanc"
+          echo "29306a35092c7f6c1aa20df903ddb9dcd83af5995ba37630324a2e019d05e6f4  $RUNNER_TEMP/stanc" | sha256sum --check
+          chmod +x "$RUNNER_TEMP/stanc"
+          "$RUNNER_TEMP/stanc" --version
+      - name: Install MPFR development dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libmpfr-dev libgmp-dev
+      - name: Independent decimal verification with MPFR
+        shell: Rscript {0}
+        run: |
+          options(timeout=90)
+          install.packages("Rmpfr", repos="https://cloud.r-project.org")
+          stopifnot(requireNamespace("Rmpfr", quietly=TRUE))
+          library(Rmpfr)
+          n <- 10000000L
+          f <- tempfile()
+          stopifnot(download.file("https://files.pilookup.com/pi/10000000.txt", f, mode="wb", quiet=TRUE)==0)
+          stopifnot(startsWith(system2("sha256sum", f, stdout=TRUE), "46059c61a4de67d6c916fa958168789da324a03ee8a85c30e9ca292c3712eb25"))
+          z <- gsub("[[:space:]]", "", paste(readLines(f, warn=FALSE), collapse=""))
+          stopifnot(startsWith(z,"3."), nchar(z)==n+2L)
+          decimal_integer <- function(n, guard) {
+            bits <- as.integer(ceiling((n+guard)*log2(10)))
+            p <- Rmpfr::Const("pi", prec=bits)
+            scale <- Rmpfr::mpfr(10, precBits=bits)^n
+            v <- floor(p*scale)
+            s <- as.character(methods::as(v, "bigz"))
+            stopifnot(nchar(s)==n+1L, grepl("^[0-9]+$",s))
+            s
+          }
+          stopifnot(identical(decimal_integer(20L,40L),"314159265358979323846"))
+          expected <- paste0("3",substr(z,3L,n+2L))
+          a <- decimal_integer(n,40L)
+          b <- decimal_integer(n,80L)
+          stopifnot(identical(a,b), identical(a,expected))
+          cat("Independent MPFR computation matches all", n, "decimal digits at two guard precisions.\n")
+          print(packageVersion("Rmpfr"))
+          unlink(f)

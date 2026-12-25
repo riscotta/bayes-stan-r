@@ -1,0 +1,160 @@
+name: Pi Bayesian E06 synthetic pilot
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e06.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Exact probability checks and bounded synthetic pilot (base R)
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1")
+          RNGkind("Mersenne-Twister","Inversion","Rejection")
+          set.seed(6122406)
+          start <- proc.time()[["elapsed"]]
+          # Pre-specified: 200 independent paths per random generator, nested 10^4/10^5.
+          # Max MC SE = sqrt(.25/200); exact 95% binomial intervals; 120 s compute cap.
+          # Diagnostic pilot only; no selection, thresholds or prior freeze.
+          aa <- c(.5,1,10,50)
+          models <- c("M00","M01","M02P","M02")
+          Nvec <- c(10000L,100000L)
+          B <- 200L
+          pairs <- combn(4L,2L)
+          counts <- function(x,lo=2L,hi=length(x)) {
+            j <- seq.int(lo,hi)
+            matrix(tabulate(10L*x[j-1L]+x[j]+1L,100L),10L,10L,byrow=TRUE)
+          }
+          rows <- function(z) list(matrix(colSums(z),1L),rbind(colSums(z[seq(1,9,2),,drop=FALSE]),colSums(z[seq(2,10,2),,drop=FALSE])),z)
+          loge <- function(z,a) sum(lgamma(10*a)-lgamma(rowSums(z)+10*a)+rowSums(lgamma(z+a)-lgamma(a)))
+          ev <- function(z,a) c(-sum(z)*log(10),vapply(rows(z),loge,numeric(1),a=a))
+          pm <- function(z,a) (z+a)/(rowSums(z)+10*a)
+          score <- function(train,test,a,binary=FALSE) {
+            rs <- rows(train); ts <- rows(test)
+            v <- vapply(seq_along(rs),function(i){
+              p <- pm(rs[[i]],a); t <- ts[[i]]
+              if(binary) {
+                p <- cbind(rowSums(p[,seq(1,9,2),drop=FALSE]),rowSums(p[,seq(2,10,2),drop=FALSE]))
+                t <- cbind(rowSums(t[,seq(1,9,2),drop=FALSE]),rowSums(t[,seq(2,10,2),drop=FALSE]))
+              }
+              sum(t*log2(p))/sum(t)
+            },numeric(1))
+            c(if(binary)-1 else -log2(10),v)
+          }
+          # Enumeration: fixed first digit, 100 possible ordered continuations.
+          grid <- expand.grid(0:9,0:9)
+          for(a in aa) {
+            e <- vapply(seq_len(nrow(grid)),function(i) ev(counts(c(0L,as.integer(unlist(grid[i,])))),a),numeric(4))
+            stopifnot(max(abs(rowSums(exp(e))-1))<1e-10)
+          }
+          x <- c(0L,2L,0L,1L,0L,3L,9L,0L)
+          z <- counts(x)
+          for(a in aa) {
+            old <- matrix(0,10,10); seqev <- rep(0,4)
+            for(j in 2:length(x)) {
+              nxt <- x[j]+1L; prev <- x[j-1L]+1L
+              r <- rows(old)
+              seqev <- seqev+log(c(.1,pm(r[[1]],a)[1,nxt],pm(r[[2]],a)[(prev-1L)%%2L+1L,nxt],pm(r[[3]],a)[prev,nxt]))
+              old[prev,nxt] <- old[prev,nxt]+1
+            }
+            stopifnot(max(abs(seqev-ev(z,a)))<1e-10,all(pm(matrix(0,1,10),a)==.1))
+          }
+          stopifnot(sum(z)==length(x)-1L,all(colSums(z)==tabulate(x[-1]+1L,10L)))
+          cat("EXACT_ORDERED_NORMALIZATION_AND_ONLINE_IDENTITY=PASS\n")
+          for(a in aa) {
+            p <- rbeta(2000L,a,9*a)
+            q <- rbeta(2000L,5*a,5*a)
+            cat(sprintf("PRIOR a=%g digitSD_theory=%.6f MC=%.6f paritySD_theory=%.6f MC=%.6f\n",a,sqrt(.09/(10*a+1)),sd(p),sqrt(.25/(10*a+1)),sd(q)))
+          }
+          # All generators below are synthetic. Initial parity/digit sampled independently.
+          gen <- function(label,n) {
+            if(label=="uniform") return(sample.int(10L,n,TRUE)-1L)
+            if(label=="iid_bias") return(sample.int(10L,n,TRUE,prob=c(.14,.06,rep(.1,8)))-1L)
+            if(label %in% c("parity_plus","parity_minus","parity_small")) {
+              delta <- switch(label,parity_plus=.05,parity_minus=-.05,parity_small=.01)
+              par <- (sample.int(2L,1L)-1L+c(0L,cumsum(runif(n-1L)>.5+delta)))%%2L
+              return(2L*(sample.int(5L,n,TRUE)-1L)+par)
+            }
+            if(label=="identity_only") {
+              x <- sample.int(10L,n,TRUE)-1L
+              # Repeat/refresh inside parity, independent iid parity: retains uniform marginals.
+              # Adjacent Markov kernel: if both parities equal, copy previous digit with prob .2.
+              par <- x%%2L
+              refresh <- c(TRUE,par[-1L]!=par[-n] | runif(n-1L)>.2)
+              return(x[cummax(ifelse(refresh,seq_len(n),0L))])
+            }
+            if(label=="periodic") {
+              phase <- sample.int(2L,1L)-1L
+              par <- (seq_len(n)+phase)%%2L
+              return(2L*(sample.int(5L,n,TRUE)-1L)+ifelse(runif(n)<.65,par,1L-par))
+            }
+            if(label=="regime") {
+              # Fixed regime length 500; opposite marginal shifts in adjacent blocks.
+              x <- sample.int(10L,n,TRUE)-1L
+              block <- ((seq_len(n)-1L)%/%500L)%%2L
+              flip <- runif(n)<.4
+              x[block==0L & x==1L & flip] <- 0L
+              x[block==1L & x==0L & flip] <- 1L
+              return(x)
+            }
+            stop("Unknown synthetic generator")
+          }
+          # Coverage is diagnostic; no arbitrary minimum count to freeze.
+          # BF comparisons: numerator is higher indexed model; codes -1,0,+1.
+          eval_one <- function(x) {
+            out <- array(0,c(length(Nvec),ncol(pairs),length(aa),3))
+            cover <- numeric(length(Nvec))
+            for(s in seq_along(Nvec)) {
+              n <- Nvec[s]; t60 <- as.integer(.6*n); t80 <- as.integer(.8*n)
+              zz <- counts(x,2L,n); tr <- counts(x,2L,t80); te <- counts(x,t80+1L,n)
+              vtr <- counts(x,2L,t60); vte <- counts(x,t60+1L,t80)
+              stopifnot(sum(zz)==n-1L,all(zz==tr+te),all(tr==vtr+vte))
+              cover[s] <- min(rowSums(tr))
+              for(k in seq_along(aa)) {
+                a <- aa[k]; lp <- ev(zz,a)
+                bf <- lp[pairs[2,]]-lp[pairs[1,]]
+                si <- score(tr,te,a); sp <- score(tr,te,a,TRUE)
+                out[s,,k,1L] <- ifelse(bf>=log(10),1,ifelse(bf<=-log(10),-1,0))
+                out[s,,k,2L] <- si[pairs[2,]]-si[pairs[1,]]
+                out[s,,k,3L] <- sp[pairs[2,]]-sp[pairs[1,]]
+              }
+            }
+            list(out=out,cover=cover)
+          }
+          labels <- c("uniform","iid_bias","parity_plus","parity_minus","parity_small","identity_only","periodic","regime")
+          pnames <- paste(models[pairs[2,]],models[pairs[1,]],sep="/")
+          rate <- function(v) {
+            k <- sum(v); ci <- binom.test(k,length(v))$conf.int
+            sprintf("%d/%d[%.3f,%.3f]",k,length(v),ci[1],ci[2])
+          }
+          for(label in labels) {
+            results <- array(NA_real_,c(B,length(Nvec),ncol(pairs),length(aa),3))
+            covers <- matrix(NA_real_,B,length(Nvec))
+            for(b in seq_len(B)) {
+              if(proc.time()[["elapsed"]]-start>120) stop("Predeclared 120s cap; incomplete pilot, do not calibrate")
+              o <- eval_one(gen(label,max(Nvec))); results[b,,,,] <- o$out; covers[b,] <- o$cover
+            }
+            dec <- results[,,,,1L,drop=FALSE]
+            strong <- apply(dec,c(1,2,3),function(z) all(z==1))
+            reverse <- apply(dec,c(1,2,3),function(z) all(z== -1))
+            any_prior <- apply(dec,c(1,2,3),function(z) any(z==1))
+            cat(sprintf("GEN=%s min_train_context=%s global_any_prior_higher=%s global_all_prior_higher=%s\n",label,paste(apply(covers,2,min),collapse=","),rate(apply(any_prior,1,any)),rate(apply(strong,1,any))))
+            if(label=="iid_bias") cat("IID_BIAS_GLOBAL_SPURIOUS_DEPENDENCE_ALL_PRIORS=",rate(apply(strong[,,pnames %in% c("M02P/M01","M02/M01","M02/M02P"),drop=FALSE],1,any)),"\n",sep="")
+            for(s in seq_along(Nvec)) for(p in seq_along(pnames)) {
+              sens <- vapply(seq_along(aa),function(k) sum(results[,s,p,k,1L]==1),integer(1))
+              cat(sprintf("N=%d pair=%s robust_plus=%s robust_minus=%s unresolved=%d/%d plus_by_a=%s median_gain_a1_identity=%.7f parity=%.7f\n",Nvec[s],pnames[p],rate(strong[,s,p]),rate(reverse[,s,p]),sum(!strong[,s,p]&!reverse[,s,p]),B,paste(sens,collapse=","),median(results[,s,p,2L,2L]),median(results[,s,p,2L,3L])))
+            }
+          }
+          # Champernowne deterministic control, not a replication-based probability.
+          ch <- as.integer(strsplit(paste0(seq_len(30000L),collapse=""),"",fixed=TRUE)[[1]])[seq_len(max(Nvec))]
+          o <- eval_one(ch)
+          cat("CHAMPERNOWNE deterministic single path; decisions (a=1, increasing model):\n"); print(o$out[,,2L,1L])
+          cat(sprintf("SYNTHETIC_PILOT_PASS elapsed=%.3f R=%s seed=6122406 B=%d maxMCSE=%.6f\n",proc.time()[["elapsed"]]-start,getRversion(),B,sqrt(.25/B)))

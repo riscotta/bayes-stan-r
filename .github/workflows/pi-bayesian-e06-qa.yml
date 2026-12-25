@@ -1,0 +1,183 @@
+name: Pi Bayesian E06 QA targeted validation
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e06-qa.yml']
+permissions:
+  contents: read
+jobs:
+  qa:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        generator: [parity_small, parity_minus_small, parity_plus, parity_asym, checks]
+    env:
+      GENERATOR: ${{ matrix.generator }}
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Fixed additional nulls and bounded synthetic verification
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1")
+          RNGkind("Mersenne-Twister","Inversion","Rejection")
+          label <- Sys.getenv("GENERATOR")
+          labels <- c("parity_small","parity_minus_small","parity_plus","parity_asym","checks")
+          stopifnot(label %in% labels)
+          seed <- 6122600L+match(label,labels)
+          set.seed(seed)
+          start <- proc.time()[["elapsed"]]
+          budget <- function() if(proc.time()[["elapsed"]]-start>120) stop("TIME_CAP; no validation claim")
+          scales <- as.integer(10^(4:7))
+          aa <- c(.5,1,10,50)
+          pairs <- combn(4L,2L)
+          names_m <- c("M00","M01","M02P","M02")
+          pn <- paste(names_m[pairs[2,]],names_m[pairs[1,]],sep="/")
+          cts <- function(x,lo,hi) {
+            stopifnot(lo>=2L, hi<=length(x), lo<=hi)
+            j <- seq.int(lo,hi)
+            matrix(tabulate(10L*x[j-1L]+x[j]+1L,100L),10L,10L,byrow=TRUE)
+          }
+          rows <- function(z) list(matrix(colSums(z),1L),rbind(colSums(z[seq(1,9,2),,drop=FALSE]),colSums(z[seq(2,10,2),,drop=FALSE])),z)
+          loge <- function(z,a) sum(lgamma(10*a)-lgamma(rowSums(z)+10*a)+rowSums(lgamma(z+a)-lgamma(a)))
+          ev <- function(z,a) c(-sum(z)*log(10),vapply(rows(z),loge,numeric(1),a=a))
+          bin <- function(z) cbind(rowSums(z[,seq(1,9,2),drop=FALSE]),rowSums(z[,seq(2,10,2),drop=FALSE]))
+          lebin <- function(z,a) sum(lbeta(z[,1]+5*a,z[,2]+5*a)-lbeta(5*a,5*a))
+          pm <- function(z,a) (z+a)/(rowSums(z)+10*a)
+          scores <- function(tr,te,a) {
+            rr <- rows(tr); tt <- rows(te); den <- sum(te)
+            f <- vapply(1:3,function(i) sum(tt[[i]]*log2(pm(rr[[i]],a)))/den,0.)
+            b <- vapply(1:3,function(i) sum(bin(tt[[i]])*log2(bin(pm(rr[[i]],a))))/den,0.)
+            oi <- (ev(tr+te,a)-ev(tr,a))/den/log(2)
+            op <- c(-1,vapply(1:3,function(i) (lebin(bin(rr[[i]]+tt[[i]]),a)-lebin(bin(rr[[i]]),a))/den/log(2),0.))
+            rbind(c(-log2(10),f),c(-1,b),oi,op)
+          }
+          # B fixed before results: 80 independent paths per additional M02-P null.
+          # Asym: P(even|even)=.6, P(even|odd)=.3; class-conditional digits nonuniform.
+          gen <- function(n,label) {
+            if(label=="parity_asym") {
+              u <- runif(n-1L)
+              reset <- c(TRUE,u<.3 | u>=.6)
+              val <- c(as.integer(runif(1)>=3/7),as.integer(u>=.6))
+              par <- val[cummax(ifelse(reset,seq_len(n),0L))]
+              return(2L*(sample.int(5L,n,TRUE,prob=c(.1,.15,.2,.25,.3))-1L)+par)
+            }
+            delta <- switch(label,parity_small=.01,parity_minus_small=-.01,parity_plus=.05,stop("bad label"))
+            par <- (sample.int(2L,1L)-1L+c(0L,cumsum(runif(n-1L)>.5+delta)))%%2L
+            as.integer(2L*(sample.int(5L,n,TRUE)-1L)+par)
+          }
+          decide <- function(bf,tol=1e-6) {
+            if(all(bf>=log(10)+tol)) 1L else if(all(bf<=-log(10)-tol)) -1L else 0L
+          }
+          if(label=="checks") {
+            # Independent target-by-target oracle, full scores including split boundary.
+            x <- c(0L,2L,1L,1L,9L,0L,4L,3L,3L,8L,0L,7L)
+            tr <- cts(x,2L,6L); te <- cts(x,7L,length(x))
+            stopifnot(sum(tr)==5,sum(te)==6,all(tr+te==cts(x,2L,length(x))),
+              inherits(try(cts(x,7L,6L),silent=TRUE),"try-error"))
+            for(a in aa) {
+              oracle <- matrix(0,4,4); oracle[,1] <- c(-log2(10),-1,-log2(10),-1)
+              for(G in c(1L,2L,10L)) {
+                tab <- matrix(0,G,10L)
+                gfun <- function(d) if(G==1L) 1L else if(G==2L) d%%2L+1L else d+1L
+                for(t in 2:6) tab[gfun(x[t-1L]),x[t]+1L] <- tab[gfun(x[t-1L]),x[t]+1L]+1
+                fix <- tab
+                v <- numeric(4)
+                for(t in 7:length(x)) {
+                  g <- gfun(x[t-1L]); j <- x[t]+1L
+                  p <- (fix[g,]+a)/(sum(fix[g,])+10*a)
+                  q <- (tab[g,]+a)/(sum(tab[g,])+10*a)
+                  b <- which((0:9)%%2L==x[t]%%2L)
+                  stopifnot(abs(sum(p)-1)<1e-12,abs(sum(q)-1)<1e-12)
+                  v <- v+log2(c(p[j],sum(p[b]),q[j],sum(q[b])))
+                  tab[g,j] <- tab[g,j]+1
+                }
+                oracle[,match(G,c(1L,2L,10L))+1L] <- v/6
+              }
+              stopifnot(max(abs(oracle-scores(tr,te,a)))<1e-10)
+              # Alternative large-count log-beta identity; compare row integration.
+              z <- matrix(99999,10,10); z[1,1] <- 100008
+              ref <- sum(apply(z,1,function(n) sum(vapply(1:9,function(j)
+                 lbeta(n[j]+a,sum(n[(j+1):10])+(10-j)*a)-lbeta(a,(10-j)*a),0.))))
+              stopifnot(abs(loge(z,a)-ref)<1e-6)
+            }
+            stopifnot(decide(rep(log(10),4))==0L,decide(rep(log(10)+2e-6,4))==1L)
+            # Synthetic index-only isolation: predictions depend on strictly previous targets.
+            for(n in scales) {
+              ix <- c(as.integer(.6*n),as.integer(.8*n),n)
+              stopifnot(ix[1]<ix[2],ix[2]<ix[3])
+            }
+            for(i in 1:3) stopifnot(scales[i]<.6*scales[i+1])
+            stopifnot(6000 < .8*min(scales)+1)
+            # PPC: fixed window of 2000 targets plus predecessor; all diagnostics
+            # are computed identically on observed and simulated paths.
+            discrepancy <- function(y) {
+              d <- y[-1L]; n <- length(d); par <- d%%2L
+              z <- cts(y,2L,length(y)); freq <- tabulate(d+1L,10L)/n
+              blk <- matrix(d,nrow=100L)
+              bfreq <- apply(blk,2,function(w) tabulate(w+1L,10L)/length(w))
+              pooled <- rows(z)[[2L]]; within <- 0
+              for(i in 1:10) if(sum(z[i,])>0) {
+                g <- (i-1L)%%2L+1L
+                within <- max(within,abs(z[i,]/sum(z[i,])-pooled[g,]/sum(pooled[g,])))
+              }
+              c(max(abs(freq-.1)),max(abs(z/n-.01)),
+                mean(par==y[-length(y)]%%2L),
+                abs(mean(par[seq(1,n,2)])-mean(par[seq(2,n,2)])),
+                mean(par[3:n]==par[1:(n-2)]),max(rle(par)$lengths),
+                max(abs(bfreq-freq)),within)
+            }
+            draw <- function(z,a) {
+              q <- matrix(rgamma(length(z),shape=as.vector(z+a)),nrow(z))
+              q/rowSums(q)
+            }
+            path <- function(th,first,n) {
+              G <- nrow(th); y <- integer(n+1L); y[1] <- first
+              cum <- t(apply(th,1,cumsum)); u <- runif(n)
+              for(t in 2:(n+1L)) {
+                g <- if(G==1L) 1L else if(G==2L) y[t-1L]%%2L+1L else y[t-1L]+1L
+                y[t] <- sum(u[t-1L]>cum[g,])
+              }
+              y
+            }
+            n <- 2000L
+            for(case in c("adequate","periodic","regime")) {
+              data <- if(case=="adequate") gen(6001L,"parity_plus") else if(case=="periodic")
+                2L*sample(0:4,6001L,TRUE)+(seq_len(6001L)%%2L) else
+                c(sample(0:9,4001L,TRUE),sample(c(0L,2L,4L),2000L,TRUE))
+              train <- rows(cts(data,2L,4001L))[[2L]]
+              obs <- discrepancy(data[4001:6001])
+              reps <- replicate(399L,discrepancy(path(draw(train,1),data[4001L],n)))
+              p <- pmin(1,2*pmin(1+rowSums(reps>=obs),1+rowSums(reps<=obs))/400)
+              stopifnot(all(is.finite(p)),all(p>=.005 & p<=1))
+              cat("PPC_CASE",case,"P2",paste(p,collapse=","),"FLAGS",paste(which(p<=.05/8),collapse=","),"\n")
+              budget()
+            }
+            cat("QA_SCORE_NUMERIC_INDEX_PPC_CHECKS_PASS\n")
+          } else {
+            B <- 80L
+            d <- matrix(0L,B,4L)
+            for(b in seq_len(B)) {
+              budget()
+              x <- gen(max(scales),label); last <- 1L; acc <- matrix(0,10,10)
+              for(s in seq_along(scales)) {
+                n <- scales[s]; acc <- acc+cts(x,last+1L,n); last <- n
+                stopifnot(sum(acc)==n-1L)
+                bf <- vapply(aa,function(a) {e <- ev(acc,a);e[4]-e[3]},0.)
+                d[b,s] <- if(all(bf>=log(10))) 1L else if(all(bf<=-log(10))) -1L else 0L
+              }
+              rm(x); budget()
+            }
+            event <- apply(d==1L,1,any)
+            upper <- binom.test(sum(event),B,conf.level=.95)$conf.int[2L]
+            cat("NULL",label,"SEED",seed,"B",B,"K",sum(event),"UPPER",format(upper,digits=10),"\n")
+            for(s in seq_along(scales)) cat("SCALE",scales[s],"PLUS",sum(d[,s]==1L),"MINUS",sum(d[,s]==-1L),"ZERO",sum(d[,s]==0L),"\n")
+            cat("PATH_INDICATORS",paste(as.integer(event),collapse=""),"\n")
+            if(upper>.05) stop("ADDITIONAL_NULL_GATE_FAIL; no retuning")
+            cat("ADDITIONAL_NULL_GATE_PASS\n")
+          }
+          budget()
+          cat("QA_COMPLETE R",as.character(getRversion()),"SEED",seed,"SECONDS",proc.time()[["elapsed"]]-start,"\n")

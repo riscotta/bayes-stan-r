@@ -1,0 +1,102 @@
+name: Pi Bayesian E05 bounded exploration
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e05.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  descriptive-exploration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Install exact E04 mathematical dependencies
+        shell: bash
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libmpfr-dev libgmp-dev
+      - name: Verify versions and explore restricted training positions in R
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1")
+          options(timeout=90)
+          install_exact <- function(pkg, ver) {
+            f <- tempfile(fileext=".tar.gz")
+            on.exit(unlink(f))
+            name <- paste0(pkg,"_",ver,".tar.gz")
+            urls <- c(paste0("https://cloud.r-project.org/src/contrib/",name),
+                      paste0("https://cloud.r-project.org/src/contrib/Archive/",pkg,"/",name))
+            ok <- FALSE
+            for(u in urls) {
+              unlink(f)
+              status <- tryCatch(suppressWarnings(download.file(u,f,mode="wb",quiet=TRUE)),error=function(e) 1L)
+              if(identical(as.integer(status),0L) && file.exists(f) && file.size(f)>0) {ok<-TRUE;break}
+            }
+            stopifnot(ok)
+            install.packages(f,repos=NULL,type="source")
+            stopifnot(identical(packageDescription(pkg)$Version,ver))
+          }
+          install_exact("gmp","0.7-5.1")
+          install_exact("Rmpfr","1.1-3")
+          suppressPackageStartupMessages(library(Rmpfr))
+          stopifnot(packageDescription("gmp")$Version=="0.7-5.1")
+          # Regenerate the shortest approved prefix ONLY to verify its E03 hash.
+          n <- 10000L
+          bits <- as.integer(ceiling((n+40L)*log2(10)))
+          p <- Rmpfr::Const("pi",prec=bits)
+          z <- as.character(methods::as(floor(p*(Rmpfr::mpfr(10,precBits=bits)^n)),"bigz"))
+          stopifnot(nchar(z,type="bytes")==n+1L,startsWith(z,"3"))
+          b <- charToRaw(substring(z,2L,n+1L))
+          stopifnot(length(b)==n,all(as.integer(b)>=48L & as.integer(b)<=57L))
+          f <- tempfile()
+          writeBin(b,f)
+          hash <- substr(system2("sha256sum",shQuote(f),stdout=TRUE),1L,64L)
+          unlink(f)
+          stopifnot(identical(hash,"7406a2be66766f832c8d1e1b66491ef7b2f366b0393d21c4684181044b507ab5"))
+          cat("E03_HASH_10000=PASS\n")
+          # Safe region: positions 1:6000; 6001:10000 includes 10^4 validation/final test.
+          # No outcome from any nested final holdout is evaluated or printed.
+          x <- as.integer(b[seq_len(6000L)])-48L
+          stopifnot(length(x)==6000L,all(x %in% 0:9))
+          positions <- seq_along(x)
+          excluded_tests <- rbind(c(8001L,10000L),c(80001L,100000L),
+                                  c(800001L,1000000L),c(8000001L,10000000L))
+          stopifnot(all(vapply(seq_len(nrow(excluded_tests)),
+                               function(i) !any(positions>=excluded_tests[i,1L] &
+                                                positions<=excluded_tests[i,2L]),logical(1))))
+          marginal <- tabulate(x+1L,10L)
+          prev <- x[-length(x)]; next_digit <- x[-1L]
+          conditional <- matrix(tabulate(10L*prev+next_digit+1L,100L),10L,10L,byrow=TRUE)
+          parity <- matrix(tabulate(10L*(prev%%2L)+next_digit+1L,20L),2L,10L,byrow=TRUE)
+          binary <- cbind(rowSums(parity[,seq(1L,9L,2L),drop=FALSE]),
+                          rowSums(parity[,seq(2L,10L,2L),drop=FALSE]))
+          denom <- rowSums(conditional)
+          block <- matrix(0L,5L,10L)
+          for(k in 1:5) {
+            q <- seq.int((k-1L)*1200L+1L,k*1200L)
+            block[k,] <- tabulate(x[q]+1L,10L)
+          }
+          stopifnot(sum(marginal)==6000L,sum(conditional)==5999L,
+                    sum(parity)==5999L,all(colSums(conditional)==marginal-tabulate(x[1L]+1L,10L)),
+                    all(rowSums(parity)==tabulate(prev%%2L+1L,2L)),
+                    all(rowSums(conditional)==tabulate(prev+1L,10L)),
+                    all(colSums(parity)==colSums(conditional)),
+                    all(colSums(block)==marginal),all(rowSums(block)==1200L),
+                    all(rowSums(binary)==rowSums(parity)))
+          # Strictly descriptive statistics, not estimators for infinite pi or prior calibration.
+          cat("E05_SCOPE=POSITIONS_1_TO_6000_ONLY; FINAL_HOLDOUT_EXCLUSION=PASS\n")
+          cat("E05_DENOM_MARGINAL=6000; E05_DENOM_TRANSITIONS=5999\n")
+          cat("MARGINAL_COUNTS_DIGITS_0_TO_9=",paste(marginal,collapse=","),"\n",sep="")
+          cat("CONTEXT_COUNTS_PREV_0_TO_9=",paste(denom,collapse=","),"\n",sep="")
+          cat("PARITY_CONTEXT_COUNTS_EVEN_ODD=",paste(rowSums(parity),collapse=","),"\n",sep="")
+          cat("CONDITIONAL_2X10_COUNTS_EVEN_THEN_ODD=",paste(as.vector(t(parity)),collapse=","),"\n",sep="")
+          cat("BINARY_2X2_COUNTS_EVEN_THEN_ODD=",paste(as.vector(t(binary)),collapse=","),"\n",sep="")
+          for(i in 1:10) cat("IDENTITY_CONTEXT_ROW_",i-1L,"=",paste(conditional[i,],collapse=","),"\n",sep="")
+          for(i in 1:5) cat("BLOCK_",i,"_COUNTS=",paste(block[i,],collapse=","),"\n",sep="")
+          cat("EMPTY_IDENTITY_CONTEXTS=",sum(denom==0L),"\n",sep="")
+          cat("E05_COUNTS_INVARIANTS=PASS\n")
+          cat("No likelihood, priors, scores, model fit, test partitions or calibration evaluated.\n")

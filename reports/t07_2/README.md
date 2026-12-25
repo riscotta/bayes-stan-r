@@ -2,6 +2,8 @@
 
 **Tarefa literal:** “Preservar o código original imutável e comprovar sua identidade por hash e manifesto.”
 
+**Suplemento posterior (25/12/2026):** os dois scripts novos de `pi-bayesian` são registrados separadamente em [suplemento_pi_bayesian.csv](suplemento_pi_bayesian.csv). O verificador exige exatamente esses dois caminhos no suplemento, sem sobreposição com o manifesto original, e verifica SHA-256, tamanho e blob de ambos. Qualquer outro código novo ou alteração não inventariada continua falhando. O baseline fixado e seus 79 blobs permanecem inalterados; `--check-baseline` verifica somente os originais contra o commit histórico, além da cobertura atual de originais e suplemento na árvore. Não implica homologação histórica dos novos scripts.
+
 **Baseline fixo:** commit da `main` **`c0fab905ed1bd3ca61926885ca1eed32f8470269`** (17/11/2026, integração T07.1, PR #58). O manifesto foi construído lendo bytes dos blobs desse commit no GitHub, confrontando cada arquivo com seu identificador de blob e tamanho. Não se calculou hash de fontes baixadas de provedores externos e não se executou qualquer script científico.
 
 ## Contrato de escopo

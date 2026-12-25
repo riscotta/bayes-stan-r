@@ -1,0 +1,112 @@
+name: Pi Bayesian E08 existing-summary diagnostics
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths:
+      - '.github/workflows/pi-bayesian-e08-summary.yml'
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Verify and summarize E07 RDS only
+        shell: bash
+        run: |
+          echo '8bd33827606793f4b9d0836ddb9671ffde56daf74936f8eb11c9625f0d41e3c2  reports/pi-bayesian/e07-summary.rds' | sha256sum -c -
+          Rscript - <<'RSCRIPT'
+          x <- readRDS("reports/pi-bayesian/e07-summary.rds")
+          stopifnot(identical(x$protocol,"c9ae4d1d94797cc57fb0ca06d591cc3283b043e7"),
+                    identical(x$models,c("M00","M01","M02-P","M02")),
+                    identical(x$priors,c(.5,1,10,50)), length(x$results)==4L,
+                    all(vapply(x$results,function(r) r$N,0L)==10^(4:7)))
+          fmt <- function(z) paste(formatC(z,digits=10,format="g"),collapse=",")
+          say <- function(label,z) cat(label,"=",fmt(z),"\n",sep="")
+          for(r in x$results) {
+            N <- r$N
+            cat("E08_N=",N,"\n",sep="")
+            stopifnot(sum(r$marginal_N)==N, all(r$bounds==c(1,.6*N,.8*N,N)),
+                      all(r$coverage),all(r$flags==(r$ppc_p<=.05/8)),
+                      all(is.finite(r$ppc_p)),all(r$ppc_p>=.005 & r$ppc_p<=1))
+            say("MARGINAL",r$marginal_N)
+            say("PPC_MIN_BY_MODEL",apply(r$ppc_p,1,min))
+            say("PPC_FLAGS_BY_MODEL",apply(r$flags,1,sum))
+            post <- r$posterior
+            mce <- qratio <- c()
+            weights <- c()
+            for(k in 2:4) for(i in 1:4) for(s in 1:3) {
+              h <- post[[k]][[i]][[s]]
+              t <- h$exact
+              a <- x$priors[i]
+              stopifnot(all(is.finite(t$mean)),all(t$lower<=t$upper),
+                        all(t$lower>=0 & t$upper<=1),
+                        all(t$p_above_reference>=0 & t$p_above_reference<=1),
+                        sum(t$n[t$estimand=="parity_even"])==r$bounds[s+1]-1,
+                        all(abs(t$data_weight-t$n/(t$n+10*a))<1e-12))
+              if(s<=2) weights <- c(weights,t$data_weight)
+              if(k>=3) {
+                d <- h$derived
+                stopifnot(all(d$numerical_ok),all(is.finite(d$mcse)),
+                          all(d$mcse<=.005),all(d$max_quantile_diff<=d$tolerance),
+                          all(abs(d$mcse-sqrt(d$p_positive*(1-d$p_positive)/20000))<1e-12))
+                mce <- c(mce,d$mcse)
+                qratio <- c(qratio,d$max_quantile_diff/d$tolerance)
+              }
+            }
+            say("MIN_DATA_WEIGHT_TRAIN_VAL",min(weights))
+            say("MAX_MCSE_AND_QDIFF_RATIO",c(max(mce),max(qratio)))
+            # Training-only exact marginal, for the actual a=1 example.
+            marg <- post[[2]][[2]][[1]]$exact
+            say("TRAIN_M01_DIGIT0_N_MEAN_LO_HI_P",unlist(marg[marg$estimand=="digit_0",c("n","mean","lower","upper","p_above_reference")]))
+            # Descriptive full-prefix posterior summaries; not used for test prediction.
+            for(i in 1:4) {
+              d <- post[[3]][[i]][[3]]$derived
+              p <- d[d$estimand=="delta_even_odd_parity",]
+              say(paste0("M02P_FULL_PARITY_A",x$priors[i]),unlist(p[,c("mean","lower","upper","p_positive","mcse")]))
+              for(k in 3:4) {
+                q <- post[[k]][[i]][[3]]$derived
+                m <- q[q$estimand=="MI_bits",]
+                say(paste0(x$models[k],"_FULL_MI_A",x$priors[i]),unlist(m[,c("mean","lower","upper")]))
+                if(i==2) {
+                  dd <- q[grepl("_digit_",q$estimand),]
+                  j <- which.max(abs(dd$mean))
+                  cat(x$models[k],"_FULL_MAX_ABS_DIGIT_CONTRAST_A1=",dd$estimand[j],";",fmt(unlist(dd[j,c("mean","lower","upper","p_positive","mcse")])),"\n",sep="")
+                }
+              }
+            }
+            for(h in c(r$validation,r$test)) {
+              stopifnot(sum(h$targets)==.2*N,all(dim(h$block)==c(10,4,4)))
+              ag <- apply(h$block,c(2,3),function(v) weighted.mean(v,h$targets))
+              stopifnot(max(abs(ag-h$mean))<1e-8)
+            }
+            for(j in seq_along(r$comparisons)) {
+              p <- r$comparisons[[j]]
+              num <- match(p$numerator,x$models)
+              den <- match(p$denominator,x$models)
+              stopifnot(max(abs(p$logBF-(r$log_evidence[num,]-r$log_evidence[den,])))<1e-8,
+                        identical(p$evidence,"FAVOR_DENOMINATOR"),
+                        p$coverage,p$adequacy,!p$joint)
+              for(i in 1:4) for(s in c("validation","test")) {
+                z <- r[[s]][[i]]
+                g <- p[[paste0(s,"_gain")]][[i]]
+                stopifnot(max(abs(g$mean-(z$mean[,num]-z$mean[,den])))<1e-8,
+                          max(abs(g$block-(z$block[,,num]-z$block[,,den])))<1e-8)
+              }
+              g <- vapply(p$test_gain,function(z) z$mean,numeric(4))
+              v <- vapply(p$validation_gain,function(z) z$mean,numeric(4))
+              stopifnot(p$gain_identity_all==all(g[c(1,3),]>0),
+                        p$gain_parity_descriptive_all==all(g[c(2,4),]>0))
+              # All gains in bits/target; bounds across priors are not CIs.
+              cat("PAIR=",p$numerator,"/",p$denominator,";TEST_A1=",fmt(g[,2]),
+                  ";TEST_MIN=",fmt(apply(g,1,min)),";TEST_MAX=",fmt(apply(g,1,max)),
+                  ";VAL_A1=",fmt(v[,2]),
+                  ";POS_BLOCKS_TEST_A1=",fmt(colSums(p$test_gain[[2]]$block>0)),"\n",sep="")
+            }
+          }
+          cat("E08_SUMMARY_DIAGNOSTICS_PASS\n")
+          RSCRIPT

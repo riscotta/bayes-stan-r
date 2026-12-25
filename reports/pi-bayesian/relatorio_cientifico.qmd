@@ -1,0 +1,32 @@
+---
+title: "Dígitos de π: evidência bayesiana e previsão de primeira ordem"
+author: Ricardo Scotta
+format:
+  html:
+    toc: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+{{< include relatorio_cientifico.md >}}
+
+## Extração verificável do resumo preservado
+
+O bloco é leitura somente, não regenera dígitos nem ajusta modelos. O ambiente deve conter R e o resumo versionado.
+
+```{r}
+p <- "e07-summary.rds"
+stopifnot(file.exists(p))
+x <- readRDS(p)
+stopifnot(identical(x$protocol, "c9ae4d1d94797cc57fb0ca06d591cc3283b043e7"),
+          identical(x$models, c("M00","M01","M02-P","M02")),
+          identical(x$priors, c(.5,1,10,50)),
+          all(vapply(x$results, function(r) r$N, 0L)==10^(4:7)))
+r <- x$results[[4]]
+print(r$marginal_N)
+print(r$log_evidence)
+print(r$posterior[[3]][[2]][[3]]$derived)
+print(sessionInfo())
+```

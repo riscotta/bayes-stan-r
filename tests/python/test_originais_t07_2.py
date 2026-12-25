@@ -48,6 +48,26 @@ class IntegrityContract(unittest.TestCase):
         self.check()
         self.assertEqual(mod.main(["--root", str(self.root), "--manifest", str(self.manifest)]), 0)
 
+    def test_registered_post_cut_and_hostile_change(self):
+        added = []
+        for name in sorted(mod.SUPPLEMENT_PATHS):
+            p = self.root / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_bytes(b"cat('synthetic')\n")
+            b = p.read_bytes()
+            added.append(dict(path=name, sha256=hashlib.sha256(b).hexdigest(),
+                              bytes=str(len(b)), git_blob_sha1=mod.git_blob_sha1(b)))
+        path = self.root / mod.SUPPLEMENT
+        path.parent.mkdir(parents=True)
+        with path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.DictWriter(f, fieldnames=mod.HEADER)
+            writer.writeheader()
+            writer.writerows(added)
+        self.check()
+        (self.root / added[0]["path"]).write_bytes(b"alterado")
+        with self.assertRaisesRegex(mod.IntegrityError, "alterado"):
+            self.check()
+
     def test_modified_byte(self):
         self.source.write_bytes(self.source.read_bytes() + b"\n")
         with self.assertRaisesRegex(mod.IntegrityError, "alterado"):
