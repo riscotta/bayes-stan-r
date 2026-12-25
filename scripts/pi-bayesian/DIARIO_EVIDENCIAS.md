@@ -1,5 +1,18 @@
 # Diário de evidências — índice vigente em 24/12/2026
 
+## 25/12/2026 — lote independente executado e revisão focalizada
+EXE commit e47ffa07effed73097836903eeafdd33bc039579, [run 51780387847](https://github.com/riscotta/bayes-stan-r/actions/runs/51780387847), seis jobs SUCCESS; CI [51780393025](https://github.com/riscotta/bayes-stan-r/actions/runs/51780393025) 3/3 SUCCESS. R 4.5.1, seeds 6122501..6122506, 240 trajetórias completas N=10^7, quatro escalas aninhadas. Não rerodados pilotos. Limites/código pré-registrados antes de execução. Todos os logs FIXED_B_COMPLETE e ONLINE_PARITY_IDENTITY=PASS.
+| Gerador | job | B | tempo s | Resultado |
+|---|---:|---:|---:|---|
+| iid uniforme | 160078255437 | 80 | 34.872 | 0/80 falso alarme global, [0,.04506404], PASS |
+| iid enviesado | 160078255429 | 80 | 29.639 | 0/80 falsa dependência global, [0,.04506404], PASS |
+| paridade +.01 | 160078255467 | 20 | 13.654 | M02-P/M01 fortes + 0,0,20,20 |
+| paridade -.01 | 160078255115 | 20 | 16.052 | M02-P/M01 fortes + 0,0,20,20 |
+| paridade +.05 | 160078255478 | 20 | 15.645 | M02-P/M01 fortes + 20,20,20,20 |
+| identidade somente | 160078255474 | 20 | 24.498 | M02/M02-P fortes + 20,20,20,20 |
+Sob uniforme falso alarme = qualquer + robusto em 6 pares/4 escalas; sob enviesado 3 pares dependência/4 escalas. Não alegar controle simultâneo dos IC nem risco universal. 0/80 não significa risco zero; limite bilateral 95% calculado em R. B=20: IC exato [0,.168433] ou [.831567,1] para extremos. Sob efeito +.01, reversão forte (-) M02-P/M01 11/20 em 10^4 e 0/20 em 10^5; demais inconclusivos; sob -.01 13/20 e 2/20. Isso mostra custo de proteção e diferença entre falso alarme e ausência de detecção. Para exemplo de ganho (a=1, mediana 20 trajetórias em 10^7; congelado identidade/paridade, online identidade/paridade): +.01 .00029139/.00029030/.00029122/.00029022; -.01 .00029245/.00029299/.00029249/.00029292; +.05 .00724429/.00724550/.00724443/.00724536; identidade somente, M02/M02-P .04960249/-.00000077/.04960363/-.00000097. Sem interpretação de adequação pelo BF e sem dados de pi. Os logs têm todos pares, escalas, ganhos, IC e cobertura.
+Plano PPC/cobertura/ganho consolidado no CONTRATO para QA: novos critérios de cobertura/diagnóstico não submetidos a ajuste de pi. Revisão crítica própria (não independente): confirmar inclusão dos pares relevantes, unidade replicada por caminho, soma cumulativa e alvos nas fronteiras, regra de consenso no mesmo a, leitura do limite IC, limites das alternativas, perda de poder, diferença Bayes/score e limites de validação. Nenhum resultado gerador nulo retunado; teste de fórmula online paridade por Beta foi executado. Repositório público e runner padrão, sem nova despesa e dentro do teto por job. CI Stan valida sintaxe representativa, não ajuste novo. PR sem submissões de revisão independente (consulta GitHub 25/12); requisito D00-04 nas decisões críticas ainda não satisfeito. E06 não encerrada, E07 não iniciada.
+
 ## 25/12/2026 — aprovação D06-01 e pré-registro do lote independente
 Decisão do responsável registrada no PR #93 comentário 8065023650. HEAD conferido c697d58b8cfcb97ee7b18f234ba363b21cedd2a3, draft aberto sem merge; os três registros e os dois controles T06.1 coincidem com os blobs locais. Especificação do lote (CONTRATO) e workflow de calibração registrados antes de execução. Seleção da regra de consenso a partir dos pilotos 24/12, não do lote novo; falso alarme global por trajetória em quatro escalas, IC binomial 95% por nulo, 80 caminhos fixos por nulo; controles de detectabilidade 20 caminhos por efeito, limitados em precisão. E06 continua aberta até gate, adequação, revisão e congelamento. Nenhum dado de pi.
 
