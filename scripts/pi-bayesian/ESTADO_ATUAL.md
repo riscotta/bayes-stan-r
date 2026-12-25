@@ -1,3 +1,8 @@
+# ESTADO VIGENTE — 25/12/2026, E06 em andamento
+
+E00–E05 preservadas. E06 não encerrada; E07–E10 não iniciadas. D06-01 APROVADA pelo responsável (PR #93 comentário 8065023650): risco global por gerador nulo <=5%, limite superior IC binomial 95% em lote independente. Regra candidata definida sem acesso a pi, consenso de quatro priors para cada direção de BF, família global e tamanho do lote pré-especificados no CONTRATO. Novo workflow de calibração a executar, ainda sem resultados; nenhuma aprovação de congelamento. Próxima ação: verificar lote independente, revisão e CI; preservar orçamento, não retunar após lote. T02.6 PENDENTE e draft sem merge.
+ 
+## Histórico anterior preservado
 # ESTADO VIGENTE — 24/12/2026, E06 em andamento
 
 **E00–E05 ENCERRADAS cientificamente nos escopos anteriores (E05 descrição 1–6000). E06 C APRESENTADO (não demonstrado), S PREPARADO (especificação e critérios candidatos), X VERIFICADO no escopo de dois pilotos sintéticos. E06 NÃO ENCERRADA. E07–E10 NÃO INICIADAS.** T02.6 editorial PENDENTE. PR #93 draft, sem merge, gasto adicional, publicação, inferência empírica ou exposição de teste final.

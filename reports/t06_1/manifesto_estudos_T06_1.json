@@ -3746,6 +3746,11 @@
           "caminho": ".github/workflows/pi-bayesian-e06-validation.yml",
           "git_blob_sha": "7d3caa1ef0a1f3067f1aff07c17ccb2b3b6bf82d",
           "bytes": 6114
+        },
+        "workflow_calibracao_independente": {
+          "caminho": ".github/workflows/pi-bayesian-e06-calibration.yml",
+          "git_blob_sha": "16a80f2e04f83f89a5478bc36f57fd611445415f",
+          "bytes": 6834
         }
       }
     ]

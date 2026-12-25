@@ -359,6 +359,12 @@ def validate(manifest, tree, provenance):
                     or expected_validation not in tree
                     or tree[expected_validation] != validation.get("git_blob_sha")):
                 raise ValueError("workflow de validacao sintetica omitido ou SHA divergente")
+            calibration = study.get("workflow_calibracao_independente", {})
+            expected_calibration = ".github/workflows/pi-bayesian-e06-calibration.yml"
+            if (calibration.get("caminho") != expected_calibration
+                    or expected_calibration not in tree
+                    or tree[expected_calibration] != calibration.get("git_blob_sha")):
+                raise ValueError("workflow de calibracao independente omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -441,6 +447,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_piloto_sintetico"].update(git_blob_sha="0" * 40), "workflow de piloto sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_validacao_sintetica"), "workflow de validacao sintetica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_validacao_sintetica"].update(git_blob_sha="0" * 40), "workflow de validacao sintetica"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_calibracao_independente"].update(git_blob_sha="0" * 40), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["registros_vivos"].pop(), "registros vivos"),
             (lambda d: d["suplemento_pos_corte"]["escopo"].update(total_estudos_atual=33), "contagens do suplemento"),

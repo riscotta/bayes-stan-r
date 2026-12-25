@@ -1,5 +1,8 @@
 # Diário de evidências — índice vigente em 24/12/2026
 
+## 25/12/2026 — aprovação D06-01 e pré-registro do lote independente
+Decisão do responsável registrada no PR #93 comentário 8065023650. HEAD conferido c697d58b8cfcb97ee7b18f234ba363b21cedd2a3, draft aberto sem merge; os três registros e os dois controles T06.1 coincidem com os blobs locais. Especificação do lote (CONTRATO) e workflow de calibração registrados antes de execução. Seleção da regra de consenso a partir dos pilotos 24/12, não do lote novo; falso alarme global por trajetória em quatro escalas, IC binomial 95% por nulo, 80 caminhos fixos por nulo; controles de detectabilidade 20 caminhos por efeito, limitados em precisão. E06 continua aberta até gate, adequação, revisão e congelamento. Nenhum dado de pi.
+
 ## E06 — verificações sintéticas adicionais e revisão focalizada (24/12/2026)
 
 EXE: 5cbc2fe3cc6ce60a590dcbb4c6ab1be47fa5b7b2, [run 51597969964](https://github.com/riscotta/bayes-stan-r/actions/runs/51597969964), job 159479336321 SUCCESS, R 4.5.1, seed 6122407, 3.879 s. [CI 51597979578](https://github.com/riscotta/bayes-stan-r/actions/runs/51597979578) SUCCESS 3/3 (governança, Stan sintaxe, R). Novas verificações só sintéticas.

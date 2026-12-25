@@ -1,0 +1,124 @@
+name: Pi Bayesian E06 independent synthetic calibration
+on:
+  push:
+    branches: [study/pi-bayesian]
+    paths: ['.github/workflows/pi-bayesian-e06-calibration.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        generator: [uniform, iid_bias, parity_small, parity_minus_small, parity_plus, identity_only]
+    env:
+      GENERATOR: ${{ matrix.generator }}
+    steps:
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.5.1'
+      - name: Independent fixed-rule test (R only; no empirical data)
+        shell: Rscript {0}
+        run: |
+          stopifnot(getRversion()=="4.5.1")
+          RNGkind("Mersenne-Twister","Inversion","Rejection")
+          label <- Sys.getenv("GENERATOR")
+          labels <- c("uniform","iid_bias","parity_small","parity_minus_small","parity_plus","identity_only")
+          stopifnot(label %in% labels)
+          seed <- 6122500L+match(label,labels)
+          set.seed(seed)
+          null <- label %in% labels[1:2]
+          B <- if(null) 80L else 20L
+          # Fixed independent validation: 80 null paths (0 events gives exact two-sided
+          # 95% upper < .05); no optional stopping or reuse for rule selection.
+          # Alternatives describe detectability with exact intervals, not power gates.
+          # Each path has all four nested prefixes; the global unit is the path.
+          start <- proc.time()[["elapsed"]]
+          scales <- as.integer(10^(4:7))
+          aa <- c(.5,1,10,50)
+          pairs <- combn(4L,2L)
+          names_m <- c("M00","M01","M02P","M02")
+          pn <- paste(names_m[pairs[2,]],names_m[pairs[1,]],sep="/")
+          cts <- function(x,lo,hi) {
+            j <- seq.int(lo,hi)
+            matrix(tabulate(10L*x[j-1L]+x[j]+1L,100L),10L,10L,byrow=TRUE)
+          }
+          rows <- function(z) list(matrix(colSums(z),1L),rbind(colSums(z[seq(1,9,2),,drop=FALSE]),colSums(z[seq(2,10,2),,drop=FALSE])),z)
+          loge <- function(z,a) sum(lgamma(10*a)-lgamma(rowSums(z)+10*a)+rowSums(lgamma(z+a)-lgamma(a)))
+          ev <- function(z,a) c(-sum(z)*log(10),vapply(rows(z),loge,numeric(1),a=a))
+          bin <- function(z) cbind(rowSums(z[,seq(1,9,2),drop=FALSE]),rowSums(z[,seq(2,10,2),drop=FALSE]))
+          lebin <- function(z,a) sum(lbeta(z[,1]+5*a,z[,2]+5*a)-lbeta(5*a,5*a))
+          pm <- function(z,a) (z+a)/(rowSums(z)+10*a)
+          scores <- function(tr,te,a) {
+            rr <- rows(tr); tt <- rows(te); den <- sum(te)
+            f <- vapply(1:3,function(i) sum(tt[[i]]*log2(pm(rr[[i]],a)))/den,0.)
+            b <- vapply(1:3,function(i) sum(bin(tt[[i]])*log2(bin(pm(rr[[i]],a))))/den,0.)
+            oi <- (ev(tr+te,a)-ev(tr,a))/den/log(2)
+            op <- c(-1,vapply(1:3,function(i) (lebin(bin(rr[[i]]+tt[[i]]),a)-lebin(bin(rr[[i]]),a))/den/log(2),0.))
+            rbind(c(-log2(10),f),c(-1,b),oi,op)
+          }
+          # Independent small direct online parity calculation verifies beta-ratio identity.
+          small <- c(0L,4L,3L,3L,0L,9L,1L)
+          for(a in aa) for(G in c(1L,2L,10L)) {
+            z <- matrix(0,G,10L); lp <- 0
+            for(j in 2:length(small)) {
+              g <- if(G==1L) 1L else if(G==2L) small[j-1L]%%2L+1L else small[j-1L]+1L
+              v <- small[j]+1L; p <- pm(z,a)
+              lp <- lp+log(sum(p[g,seq(if(v%%2L==1L)1L else 2L,10L,2L)]))
+              z[g,v] <- z[g,v]+1
+            }
+            stopifnot(abs(lp-lebin(bin(z),a))<1e-10)
+          }
+          gen <- function(n) {
+            if(label=="uniform") return(sample.int(10L,n,TRUE)-1L)
+            if(label=="iid_bias") return(sample.int(10L,n,TRUE,prob=c(.14,.06,rep(.1,8)))-1L)
+            if(label %in% labels[3:5]) {
+              delta <- switch(label,parity_small=.01,parity_minus_small=-.01,parity_plus=.05)
+              par <- (sample.int(2L,1L)-1L+c(0L,cumsum(runif(n-1L)>.5+delta)))%%2L
+              return(as.integer(2L*(sample.int(5L,n,TRUE)-1L)+par))
+            }
+            x <- sample.int(10L,n,TRUE)-1L
+            par <- x%%2L
+            refresh <- c(TRUE,par[-1L]!=par[-n] | runif(n-1L)>.2)
+            x[cummax(ifelse(refresh,seq_len(n),0L))]
+          }
+          decisions <- array(0L,c(B,4L,6L))
+          gains <- array(NA_real_,c(B,4L,6L,4L))
+          covers <- matrix(NA_real_,B,4L)
+          for(b in seq_len(B)) {
+            if(proc.time()[["elapsed"]]-start>120) stop("FIXED_B_NOT_COMPLETE; no validation claim")
+            x <- gen(max(scales)); last <- 1L; acc <- matrix(0,10,10)
+            for(s in seq_along(scales)) {
+              n <- scales[s]; p60 <- as.integer(.6*n); p80 <- as.integer(.8*n)
+              tr <- acc+cts(x,last+1L,p60)
+              va <- cts(x,p60+1L,p80); tr80 <- tr+va
+              te <- cts(x,p80+1L,n); acc <- tr80+te; last <- n
+              stopifnot(sum(tr)==p60-1L,sum(acc)==n-1L,sum(te)==n-p80)
+              bf <- vapply(aa,function(a) {e <- ev(acc,a); e[pairs[2,]]-e[pairs[1,]]},numeric(6))
+              up <- apply(bf>=log(10),1,all); down <- apply(bf<=-log(10),1,all)
+              decisions[b,s,] <- as.integer(up)-as.integer(down)
+              covers[b,s] <- min(rowSums(tr80))
+              # Gain summaries a=1 are descriptive; no selection/decision from these.
+              if(!null) { sc <- scores(tr80,te,1); gains[b,s,,] <- t(sc[,pairs[2,]]-sc[,pairs[1,]]) }
+            }
+            rm(x)
+          }
+          rate <- function(v) {
+            k <- sum(v); ci <- binom.test(k,length(v),conf.level=.95)$conf.int
+            sprintf("%d/%d[%.6f,%.6f]",k,length(v),ci[1],ci[2])
+          }
+          relevant <- if(label=="iid_bias") pn %in% c("M02P/M01","M02/M01","M02/M02P") else rep(TRUE,6)
+          event <- apply(decisions[,,relevant,drop=FALSE]==1,1,any)
+          upper <- binom.test(sum(event),B,conf.level=.95)$conf.int[2L]
+          cat(sprintf("GEN=%s SEED=%d NPATH=%d SCALES=%s GLOBAL=%s UPPER=%.8f MIN_COVERAGE=%s\n",label,seed,B,paste(scales,collapse=","),rate(event),upper,paste(apply(covers,2,min),collapse=",")))
+          for(s in seq_along(scales)) for(p in seq_along(pn)) {
+            d <- decisions[,s,p]
+            g <- if(null) "NA" else paste(formatC(apply(matrix(gains[,s,p,],B,4L),2,median),digits=8,format="f"),collapse=",")
+            cat(sprintf("N=%d PAIR=%s PLUS=%s MINUS=%s INCONCLUSIVE=%s MEDIAN_FROZEN_ID_PAR_ONLINE_ID_PAR=%s\n",scales[s],pn[p],rate(d==1),rate(d== -1),rate(d==0),g))
+          }
+          elapsed <- proc.time()[["elapsed"]]-start
+          cat(sprintf("FIXED_B_COMPLETE R=%s SEED=%d ELAPSED=%.3f NULL_GATE=%s ONLINE_PARITY_IDENTITY=PASS\n",getRversion(),seed,elapsed,if(!null)"NA" else if(upper<=.05)"PASS" else "FAIL"))
+          if(null && upper>.05) stop("INDEPENDENT_GLOBAL_FALSE_ALARM_GATE_FAILED; no retuning on this lot")
