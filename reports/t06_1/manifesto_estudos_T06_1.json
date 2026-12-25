@@ -3777,6 +3777,11 @@
           "caminho": ".github/workflows/pi-bayesian-e07-check.yml",
           "git_blob_sha": "363f98943377acf93d1ca1275ba6f4becb10c476",
           "bytes": 677
+        },
+        "workflow_empirico_e07": {
+          "caminho": ".github/workflows/pi-bayesian-e07-empirical.yml",
+          "git_blob_sha": "be988ef01d3568634c1a9692f480973d7d9a79cb",
+          "bytes": 5122
         }
       }
     ]

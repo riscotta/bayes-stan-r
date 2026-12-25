@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: E07 benchmark aprovado, execução fechada preparada
+
+E00–E06 preservadas; C APRESENTADO (recuperação V10), E07 S PREPARADO, X VERIFICADO no escopo do teste sintético corretivo. Benchmark 12.461 s, estimativa 79.844 s <=120, equivalência exata RNG e trajetórias PASS (run 51849597945); T07.1/T07.2 e governança Python PASS, CI integral em andamento. Próxima ação: verificar execução empírica fechada de todas as escalas, sem divulgação parcial e sem alterar protocolo. E08–E10 não iniciadas; T02.6 PENDENTE; sem merge nem gasto adicional.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: E07 regularização focalizada preparada
 
 **Recuperação educacional integrada E05–E07 (V10, 25/12/2026):** na conversa foram apresentados os 6000 dígitos explorados (5999 transições), frequências, matriz 10×10, paridade e heterogeneidade por bloco, os quatro modelos, priors Dirichlet, likelihood ordenada, posterior, evidência, predição cronológica e trechos efetivos de `cts`, `rows`, `pm`, `loge`, `theta_draws` e `scores` em R. Correção de transcrição didática: a linha agregada anterior par (0..9) é 278,311,291,271,290,328,324,291,277,303 (2964; 1460 alvos pares); anterior ímpar 279,314,303,301,323,294,295,315,305,306 (3035; 1505 alvos pares). A matriz original e o contraste descritivo não mudam. C APRESENTADO, não demonstrado. Nenhuma escolha empírica de modelo/prior, ajuste Stan ou análise dos testes finais.

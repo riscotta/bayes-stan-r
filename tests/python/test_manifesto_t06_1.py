@@ -383,6 +383,12 @@ def validate(manifest, tree, provenance):
                     or expected_e07 not in tree
                     or tree[expected_e07] != e07.get("git_blob_sha")):
                 raise ValueError("workflow de executor E07 omitido ou SHA divergente")
+            empirical = study.get("workflow_empirico_e07", {})
+            expected_empirical = ".github/workflows/pi-bayesian-e07-empirical.yml"
+            if (empirical.get("caminho") != expected_empirical
+                    or expected_empirical not in tree
+                    or tree[expected_empirical] != empirical.get("git_blob_sha")):
+                raise ValueError("workflow empirico E07 omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -468,6 +474,7 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_sintetico"), "workflow de QA sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_complementar"), "workflow de QA complementar"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_empirico_e07"), "workflow empirico E07"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_executor_e07"), "workflow de executor E07"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_executor_e07"].update(git_blob_sha="0" * 40), "workflow de executor E07"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_complementar"].update(git_blob_sha="0" * 40), "workflow de QA complementar"),
