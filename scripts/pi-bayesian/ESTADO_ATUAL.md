@@ -1,3 +1,11 @@
+# pi-bayesian — estado vigente (25/12/2026)
+
+## E09 encerrada; E10 aberta
+
+Responsável aprovou explicitamente o encerramento E09 no escopo científico investigado e autorizou E10 sem merge ou gastos adicionais. CI 51855048601 verificada: três jobs SUCCESS (R, Stan sintaxe representativa, Python/governança). E09 encerrada no escopo da primeira rodada, resposta ampla parcial, C APRESENTADO, S CONCLUÍDO NO ESCOPO, X reutiliza evidências verificadas, sem reprodução integral. E10 aberta para relatório científico reproduzível, post e artigo LinkedIn, integração editorial T02.6 e catálogo conforme padrão do repositório, validação e preparação do PR #93. Publicação e merge não autorizados. Preservar D06-02, 480 nulos, isolamento dos testes e lacunas de estruturas superiores. Próxima ação: inspecionar padrão editorial existente e preparar entregáveis sem repetir cálculos válidos.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — E09 resposta científica em integração documental
 
 ## E09 — resposta científica
