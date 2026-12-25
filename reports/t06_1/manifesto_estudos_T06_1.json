@@ -3621,8 +3621,8 @@
           "documentacao": [
             {
               "caminho": "scripts/pi-bayesian/README.md",
-              "git_blob_sha": "9790a16519475d205a725293a7482a1e77c36b1d",
-              "bytes": 4093
+              "git_blob_sha": "a92947846055508614c38901322d9484c158c67d",
+              "bytes": 4235
             }
           ],
           "codigo": [
@@ -3642,6 +3642,31 @@
               "caminho": "reports/pi-bayesian/e07-summary.rds",
               "git_blob_sha": "532c523df11f01839620dbdf70241d6829f83564",
               "bytes": 957133
+            },
+            {
+              "caminho": "reports/pi-bayesian/relatorio_cientifico.md",
+              "git_blob_sha": "fcc59fdf3a3325be2936650d46d9dab4322e9de5",
+              "bytes": 11550
+            },
+            {
+              "caminho": "reports/pi-bayesian/relatorio_cientifico.qmd",
+              "git_blob_sha": "8216e94dd54df88c888062c4c069f9908620b775",
+              "bytes": 854
+            },
+            {
+              "caminho": "reports/pi-bayesian/post_linkedin.md",
+              "git_blob_sha": "44fe54b65ad4b849c47628a58ba8fe6088957c02",
+              "bytes": 1487
+            },
+            {
+              "caminho": "reports/pi-bayesian/artigo_linkedin.md",
+              "git_blob_sha": "d6d318b8045a59d79a600539f7585c85a1dd1bce",
+              "bytes": 5674
+            },
+            {
+              "caminho": "reports/pi-bayesian/estados_e00_e10.md",
+              "git_blob_sha": "3a090c448f02cf5f22d68d2d9cf61a6fe0dc3c70",
+              "bytes": 4941
             }
           ],
           "outputs_versionados": [],
@@ -3699,23 +3724,23 @@
         "versao": {
           "git_commit_de_referencia": "9b287e316008e3daf513deaed2bbc6b5874a08db",
           "identidade_por_arquivo": "git_blob_sha",
-          "versao_especifica_do_estudo": "REGISTRO_POSTERIOR_AO_CORTE; README novo no registro, base científica anterior"
+          "versao_especifica_do_estudo": "REGISTRO_POSTERIOR_AO_CORTE; E10 consolidação documental, D06-02 preservada; E07/E08 evidenciadas nos registros vivos."
         },
         "seed": {
           "valor": null,
           "estado": "PENDENTE_DE_VERIFICACAO",
           "fonte": "scripts/pi-bayesian/README.md",
-          "alcance": "Não há seed científica congelada; smoke não é inferência."
+          "alcance": "Inventário T06.1 não define seed única no README; sementes determinísticas congeladas no contrato e e07_executor.R, execução E07 observada."
         },
         "ambiente": {
           "arquivo_referencia": "config/environment.yml",
           "arquivo_lock": "renv.lock",
           "estado": "REFERENCIA_REPOSITORIO_NAO_VALIDADA_POR_ESTUDO",
-          "excecao": "E02 observou R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1, CmdStan 2.40.0; não valida pipeline científico."
+          "excecao": "E07 observou R 4.5.1, Rmpfr 1.1-3, gmp 0.7-5.1; E02 smoke CmdStan 2.40.0. Não certifica reprodução integral."
         },
         "comandos_documentados": [],
         "estado_reproducao": "NAO_CERTIFICADO_PELA_T06_1",
-        "limites": "Somente registro N1; sem reexecução E02 ou inferência.",
+        "limites": "Inventário N1; E07 execução única observada e E08 síntese N2 verificada em registros próprios; T06.1 não certifica N3/N4 nem homologação editorial.",
         "lacunas_entradas_externas_nao_catalogadas": [],
         "registros_vivos": [
           "scripts/pi-bayesian/CONTRATO.md",

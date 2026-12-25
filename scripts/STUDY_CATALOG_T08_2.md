@@ -918,3 +918,7 @@ No corte original, a T07.6 não possuía pares históricos homólogos e autoriza
 ## Registro posterior ao corte histórico — 22/12/2026
 
 **pi-bayesian** — Estudo aplicado; [README do estudo](pi-bayesian/README.md). Pergunta, objeto, dados, método, estado, resultados, limites e responsável constam nesse README, com as três fontes `pi_bayesian_angio`, `pi_bayesian_pilookup` e `pi_bayesian_generated` e condições de direitos no [DATA_PROVENANCE](../data/DATA_PROVENANCE.md). E00–E02 científicas encerradas no escopo; E03 não iniciada neste corte. Sem resultado empírico, N3/N4, homologação de licença ou estado editorial aprovado. Os cinco eixos T06.2 e os três modos T06.3 de novembro não se aplicam retroativamente; os estados vigentes estão no [registro do estudo](pi-bayesian/ESTADO_ATUAL.md). O manifesto T06.1 possui suplemento posterior específico, separado das 33 fichas históricas. Cobertura atual: 34 estudos (12 laboratórios e 22 aplicados).
+
+## Atualização do registro posterior — 25/12/2026
+
+**pi-bayesian:** E00–E09 encerradas nos escopos científicos, E10 em consolidação. A execução E07 e a auditoria N2 E08 dão evidência de primeira ordem favorecendo M00, não conclusão universal; [relatório científico](../reports/pi-bayesian/relatorio_cientifico.md), [estados T02.6](../reports/pi-bayesian/estados_e00_e10.md), [resumo RDS](../reports/pi-bayesian/e07-summary.rds). Sem certificação N3/N4, homologação de direitos externos ou parecer editorial independente. As 33 fichas e o corte de 22/12 permanecem históricos; cobertura 34.

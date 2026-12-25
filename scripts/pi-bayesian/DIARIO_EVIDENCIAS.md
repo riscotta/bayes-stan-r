@@ -1,3 +1,13 @@
+# pi-bayesian — E10 consolidação editorial (25/12/2026)
+
+E00–E09 científicos encerrados nos escopos aprovados; D06-02 imutável; E10 em consolidação documental, a partir de `3d1bf93b426bbdbdf47a952ec33899a6f9f1b3fb`. Entregáveis: [relatório](../../reports/pi-bayesian/relatorio_cientifico.md), [Quarto](../../reports/pi-bayesian/relatorio_cientifico.qmd), [post](../../reports/pi-bayesian/post_linkedin.md), [artigo](../../reports/pi-bayesian/artigo_linkedin.md), [T02.6 por etapa](../../reports/pi-bayesian/estados_e00_e10.md). README, índices e suplemento T06.1 atualizados sem alterar o corte histórico. C APRESENTADO (aprendizagem não demonstrada globalmente), S CONCLUÍDO NO ESCOPO da primeira rodada, resposta ampla parcial; X VERIFICADO para E07 execução única, E08 reconstituição/auditoria N2 e integridade do RDS (SHA256 conferido novamente na E10), não N3/N4 ou reprodução integral. Quarto/R indisponíveis localmente, fonte preparada e não renderizada. E10 não encerrada: CI do commit editorial e parecer independente a verificar. T02.6 instanciado, onze PENDENTE por ausência de parecer editorial independente para SHA final; não reabre ciência. Sem novos cálculos, mudanças de modelo, merge, publicação ou gasto adicional.
+
+**Retificação de transcrição E09:** o registro histórico menciona três geradores iniciais; o congelamento D06-02 e o diário confirmam seis geradores fixos (dois iid e quatro M02-P), 80 trajetórias independentes em cada, total 480; 0/80 falsos alarmes BF+ robustos no evento específico de cada gerador. Limite superior bilateral exato 95% 4,506404% por gerador, não simultâneo. A conjunção confirmatória é subconjunto do evento calibrado; não se estende a outras declarações. Nenhuma alteração de resultado ou critério.
+
+**Próxima ação:** verificar CI automática da consolidação; após sucesso, revisão independente editorial no SHA final e decisão de encerramento/publicação separada. Preservar PR #93 draft e isolamento.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
 # pi-bayesian — estado vigente (25/12/2026)
 
 ## E09 encerrada; E10 aberta
