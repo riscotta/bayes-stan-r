@@ -1,5 +1,20 @@
 # Diário de evidências — índice vigente em 25/12/2026
 
+## 25/12/2026 — validação focal dos nulos adicionais, QA-01
+EXE: commit 6282d2096e78eab3624de4dde26e10713c9d18c1, [run 51788074474](https://github.com/riscotta/bayes-stan-r/actions/runs/51788074474); quatro jobs de calibração completados SUCCESS, logs consultados. R 4.5.1, 80 caminhos por gerador, quatro prefixos; todos 80 indicadores globais iguais a zero, limite superior bilateral exato 0.04506403507, PASS.
+| Gerador | Job | Seed | Tempo s | M02/M02-P +/−/0 em 10^4 | 10^5–10^7 |
+|---|---:|---:|---:|---|---|
+| paridade +.01 | 160102766360 | 6122601 | 62.450 | 0/66/14 | 0/80/0 em cada |
+| paridade -.01 | 160102766343 | 6122602 | 63.745 | 0/69/11 | 0/80/0 em cada |
+| paridade +.05 | 160102766061 | 6122603 | 66.388 | 0/80/0 | 0/80/0 em cada |
+| paridade assimétrica | 160102766395 | 6122604 | 88.121 | 0/80/0 | 0/80/0 em cada |
+
+Os quatro nulos passaram D06-01 no par relevante; preservados dois iid anteriores, não combinar ICs nem reivindicar risco de ganho binário. [CI do pré-registro 51788079264](https://github.com/riscotta/bayes-stan-r/actions/runs/51788079264) jobs 160102781074 Stan, 160102781424 governança, 160103005882 R, todos SUCCESS. Job de checks 160102766442 CANCELLED no setup R antes da execução científica; repetido somente esse job, 160104833394 SUCCESS, seed 6122605, R 4.5.1, 2.086 s de cálculo, QA_SCORE_NUMERIC_INDEX_PPC_CHECKS_PASS e QA_COMPLETE observados diretamente. Quatro scores vs loop direto em toda grade, integração em contagem grande vs Beta, normalização, fronteiras, limiar e asserções de índices PASS. PPC de janela de validação (399 trajetórias, 8 discrepâncias), p2 na ordem fixada no contrato:
+- adequate: .05,.19,.12,.345,.55,.005,.775,.69; flag 6.
+- periodic: .895,.89,.03,.03,.03,.03,.37,.725; nenhuma flag.
+- regime: .005,.005,.005,.045,.005,.005,.275,.005; flags 1,2,3,5,6,8.
+A flag no caso adequado e ausência no periódico não são falhas de execução, nem comprovam calibração de adequação: um modelo Markov de identidade pode representar alternância de classe e o teste focal não estima taxas de acerto; não retunar após observar. O regime revelou inadequação em seis discrepâncias. Protocolo conservador impede conclusão conjunta diante de flag e preserva resultados. QA-01 validado no escopo de quatro nulos pré-fixados; QA-02/03 regras explícitas (isolamento operacional real futuro); QA-04/05 diagnóstico, estimandos e cobertura definidos, PPC focal executado; QA-06 checks PASS; QA-07 precisão MC e limites definidos; QA-08 execução R e CI verificados, sem novo ajuste Stan ou alegação de reprodução integral; QA-09 escopo preservado; QA-10 registros atualizados. Autoverificação focalizada do executor, não revisão independente. E06 aberta, não congelada; E07 não iniciada.
+
 ## 25/12/2026 — pré-registro de saneamento
 DOC: parecer QA-E06-20261225 NO SHA 2d5f77363394bf5975b02a51080a399b166e9562, NÃO APTO; QA-01–03 bloqueantes, QA-04–09 materiais, QA-10 menor. Autorização do responsável para sanar no mesmo chat; matriz de decisão, limites de erro por gerador, isolamento cego, estimandos/diagnósticos e testes focais no adendo do CONTRATO. Novo workflow E06-QA, quatro nulos M02-P, B80 por nulo, seeds 6122601..6122604; job checks 6122605. Mantidos resultados independentes iid, sem rerun. Execução e CI ainda NÃO observadas; nenhum dado de π. Revisão focalizada do executor não é novo QA independente.
 
