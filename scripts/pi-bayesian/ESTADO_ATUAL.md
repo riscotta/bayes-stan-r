@@ -1,3 +1,8 @@
+# ESTADO VIGENTE — 25/12/2026, saneamento E06 pré-registrado
+
+E00–E05 científicas preservadas; E06 NÃO ENCERRADA, E07–E10 NÃO INICIADAS, T02.6 PENDENTE. Parecer QA-E06-20261225 NÃO APTO em 2d5f77363394bf5975b02a51080a399b166e9562. Responsável autorizou saneamento nesta conversa; plano, matriz, isolamento e controles adicionais pré-registrados no CONTRATO. Dois nulos iid anteriores preservados; nova execução ainda não observada. Próxima ação: verificar logs do novo workflow e CI; sem retuning, sem exposição de pi, sem merge ou custo adicional. Revisão focalizada posterior necessária (não confundir executor nesta conversa com novo revisor independente).
+
+## Histórico preservado
 # ESTADO VIGENTE — 25/12/2026, E06 calibrada e pendente de QA crítico
 
 E00–E05 encerradas e preservadas (E05 descrição 1–6000); E06 especificação e calibração sintética verificadas, C APRESENTADO, S PREPARADO PARA REVISÃO, X VERIFICADO no escopo dos pilotos e lote independente. NÃO ENCERRADA. E07–E10 não iniciadas; T02.6 PENDENTE; PR #93 draft, sem merge, gastos adicionais ou inferência empírica.

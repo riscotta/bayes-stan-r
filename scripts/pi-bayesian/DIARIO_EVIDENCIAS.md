@@ -1,4 +1,7 @@
-# Diário de evidências — índice vigente em 24/12/2026
+# Diário de evidências — índice vigente em 25/12/2026
+
+## 25/12/2026 — pré-registro de saneamento
+DOC: parecer QA-E06-20261225 NO SHA 2d5f77363394bf5975b02a51080a399b166e9562, NÃO APTO; QA-01–03 bloqueantes, QA-04–09 materiais, QA-10 menor. Autorização do responsável para sanar no mesmo chat; matriz de decisão, limites de erro por gerador, isolamento cego, estimandos/diagnósticos e testes focais no adendo do CONTRATO. Novo workflow E06-QA, quatro nulos M02-P, B80 por nulo, seeds 6122601..6122604; job checks 6122605. Mantidos resultados independentes iid, sem rerun. Execução e CI ainda NÃO observadas; nenhum dado de π. Revisão focalizada do executor não é novo QA independente.
 
 ## 25/12/2026 — lote independente executado e revisão focalizada
 EXE commit e47ffa07effed73097836903eeafdd33bc039579, [run 51780387847](https://github.com/riscotta/bayes-stan-r/actions/runs/51780387847), seis jobs SUCCESS; CI [51780393025](https://github.com/riscotta/bayes-stan-r/actions/runs/51780393025) 3/3 SUCCESS. R 4.5.1, seeds 6122501..6122506, 240 trajetórias completas N=10^7, quatro escalas aninhadas. Não rerodados pilotos. Limites/código pré-registrados antes de execução. Todos os logs FIXED_B_COMPLETE e ONLINE_PARITY_IDENTITY=PASS.

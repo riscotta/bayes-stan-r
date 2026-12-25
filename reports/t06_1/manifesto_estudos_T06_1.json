@@ -3621,8 +3621,8 @@
           "documentacao": [
             {
               "caminho": "scripts/pi-bayesian/README.md",
-              "git_blob_sha": "e9df77be0ac929bf08f2b3e93a7a482a35fa0234",
-              "bytes": 3173
+              "git_blob_sha": "24f15af4302889638ff07d6bb78e9d238953225c",
+              "bytes": 3455
             }
           ],
           "codigo": [],
@@ -3751,6 +3751,11 @@
           "caminho": ".github/workflows/pi-bayesian-e06-calibration.yml",
           "git_blob_sha": "16a80f2e04f83f89a5478bc36f57fd611445415f",
           "bytes": 6834
+        },
+        "workflow_qa_sintetico": {
+          "caminho": ".github/workflows/pi-bayesian-e06-qa.yml",
+          "git_blob_sha": "e53c6f262a3e6d9ca5301f0c8c4d2de5855f5231",
+          "bytes": 9396
         }
       }
     ]

@@ -365,6 +365,12 @@ def validate(manifest, tree, provenance):
                     or expected_calibration not in tree
                     or tree[expected_calibration] != calibration.get("git_blob_sha")):
                 raise ValueError("workflow de calibracao independente omitido ou SHA divergente")
+            qa = study.get("workflow_qa_sintetico", {})
+            expected_qa = ".github/workflows/pi-bayesian-e06-qa.yml"
+            if (qa.get("caminho") != expected_qa
+                    or expected_qa not in tree
+                    or tree[expected_qa] != qa.get("git_blob_sha")):
+                raise ValueError("workflow de QA sintetico omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -448,6 +454,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_validacao_sintetica"), "workflow de validacao sintetica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_validacao_sintetica"].update(git_blob_sha="0" * 40), "workflow de validacao sintetica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_sintetico"), "workflow de QA sintetico"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_sintetico"].update(git_blob_sha="0" * 40), "workflow de QA sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_calibracao_independente"].update(git_blob_sha="0" * 40), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_base_analitica"].update(git_blob_sha="0" * 40), "workflow de base analitica"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["registros_vivos"].pop(), "registros vivos"),
