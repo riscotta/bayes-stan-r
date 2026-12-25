@@ -1,5 +1,23 @@
 # pi-bayesian — contrato científico vigente (25/12/2026)
 
+## E09 — resposta científica
+
+E09 autorizada pelo responsável após encerramento E08. Síntese científica elaborada a partir dos resultados E06–E08 já verificados; nenhum cálculo novo, ajuste, seleção, mudança de critérios ou acesso a novos alvos. C APRESENTADO, não demonstrado; S resposta parcial à pergunta ampla, concluída para primeira rodada; X reutiliza evidências verificadas, sem reprodução integral. Parecer do executor. E09 em integração documental; E10 não iniciada; T02.6 PENDENTE. Não ampliar famílias sem decisão material e novo protocolo. A resposta original sobre paridade: ganho preditivo local observado contra M01 na maior escala, mas evidência marginal e regra conjunta não sustentam declaração confirmatória de dependência. M00 favorecido na família investigada. Não confundir ausência de declaração com ausência de estrutura.
+
+| Eixo | Resposta E09 | Evidência e limites |
+|---|---|---|
+| Frequências | RESPONDIDO no prefixo e condicional a M01 | N=10^7: contagens 999440,999333,1000306,999964,1001093,1000466,999337,1000207,999814,1000040. Treino a=1: theta0 média .09991268346, ICred95% [.09967285761,.1001527619]. Não extrapolar a infinito. |
+| Dependência | RESPONDIDO primeira ordem; ordens maiores NÃO EXECUTADO | M02-P, N=10^7, a=1, prefixo completo: Delta_P=.0005999805741, ICred95% [-.000019078653,.001232421992], P(Delta>0)=.9708 condicional ao modelo. MI média M02-P .000001415913264 bits e M02 .00001204596879 bits; não prova dependência. |
+| Estruturas | NÃO EXECUTADO para periodicidade, defasagens superiores, posição, regimes e latentes | Não inferir ausência por modelos de primeira ordem; requer novo desenho e teste não utilizado ou rótulo exploratório. |
+| Evidência | RESPONDIDO primeira rodada | 24/24 pares-escala favorecem denominador em quatro priors; M00 preferido. N=10^7 a=1 log BF vs M00: M01 -61.57961, M02-P -112.99768, M02 -481.64634. Não são probabilidades de modelos. |
+| Predição | RESPONDIDO no protocolo congelado | N=10^7 M02-P/M01 a=1: ganhos identidade/paridade congelado 1.159000943e-6/6.872724416e-7, online 1.213705215e-6/7.388405746e-7 bits/alvo; positivos em quatro priors, identidade negativa na validação, BF desfavorável, conjunção falsa. Nenhuma declaração confirmatória. |
+| Detectabilidade | CENÁRIO CONDICIONAL sintético | 480 trajetórias nulas preservadas; três geradores iniciais 0/80 cada, limite superior bilateral 95% 4.506404% por gerador, não simultâneo. Controles fortes +.05 e identidade vetados pela adequação apesar de BF e ganho; sem garantia de poder ou ausência de efeito. |
+| Normalidade infinita/ausência universal de estrutura | NÃO IDENTIFICÁVEL | Prefixos finitos aninhados, não replicações independentes. |
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
+# pi-bayesian — contrato científico vigente (25/12/2026)
+
 ## E08 — encerramento formal e CI final (25/12/2026)
 
 E08 ENCERRADA no escopo científico-diagnóstico pela política simplificada aprovada e verificação focal do executor em 25/12/2026. C APRESENTADO (não demonstrado globalmente); S CONCLUÍDO NO ESCOPO da primeira rodada M00/M01/M02-P/M02 e quatro escalas; X VERIFICADO quanto à execução E07, integridade e leitura E08 e integração documental, sem afirmar reprodução integral ou revisão independente. CI automática [51854557030](https://github.com/riscotta/bayes-stan-r/actions/runs/51854557030), HEAD documental `295152ac2c2378ffac6435f2e1f1e3bb4a67e1a3`, três jobs SUCCESS: Python/governança, Stan sintaxe representativa, R sintaxe/testes. Diagnóstico R E08 [51853016339](https://github.com/riscotta/bayes-stan-r/actions/runs/51853016339) SUCCESS, job 160310061153. Registros educacionais e parecer científico consolidados no commit citado. Nenhum recálculo, retuning, mudança de protocolo, merge ou publicação; D06-02 e 480 nulos preservados. E09–E10 NÃO INICIADAS; T02.6 PENDENTE, PR #93 draft. Próxima ação: somente mediante autorização específica, planejar/abrir E09 conforme V11, sem assumir novos recursos ou famílias.

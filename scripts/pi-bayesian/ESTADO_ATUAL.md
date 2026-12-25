@@ -1,3 +1,13 @@
+# ESTADO VIGENTE — E09 resposta científica em integração documental
+
+## E09 — resposta científica
+
+E09 autorizada pelo responsável após encerramento E08. Síntese científica elaborada a partir dos resultados E06–E08 já verificados; nenhum cálculo novo, ajuste, seleção, mudança de critérios ou acesso a novos alvos. C APRESENTADO, não demonstrado; S resposta parcial à pergunta ampla, concluída para primeira rodada; X reutiliza evidências verificadas, sem reprodução integral. Parecer do executor. E09 em integração documental; E10 não iniciada; T02.6 PENDENTE. Não ampliar famílias sem decisão material e novo protocolo. A resposta original sobre paridade: ganho preditivo local observado contra M01 na maior escala, mas evidência marginal e regra conjunta não sustentam declaração confirmatória de dependência. M00 favorecido na família investigada. Não confundir ausência de declaração com ausência de estrutura.
+
+Próxima ação: verificar CI documental e decidir escopo de encerramento E09, preservando lacunas. Não iniciar E10.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
 # ESTADO VIGENTE — 25/12/2026: E08 encerrada no escopo científico-diagnóstico
 
 ## E08 — encerramento formal e CI final (25/12/2026)

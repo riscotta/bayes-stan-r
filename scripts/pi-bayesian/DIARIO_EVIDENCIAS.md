@@ -1,3 +1,13 @@
+# Diário de evidências — índice vigente
+
+## E09 — resposta científica
+
+E09 autorizada pelo responsável após encerramento E08. Síntese científica elaborada a partir dos resultados E06–E08 já verificados; nenhum cálculo novo, ajuste, seleção, mudança de critérios ou acesso a novos alvos. C APRESENTADO, não demonstrado; S resposta parcial à pergunta ampla, concluída para primeira rodada; X reutiliza evidências verificadas, sem reprodução integral. Parecer do executor. E09 em integração documental; E10 não iniciada; T02.6 PENDENTE. Não ampliar famílias sem decisão material e novo protocolo. A resposta original sobre paridade: ganho preditivo local observado contra M01 na maior escala, mas evidência marginal e regra conjunta não sustentam declaração confirmatória de dependência. M00 favorecido na família investigada. Não confundir ausência de declaração com ausência de estrutura.
+
+DOC: síntese derivada de E06 D06-02, E07 run 51850012490, E08 run 51853016339 e CI 51854557030; matriz atualizada no CONTRATO. Na conversa: comparação marginal, Beta marginal do zero, contraste posterior versus probabilidade de modelo, MI e ganho preditivo; limites de detectabilidade e escopo. Sem nova inferência.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
 # Diário de evidências — índice vigente em 25/12/2026
 
 ## E08 — encerramento formal e CI final (25/12/2026)
