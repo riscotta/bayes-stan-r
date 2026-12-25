@@ -377,6 +377,12 @@ def validate(manifest, tree, provenance):
                     or expected_complement not in tree
                     or tree[expected_complement] != qa_complement.get("git_blob_sha")):
                 raise ValueError("workflow de QA complementar omitido ou SHA divergente")
+            e07 = study.get("workflow_executor_e07", {})
+            expected_e07 = ".github/workflows/pi-bayesian-e07-check.yml"
+            if (e07.get("caminho") != expected_e07
+                    or expected_e07 not in tree
+                    or tree[expected_e07] != e07.get("git_blob_sha")):
+                raise ValueError("workflow de executor E07 omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:
@@ -462,6 +468,8 @@ class ManifestTest(unittest.TestCase):
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_calibracao_independente"), "workflow de calibracao independente"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_sintetico"), "workflow de QA sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_qa_complementar"), "workflow de QA complementar"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0].pop("workflow_executor_e07"), "workflow de executor E07"),
+            (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_executor_e07"].update(git_blob_sha="0" * 40), "workflow de executor E07"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_complementar"].update(git_blob_sha="0" * 40), "workflow de QA complementar"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_qa_sintetico"].update(git_blob_sha="0" * 40), "workflow de QA sintetico"),
             (lambda d: d["suplemento_pos_corte"]["estudos"][0]["workflow_calibracao_independente"].update(git_blob_sha="0" * 40), "workflow de calibracao independente"),

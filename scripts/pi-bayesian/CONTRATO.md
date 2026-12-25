@@ -2,6 +2,10 @@
 
 **ESTADO VIGENTE:** E00–E06 cientificamente encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada e verificações sintéticas no escopo revisado). E07 aberta para implementação e verificação; execução empírica não iniciada. E08–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
 
+## E07 — implementação e pré-verificação (25/12/2026)
+
+Executor conjugado R 4.5.1 implementado a partir dos kernels E06, grades e critérios imutáveis. O teste focal compara scores congelado/online dos dois alvos com loop direto, testa futuro, fronteiras, conjunção, publicação atômica e execução sintética de uma escala 10^7 (todas as priors, modelos, splits, PPC e estimandos), com medição de tempo e memória. Nenhuma repetição dos 480 nulos. Execução empírica somente após inspeção da evidência e viabilidade; código não acessa π neste commit. E08 não iniciada. Não mudar critérios.
+
 ## D06-02 — APROVADA: congelamento científico E06 e abertura E07 (25/12/2026)
 
 Responsável aprovou expressamente o congelamento e o encerramento da E06 no escopo revisado, a atualização dos registros oficiais e a abertura da E07 conforme V9. Referência imutável da especificação científica revisada: [c9ae4d1d94797cc57fb0ca06d591cc3283b043e7](https://github.com/riscotta/bayes-stan-r/commit/c9ae4d1d94797cc57fb0ca06d591cc3283b043e7). A revisão focalizada final considerou os dez achados suficientemente tratados no escopo da E06, sem nova simulação, e confirmou CI final [51805789428](https://github.com/riscotta/bayes-stan-r/actions/runs/51805789428) 3/3 SUCCESS; execução complementar [51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867) 5/5 SUCCESS. Revisão nesta conversa também executora, não certificação independente humana nem reprodução integral. A aprovação expressa encerra a etapa no alcance de especificação e verificações sintéticas, não valida adequação a π nem execução empírica.

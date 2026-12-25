@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: E07 executor preparado, verificação sintética solicitada
+
+E00–E06 cientificamente encerradas no escopo; D06-02 inalterada. CI documental 51806999414 observada SUCCESS (3/3 jobs). E07 C APRESENTADO, S PREPARADO, X PREPARADO (executor R, teste/benchmark ainda não verificados). Sem exposição de π ou reprodução empírica. Próxima ação: consultar execução sintética única e custo antes de autorizar tecnicamente o caminho fechado para π. E08–E10 não iniciadas; T02.6 PENDENTE; PR #93 draft, sem merge/gasto adicional/publicação.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: E06 encerrada e E07 aberta
 
 E00–E05 preservadas. E06 cientificamente ENCERRADA por aprovação expressa do responsável (D06-02), no escopo revisado de especificação congelada e validação sintética. C APRESENTADO (não demonstrado globalmente), S CONCLUÍDO NO ESCOPO da especificação, X VERIFICADO no alcance dos controles/pilotos, sem alegação de reprodução integral ou adequação empírica. Commit de referência congelado [c9ae4d1d94797cc57fb0ca06d591cc3283b043e7](https://github.com/riscotta/bayes-stan-r/commit/c9ae4d1d94797cc57fb0ca06d591cc3283b043e7); [CI 51805789428](https://github.com/riscotta/bayes-stan-r/actions/runs/51805789428) 3/3 SUCCESS e [run complementar 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867) 5/5 SUCCESS. Seis geradores nulos, 480 trajetórias, todos os gates aprovados no escopo, não repetir. Dez achados tratados suficientemente para congelamento; regra conjunta conservadora, adequação de ambos os modelos pode vetar evidência e ganho favoráveis; relatar separadamente sem inferir igualdade/ausência.

@@ -3621,11 +3621,22 @@
           "documentacao": [
             {
               "caminho": "scripts/pi-bayesian/README.md",
-              "git_blob_sha": "4a57fe68957b5b2909ba034c302d30aea75a7410",
-              "bytes": 3546
+              "git_blob_sha": "9790a16519475d205a725293a7482a1e77c36b1d",
+              "bytes": 4093
             }
           ],
-          "codigo": [],
+          "codigo": [
+            {
+              "caminho": "scripts/pi-bayesian/e07_executor.R",
+              "git_blob_sha": "1ad61da4907f6a7795d9d7c53220f060cd79586e",
+              "bytes": 11442
+            },
+            {
+              "caminho": "scripts/pi-bayesian/e07_test.R",
+              "git_blob_sha": "ca377859a3d56df03e3ad8ebdde92949a318d7b4",
+              "bytes": 3946
+            }
+          ],
           "relatorios_versionados": [],
           "outputs_versionados": [],
           "placeholders_diretorio_versionados": []
@@ -3761,6 +3772,11 @@
           "caminho": ".github/workflows/pi-bayesian-e06-qa-complement.yml",
           "git_blob_sha": "c088b3e622e5e6d734d3002c744ccd6d65617835",
           "bytes": 16047
+        },
+        "workflow_executor_e07": {
+          "caminho": ".github/workflows/pi-bayesian-e07-check.yml",
+          "git_blob_sha": "363f98943377acf93d1ca1275ba6f4becb10c476",
+          "bytes": 677
         }
       }
     ]
