@@ -10,15 +10,15 @@ QA07: positivos sintéticos independentes, B=6 por gerador e escala. As contagen
 | paridade +.05 | 160157027543 | 6/6/0/6/0 | 6/6/0/6/0 | 83.248 |
 | paridade -.01 | 160157027799 | 0/6/5/1/0 | 6/6/6/6/6 | 82.737 |
 | identidade somente | 160157027955 | 6/6/0/6/0 | 6/6/0/6/0 | 106.012 |
-| paridade +.01 | 160157027741 | pendente | pendente | — |
+| paridade +.01 | 160157027741 | 0/6/6/0/0 | 6/6/6/6/6 | 104.771 |
 
 IC exato bilateral 95% para a conjunção: 0/6=[0,.4592581264], 6/6=[.5407418736,1]. Os controles fortes +.05 e identidade somente mostram que a regra de adequação em ambos modelos e todas priors pode vetar declarações conjuntas mesmo quando BF e ganho são favoráveis. A exigência é conservadora, não medir adequação global nem concluir ausência de estrutura; o diagnóstico de adequação do comparador pode ser incompatível com uma forte distinção entre modelos. Os logs agregados não isolam qual modelo/prior gerou as flags. Não mudar o critério após resultados; eventual mudança material requer decisão específica e validação proporcional. Apresentar os componentes separadamente. Sem limiar de poder mínimo, sem repetir nulos. Resultados apenas sintéticos.
 
-CI inicial [51805118650](https://github.com/riscotta/bayes-stan-r/actions/runs/51805118650): Stan SUCCESS; governança falhou por hash do README do próprio estudo desatualizado no manifesto; check R dependente falhou por gate da governança. Correção focal do hash e tamanho, sem relaxar testes. Nova CI pendente. E06 não encerrada; E07 não iniciada. Próxima ação: verificar job remanescente e CI, registrar conclusão e solicitar revisão focalizada separada sem novos cálculos desnecessários.
+CI inicial [51805118650](https://github.com/riscotta/bayes-stan-r/actions/runs/51805118650): Stan SUCCESS; governança falhou por hash do README do próprio estudo desatualizado no manifesto; check R dependente falhou por gate da governança. Correção focal do hash e tamanho, sem relaxar testes. Todos os cinco jobs complementares SUCCESS, logs consultados. Nova CI do HEAD a verificar. E06 não encerrada; E07 não iniciada. Próxima ação: revisão focalizada separada sem novos cálculos desnecessários.
 
 
 ## Regularização complementar — pré-registro
-DOC: revisão focalizada do SHA afc73c49a4caba0c166d298cbe26486503367177 e autorização posterior; achados 02,03,04,06,07,10 tratados por workflow separado, conforme adendo do CONTRATO. Resultado ainda não observado. Não reexecutar nulos nem usar π.
+DOC: revisão focalizada do SHA afc73c49a4caba0c166d298cbe26486503367177 e autorização posterior; achados 02,03,04,06,07,10 tratados por workflow separado, conforme adendo do CONTRATO. Resultado ainda não observado naquele pré-registro. Não reexecutar nulos nem usar π.
 
 ## 25/12/2026 — validação focal dos nulos adicionais, QA-01
 EXE: commit 6282d2096e78eab3624de4dde26e10713c9d18c1, [run 51788074474](https://github.com/riscotta/bayes-stan-r/actions/runs/51788074474); quatro jobs de calibração completados SUCCESS, logs consultados. R 4.5.1, 80 caminhos por gerador, quatro prefixos; todos 80 indicadores globais iguais a zero, limite superior bilateral exato 0.04506403507, PASS.

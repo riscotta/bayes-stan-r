@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: E06 regularização complementar executada, revisão pendente
+
+E00–E05 preservadas. E06 aberta, não congelada; E07–E10 não iniciadas, T02.6 PENDENTE. [Run complementar 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867), commit bc160370e545f808464e5f0e401bf328273ab3a4: 5/5 SUCCESS, QA02/03/04/06 PASS, QA07 quatro positivos avaliados em 10^4 e 10^6 sem poder mínimo e sem retuning. A regra conjunta veta controles fortes por adequação (BF e ganho positivos), limitação material de interpretação, não falha de código. Preservar componentes e não inferir ausência de estrutura; não alterar critério sem decisão específica. QA10 manifesto atualizado; CI do HEAD a verificar. Nenhuma exposição a π, nenhum nulo repetido, nenhum merge/publicação/gasto adicional. Próxima ação única: revisão focalizada do saneamento com resultados observados, sem reprocessar; decisão de congelamento permanece do responsável.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: E06 testes complementares em conclusão
 
 Autoverificação no commit bc160370e545f808464e5f0e401bf328273ab3a4, [run 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867): QA02/03/04/06 testes focais PASS; QA07 três controles completos, +.01 pendente; regra conjunta conservadora, resultados separados no diário. Correção focal do hash README no manifesto, CI a verificar. E00–E05 preservadas; E06 não congelada, E07–E10 não iniciadas, T02.6 pendente. Nenhum nulo repetido, nenhum dado de π. Próxima ação: verificar job e CI, registrar evidências finais e submeter revisão científica focalizada. Sem merge/publicação/gasto adicional.
