@@ -1,14 +1,14 @@
 # pi-bayesian — dígitos de π
 
-**Classe:** Estudo aplicado (registro posterior ao corte histórico de 33 unidades).
+**Classe:** Estudo aplicado.
 
 - **Pergunta:** quais estruturas probabilísticas de primeira ordem recebem evidência e melhoram a previsão nos prefixos decimais finitos de π? [Contrato científico](CONTRATO.md).
 - **Objeto:** dígitos decimais ordenados, zero par, quatro prefixos aninhados 10^4–10^7; estimandos de frequência, contraste condicional, informação mútua, BF e ganho preditivo.
 - **Dados:** geração matemática própria em R/MPFR; `pi_bayesian_generated`, `pi_bayesian_angio` e `pi_bayesian_pilookup` no [inventário de proveniência](../../data/DATA_PROVENANCE.csv). Nenhum bruto versionado; fontes externas para confronto, direitos de redistribuição não homologados.
 - **Método:** M00/M01/M02-P/M02, Dirichlet simétrica a=.5,1,10,50, evidência marginal exata, previsão cronológica e calibração sintética. R conjugado e draws diretos; Stan apenas referência técnica e smoke de infraestrutura.
-- **Estado:** E00–E09 encerradas nos respectivos escopos científicos (E05 somente 1–6000; E06 congelada D06-02); E10 consolidação final com [parecer QA](../../reports/pi-bayesian/QA-E10-20261225.md) e ajustes incorporados; integração documental validada pela [CI 51859663731](https://github.com/riscotta/bayes-stan-r/actions/runs/51859663731) (3/3 SUCCESS no SHA `cb6b57fbdeb6da6b47b3dedbe6b7417a5f70458f`); sem nova ciência. Merge autorizado condicionalmente; gate de revisão distinta ainda não comprovado. [Estado vigente](ESTADO_ATUAL.md) e [T02.6 por etapa](../../reports/pi-bayesian/estados_e00_e10.md), sem promoção editorial independente.
+- **Estado:** E00–E10 encerradas no escopo científico da primeira rodada (E05 somente 1–6000; E06 congelada D06-02); E10 consolidação final com [parecer QA](../../reports/pi-bayesian/QA-E10-20261225.md) e ajustes incorporados; [CI 51860971218](https://github.com/riscotta/bayes-stan-r/actions/runs/51860971218) aprovada e [PR #93](https://github.com/riscotta/bayes-stan-r/pull/93) integrado à main (`ddde065ea38b424dda28950d702784aa526f3664`), com aprovação do responsável registrada no PR; sem nova ciência nem certificação independente por etapa. [Estado vigente](ESTADO_ATUAL.md) e [T02.6 por etapa](../../reports/pi-bayesian/estados_e00_e10.md), sem promoção editorial independente.
 - **Resultados:** 24/24 pares-escala favorecem o modelo menos complexo em todas as priors; zero conjunções confirmatórias. Pequeno ganho local M02-P/M01 na maior escala; não evidência confirmatória de dependência. [Relatório](../../reports/pi-bayesian/relatorio_cientifico.md), [resumo RDS](../../reports/pi-bayesian/e07-summary.rds), [diário](DIARIO_EVIDENCIAS.md).
-- **Limites:** resposta parcial, prefixos dependentes, nenhuma conclusão sobre normalidade infinita, estruturas de ordem superior ou independência universal. N2 auditado; execução E07 única observada, não reprodução integral N3/N4; sem merge/publicação/gasto adicional autorizado.
+- **Limites:** resposta parcial, prefixos dependentes, nenhuma conclusão sobre normalidade infinita, estruturas de ordem superior ou independência universal. N2 auditado; execução E07 única observada, não reprodução integral N3/N4; sem publicação externa ou gasto adicional autorizado.
 - **Responsável:** Ricardo Scotta. Parecer focal em contexto separado favorável com ajustes incorporados; homologação independente T02.6 permanece pendente.
 
 ## Reprodução

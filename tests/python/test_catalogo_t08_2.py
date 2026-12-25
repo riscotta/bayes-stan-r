@@ -18,7 +18,7 @@ SCIENTIFIC = ROOT / "reports/t06_2/estados_reprodutibilidade_T06_2.json"
 MODES = ROOT / "reports/t06_3/modos_operacionais_T06_3.json"
 PROVENANCE = ROOT / "data/DATA_PROVENANCE.md"
 
-IDS = re.compile(r"(?m)^### \x60([a-z0-9_]+)\x60[ \t]*$")
+IDS = re.compile(r"(?m)^### \x60([a-z0-9_-]+)\x60[ \t]*$")
 TAX = re.compile(r"(?m)^\| \[\x60([^/]+)\/\x60\]\([^)]*\) \| ([^|]+) \|")
 LINK = re.compile(r"(?<!!)\[[^\]]+\]\(([^)\s]+)\)")
 FIELDS = ("id", "classe", "pergunta", "objeto", "dados", "metodo",
@@ -29,6 +29,28 @@ AXES = ("integridade", "sintese", "pipeline", "inferencia", "validacao_cientific
 OPERATIONS = ("auditoria_rapida", "reexecucao_modelo", "reproducao_desde_dados")
 MAIN_SHA = "9c5f026f0fb4d75517c0a7b11d52d34225b804cc"
 DATE = "2026-11-23"
+PI = "pi-bayesian"
+PI_MAIN = "ddde065ea38b424dda28950d702784aa526f3664"
+# Evidências próprias de dezembro: README, QA-E10, E07 51850012490,
+# E08 51853016339 e T02.6. Não são valores do snapshot de novembro.
+PI_AXES = dict(zip(AXES, (
+    "N1_INVENTARIO_E_HASH_GIT_AUDITADOS",
+    "AUDITORIA_DESCRITIVA_LIMITADA_DOCUMENTADA",
+    "REPRODUCAO_INTEGRAL_NAO_CERTIFICADA",
+    "EXECUCAO_UNICA_OBSERVADA_NAO_REEXECUTADA",
+    "PARECER_DELIMITADO_SEM_HOMOLOGACAO_INDEPENDENTE",
+)))
+PI_MODES = dict(zip(OPERATIONS, (
+    "N2_AUDITORIA_LIMITADA_E08",
+    "EXECUCAO_UNICA_E07_SEM_N3_CERTIFICADO",
+    "N4_NAO_CERTIFICADO",
+)))
+PI_COMMANDS = {
+    "auditoria_rapida": "`sha256sum reports/pi-bayesian/e07-summary.rds`",
+    "reexecucao_modelo": "[workflow E07](../.github/workflows/pi-bayesian-e07-empirical.yml)",
+    "reproducao_desde_dados": "PENDENTE_DE_VERIFICACAO",
+}
+
 
 
 def require(value: bool, detail: str) -> None:
@@ -53,18 +75,27 @@ def validate(raw: str, taxonomy: str, manifest: dict, scientific: dict,
              modes: dict, *, inspect_paths: bool = True) -> bool:
     preamble, entries = split_records(raw)
     classes = dict((name, kind.strip()) for name, kind in TAX.findall(taxonomy))
-    require(len(classes) == 33 and len(entries) == 33,
-            "cobertura historica de 33 IDs")
+    require(len(TAX.findall(taxonomy)) == len(classes) == len(entries) == 34,
+            "cobertura atual de 34 IDs")
     require(set(classes) == set(entries), "IDs distintos da taxonomia")
     require(sum(kind == "Laboratório de modelos" for kind in classes.values()) == 12,
             "laboratorios diferentes de 12")
-    require(sum(kind == "Estudo aplicado" for kind in classes.values()) == 21,
-            "aplicados diferentes de 21")
+    require(sum(kind == "Estudo aplicado" for kind in classes.values()) == 22,
+            "aplicados diferentes de 22")
     by_m = {r["id"]: r for r in manifest["estudos"]}
     by_s = {r["id"]: r for r in scientific["estudos"]}
     by_o = {r["id"]: r for r in modes["estudos"]}
-    require(set(entries) == set(by_m) == set(by_s) == set(by_o),
+    historical = set(entries) - {PI}
+    require(len(historical) == len(by_m) == len(by_s) == len(by_o) == 33
+            and historical == set(by_m) == set(by_s) == set(by_o),
             "IDs incoerentes com fontes independentes")
+    require(sum(classes[i] == "Estudo aplicado" for i in historical) == 21,
+            "aplicados historicos diferentes de 21")
+    later = manifest["suplemento_pos_corte"]["estudos"]
+    require([r["id"] for r in later] == [PI] and
+            classes[PI] == later[0]["classificacao_editorial"] == "Estudo aplicado",
+            "registro de dezembro incoerente")
+    by_m[PI] = later[0]
     require(scientific["data_corte"] == "2026-11-12", "data do snapshot")
     require(MAIN_SHA in preamble and DATE in preamble, "corte editorial")
     require("issue #14" in preamble and "T06.6" in preamble,
@@ -85,19 +116,36 @@ def validate(raw: str, taxonomy: str, manifest: dict, scientific: dict,
             require(count == 1, "campo " + field + " deve ocorrer uma vez: " + study_id)
         require("**classe:** " + classes[study_id] in section,
                 "classe incorreta: " + study_id)
-        require("2026-11-23" in section and MAIN_SHA in section and
-                "manifesto T06.1 \x602026-11-12\x60" in section and
-                "snapshot T06.2 \x602026-11-12\x60" in section and
-                "contrato T06.3 \x602026-11-12\x60" in section,
-                "fonte/corte não declarado: " + study_id)
+        if study_id == PI:
+            require("2026-12-25" in section and PI_MAIN in section and
+                    "2026-12-22" in section and "sem modificar os snapshots" in section
+                    and "NAO_AFERIDO_NESTA_TAREFA" not in section,
+                    "fonte/corte dezembro incorreto")
+            for marker in ("24/24", "zero conjunções confirmatórias", "480 trajetórias nulas",
+                           "D06-02", "onze PENDENTE", "N3/N4 não certificados",
+                           "Quarto não renderizado", "51860971218", "51853016339", "51850012490",
+                           "publicação externa não autorizada", "nenhum bruto versionado"):
+                require(marker.lower() in section.lower(), "ressalva/evidencia pi ausente: " + marker)
+            require("## Registro posterior" not in raw and
+                    "## Atualização do registro posterior" not in raw,
+                    "ficha pi em suplemento")
+        else:
+            require("2026-11-23" in section and MAIN_SHA in section and
+                    "manifesto T06.1 \x602026-11-12\x60" in section and
+                    "snapshot T06.2 \x602026-11-12\x60" in section and
+                    "contrato T06.3 \x602026-11-12\x60" in section,
+                    "fonte/corte não declarado: " + study_id)
         require("PENDENTE_DE_VERIFICACAO" in section,
                 "lacunas omitidas: " + study_id)
         require("não" in section.lower(), "falta limitação: " + study_id)
         for axis in AXES:
             match = re.search(r"(?m)^  - \x60" + axis + r"\x60: \x60([A-Z0-9_]+)\x60", section)
             require(match is not None, "eixo ausente: " + study_id + "/" + axis)
-            require(match.group(1) == by_s[study_id]["estados"][axis]["estado"],
-                    "status T06.2 adulterado: " + study_id + "/" + axis)
+            if study_id == PI:
+                require(match.group(1) == PI_AXES[axis], "status pi adulterado: " + axis)
+            else:
+                require(match.group(1) == by_s[study_id]["estados"][axis]["estado"],
+                        "status T06.2 adulterado: " + study_id + "/" + axis)
         for mode in OPERATIONS:
             match = re.search(r"(?m)^  - \x60" + mode + r"\x60[^\n]+", section)
             require(match is not None, "modo omitido: " + study_id + "/" + mode)
@@ -106,6 +154,11 @@ def validate(raw: str, taxonomy: str, manifest: dict, scientific: dict,
                              "**condição de acesso**", "**evidência observada",
                              "**restrição**"):
                 require(required in line, "dimensao modo: " + study_id + "/" + mode)
+            if study_id == PI:
+                require("`" + PI_MODES[mode] + "`" in line,
+                        "modo pi adulterado: " + mode)
+                require(PI_COMMANDS[mode] in line, "comando pi incorreto: " + mode)
+                continue
             route = modes.get("rotas_documentadas", {}).get(study_id, {}).get(mode)
             expected_status = route["situacao"] if route else by_o[study_id][mode]
             require("\x60" + expected_status + "\x60" in line,
@@ -167,6 +220,11 @@ def validate(raw: str, taxonomy: str, manifest: dict, scientific: dict,
         require(path.is_relative_to(ROOT), "link escapa do repositório")
         if inspect_paths:
             require(path.is_file(), "link relativo quebrado: " + target)
+    # Índice principal: uma linha e uma âncora idêntica por ficha; ordem igual.
+    index = re.findall(r"(?m)^- \[(?:`)([a-z0-9_-]+)`\]\(#([a-z0-9_-]+)\) — ([^\n]+)$", preamble)
+    require(len(index) == 34 and [x[0] for x in index] == list(entries)
+            and all(a == b and c == classes[a] for a, b, c in index),
+            "indice principal incoerente")
     return True
 
 
@@ -179,27 +237,69 @@ class TestCatalogoT082(unittest.TestCase):
         cls.scientific = json.loads(SCIENTIFIC.read_text(encoding="utf-8"))
         cls.modes = json.loads(MODES.read_text(encoding="utf-8"))
 
-    def test_33_fichas_e_evidencias(self) -> None:
+    def test_34_fichas_e_evidencias(self) -> None:
         self.assertTrue(validate(self.content, self.taxonomy, self.manifest,
                                  self.scientific, self.modes))
         self.assertTrue(PROVENANCE.is_file())
 
-    def test_registro_posterior_sem_reescrever_snapshot(self) -> None:
+    def test_pi_na_ficha_principal_sem_reescrever_snapshot(self) -> None:
         self.assertTrue(validate(self.content, self.taxonomy, self.manifest,
                                  self.scientific, self.modes))
-        supplement = self.manifest["suplemento_pos_corte"]["estudos"]
-        self.assertEqual([s["id"] for s in supplement], ["pi-bayesian"])
-        self.assertEqual(supplement[0]["classificacao_editorial"], "Estudo aplicado")
-        suffix = self.content.split("## Registro posterior ao corte histórico — 22/12/2026", 1)[1]
-        for marker in ("[README do estudo](pi-bayesian/README.md)",
-                       "`pi_bayesian_angio`", "`pi_bayesian_pilookup`",
-                       "`pi_bayesian_generated`", "Sem resultado empírico",
-                       "34 estudos", "22 aplicados", "12 laboratórios"):
-            self.assertIn(marker, suffix)
-        self.assertIn("[pi-bayesian](pi-bayesian/README.md) — **Estudo aplicado**",
-                      self.taxonomy)
+        preamble, entries = split_records(self.content)
+        self.assertIn("[`pi-bayesian`](#pi-bayesian)", preamble)
+        self.assertIn("34 estudos", preamble)
+        self.assertIn("22 aplicados", preamble)
+        self.assertIn("12 laboratórios", preamble)
+        self.assertIn("[`pi-bayesian/`](pi-bayesian/README.md) | Estudo aplicado", self.taxonomy)
+        self.assertNotIn("## Registro posterior", self.taxonomy)
+        self.assertEqual(len(self.manifest["estudos"]), 33)
+        self.assertNotIn(PI, {r["id"] for r in self.scientific["estudos"]})
+        self.assertNotIn(PI, {r["id"] for r in self.modes["estudos"]})
         self.assertIn("scripts/pi-bayesian/", (ROOT / "scripts/README.md").read_text(encoding="utf-8"))
         self.assertTrue((ROOT / "scripts/pi-bayesian/README.md").is_file())
+        self.assertIn("onze PENDENTE", entries[PI])
+        for path in ("scripts/pi-bayesian/README.md", "scripts/pi-bayesian/ESTADO_ATUAL.md",
+                     "reports/pi-bayesian/estados_e00_e10.md"):
+            self.assertIn(PI_MAIN, (ROOT / path).read_text(encoding="utf-8"))
+
+    def test_cobertura_diretorios_e_indice_scripts(self) -> None:
+        _, entries = split_records(self.content)
+        actual = {p.parent.name for p in (ROOT / "scripts").glob("*/README.md")
+                  if p.parent.name != "_setup"}
+        self.assertEqual(set(entries), actual)
+        scripts = (ROOT / "scripts/README.md").read_text(encoding="utf-8")
+        self.assertEqual([int(n) for n in re.findall(r"(?m)^### (\d+)\)", scripts)],
+                         list(range(1, 35)))
+        self.assertIn("### 34) pi-bayesian", scripts)
+
+    def test_rejeita_pi_ausente(self) -> None:
+        self.reject_mutation("### `pi-bayesian`", "### `pi-ficticio`",
+                             "IDs distintos da taxonomia")
+
+    def test_rejeita_pi_duplicado(self) -> None:
+        self.reject_mutation("### `pms_servicos`", "### `pi-bayesian`",
+                             "ID repetido")
+
+    def test_rejeita_pi_ancora_omitida(self) -> None:
+        self.reject_mutation("- [`pi-bayesian`](#pi-bayesian) — Estudo aplicado",
+                             "", "âncora errada: pi-bayesian")
+
+    def test_rejeita_pi_promocao_n3(self) -> None:
+        self.reject_mutation("EXECUCAO_UNICA_OBSERVADA_NAO_REEXECUTADA",
+                             "INFERENCIA_REEXECUTADA", "status pi adulterado")
+
+    def test_rejeita_pi_promocao_n4(self) -> None:
+        self.reject_mutation("N4_NAO_CERTIFICADO", "N4_CERTIFICADO",
+                             "modo pi adulterado")
+
+    def test_rejeita_pi_direitos_inventados(self) -> None:
+        self.reject_mutation("`pi_bayesian_angio`: `license_status=not_identified`",
+                             "`pi_bayesian_angio`: `license_status=homologada`",
+                             "direitos separados: pi-bayesian")
+
+    def test_rejeita_pi_ressalva_omitida(self) -> None:
+        self.reject_mutation("zero conjunções confirmatórias",
+                             "conjunções confirmatórias", "ressalva/evidencia pi ausente")
 
     def reject_mutation(self, needle: str, replacement: str,
                         expected_error: str) -> None:
@@ -216,7 +316,7 @@ class TestCatalogoT082(unittest.TestCase):
 
     def test_linhas_markdown_independentes(self) -> None:
         _, entries = split_records(self.content)
-        self.assertEqual(len(entries), 33)
+        self.assertEqual(len(entries), 34)
         for study_id, section in entries.items():
             with self.subTest(estudo=study_id):
                 lines = section.splitlines()

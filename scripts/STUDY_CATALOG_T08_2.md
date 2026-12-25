@@ -1,14 +1,14 @@
-# T08.2 — Catálogo documental: 34 estudos (33 fichas históricas + pi-bayesian)
+# T08.2 — Catálogo documental: 34 estudos
 
-> **Estado:** reconstrução editorial a partir de fontes públicas, **não** certificação científica ou relatório de reexecução. **Corte desta leitura:** 23/11/2026 (`2026-11-23`), `main` em `9c5f026f0fb4d75517c0a7b11d52d34225b804cc`. **T02.1:** 12 laboratórios + 21 estudos aplicados; `_setup` excluído. D1 ratificada com R1–R6; publicação proposta no PR E1 sujeita a QA independente E2.
+> **Estado:** reconstrução editorial a partir de fontes públicas, **não** certificação científica ou relatório de reexecução. **Corte das 33 fichas históricas:** 23/11/2026 (`2026-11-23`), `main` em `9c5f026f0fb4d75517c0a7b11d52d34225b804cc`. **T02.1 no corte histórico:** 12 laboratórios + 21 estudos aplicados; `_setup` excluído. D1 ratificada com R1–R6; publicação proposta no PR E1 sujeita a QA independente E2.
 
 **Atualização em 26/11/2026.** A T08.2 foi revisada e integrada pelo PR #69. A issue #14 foi fechada no [escopo documental](../data/DATA_PROVENANCE_DECISIONS.md). A T07.6 e a Etapa 07 foram encerradas no escopo revisado de equivalência operacional PNAD N2 e contrato do adaptador, com cotejo histórico pendente registrado no PR #64. As fichas e os estados abaixo preservam os respectivos cortes históricos.
 
 ## Escopo e como interpretar
 
-Cada ficha preserva os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `metodo`, `estado`, `resultados`, `limites`, `responsavel`), os **cinco eixos independentes T06.2** (`integridade`, `sintese`, `pipeline`, `inferencia`, `validacao_cientifica`) e os **três modos T06.3** (`auditoria_rapida`, `reexecucao_modelo`, `reproducao_desde_dados`). Correção editorial pós-FL (24/11/2026), sobre os mesmos READMEs fixados no corte original; os tipos de saída, rotinas e limites abaixo são descrições documentais, não novas observações. O campo estado inclui a rotina descrita no README, distinta das rotas específicas T06.3; as rotas T06.3 conservam seus literais e não foram executadas. Um objetivo reformulado para navegação não é uma pergunta E00 historicamente ratificada; métodos mencionados no README **não** constituem execução verificada. `PENDENTE_DE_VERIFICACAO` assinala diligência futura, sem afirmar inexistência. O literal `NAO_AFERIDO_NESTA_TAREFA` é **exclusivo do snapshot T06.2 de 12/11/2026**, não conclusão universal sobre 2026 ou sobre estudos futuros.
+Cada ficha apresenta os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `metodo`, `estado`, `resultados`, `limites`, `responsavel`), os **cinco eixos independentes T06.2** (`integridade`, `sintese`, `pipeline`, `inferencia`, `validacao_cientifica`) e os **três modos T06.3** (`auditoria_rapida`, `reexecucao_modelo`, `reproducao_desde_dados`). Correção editorial pós-FL (24/11/2026), sobre os mesmos READMEs fixados no corte original; os tipos de saída, rotinas e limites abaixo são descrições documentais, não novas observações. O campo estado inclui a rotina descrita no README, distinta das rotas específicas T06.3; as rotas T06.3 conservam seus literais e não foram executadas. Um objetivo reformulado para navegação não é uma pergunta E00 historicamente ratificada; métodos mencionados no README **não** constituem execução verificada. `PENDENTE_DE_VERIFICACAO` assinala diligência futura, sem afirmar inexistência. O literal `NAO_AFERIDO_NESTA_TAREFA` é **exclusivo do snapshot T06.2 de 12/11/2026**, não conclusão universal sobre 2026 ou sobre estudos futuros.
 
-**Cortes documentais que não podem ser fundidos:** T06.1 (manifesto de 12/11/2026); T06.2 (snapshot de cinco eixos de 12/11/2026); T06.3 (contrato de modos de 12/11/2026); T06.6 (evidência posterior e restrita Cães F5 de 16/11/2026); leitura editorial dos READMEs na `main` de 23/11/2026. Nenhuma ficha atualiza retroativamente T06.2. **N1** significa inventário/objetos Git, não integridade científica; **N2** corresponde a auditoria descritiva limitada por estudo; **N3/N4 não foram homologados por este catálogo**. Cinco eixos não são escore ou gradação; CI verde não atesta validade inferencial.
+**Cortes documentais que não podem ser fundidos:** T06.1 (manifesto de 12/11/2026); T06.2 (snapshot de cinco eixos de 12/11/2026); T06.3 (contrato de modos de 12/11/2026); T06.6 (evidência posterior e restrita Cães F5 de 16/11/2026); leitura editorial dos READMEs na `main` de 23/11/2026. Nenhuma ficha atualiza retroativamente T06.2. A ficha pi-bayesian usa os mesmos campos, eixos e modos, com estados próprios sustentados pelos registros E00–E10 de dezembro; não integra os snapshots de novembro. **N1** significa inventário/objetos Git, não integridade científica; **N2** corresponde a auditoria descritiva limitada por estudo; **N3/N4 não foram homologados por este catálogo**. Cinco eixos não são escore ou gradação; CI verde não atesta validade inferencial.
 
 **Direitos:** [inventário de proveniência e restrições](../data/DATA_PROVENANCE.md) diferencia `license_status` de `redistribution_status`. Nenhum valor de `review_required`, `not_versioned` ou `aggregates_only` é autorização de reutilização; a [issue #14 P0](https://github.com/riscotta/bayes-stan-r/issues/14) estava aberta no corte do catálogo. Não há links novos deste catálogo para datasets, ZIPs, CSVs brutos, tabelas de resultados ou derivados protegidos. Os únicos localizadores por estudo apontam para READMEs e os contratos documentais; dados pessoais não são expostos. A licença MIT do repositório não cobre automaticamente material de terceiros.
 
@@ -16,7 +16,7 @@ Cada ficha preserva os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `me
 
 ## Índice de unidades
 
-**Cobertura atual:** 34 estudos — 12 laboratórios e 22 aplicados. Estudo posterior: [pi-bayesian](pi-bayesian/README.md). O índice e as fichas a seguir preservam o conjunto histórico de 33 unidades.
+**Cobertura atual:** 34 estudos — 12 laboratórios e 22 aplicados. Todas as unidades constam no índice e nas fichas, com seus respectivos cortes de evidência.
 
 - [`caes_raca_f5`](#caes_raca_f5) — Estudo aplicado
 - [`censo_escolar_tempo_integral`](#censo_escolar_tempo_integral) — Estudo aplicado
@@ -38,6 +38,7 @@ Cada ficha preserva os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `me
 - [`missing_migrants`](#missing_migrants) — Estudo aplicado
 - [`mortalidade_sp_0_74`](#mortalidade_sp_0_74) — Estudo aplicado
 - [`mortality`](#mortality) — Laboratório de modelos
+- [`pi-bayesian`](#pi-bayesian) — Estudo aplicado
 - [`pms_servicos`](#pms_servicos) — Estudo aplicado
 - [`pnadc_desocupacao`](#pnadc_desocupacao) — Estudo aplicado
 - [`pnadc_estudo_i`](#pnadc_estudo_i) — Estudo aplicado
@@ -575,6 +576,32 @@ Cada ficha preserva os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `me
 - **fontes:** [README do estudo](mortality/README.md) (leitura na `main` do corte 23/11/2026); [T02.1](STUDY_TAXONOMY_T02_1.md), [T02.2](STUDY_METADATA_CONTRACT_T02_2.md), [T06.1](../reports/t06_1/README.md), [T06.2](../reports/t06_2/README.md), [T06.3](../reports/t06_3/README.md), [proveniência](../data/DATA_PROVENANCE.md).
 - **corte:** leitura editorial `2026-11-23` / `main 9c5f026f0fb4d75517c0a7b11d52d34225b804cc`; manifesto T06.1 `2026-11-12`; snapshot T06.2 `2026-11-12`; contrato T06.3 `2026-11-12`. Nenhuma alegação atualiza retroativamente a fonte histórica.
 
+### `pi-bayesian`
+
+- **id:** `scripts/pi-bayesian/` — [README do estudo](pi-bayesian/README.md).
+- **classe:** Estudo aplicado, taxonomia [T02.1](STUDY_TAXONOMY_T02_1.md); não é juízo científico.
+- **pergunta:** Quais estruturas probabilísticas de primeira ordem recebem evidência e melhoram a previsão nos prefixos decimais finitos de π? [Contrato científico](pi-bayesian/CONTRATO.md).
+- **objeto:** Dígitos decimais ordenados (zero par), quatro prefixos aninhados de 10^4 a 10^7; frequência, contraste condicional, informação mútua, Bayes factors e ganho preditivo.
+- **dados:** Geração matemática própria em R/MPFR (`pi_bayesian_generated`), confrontada com `pi_bayesian_angio` e `pi_bayesian_pilookup`; nenhum bruto versionado. [Proveniência](../data/DATA_PROVENANCE.md).
+- **metodo:** M00/M01/M02-P/M02; Dirichlet simétrica (a=.5,1,10,50), evidência marginal exata, previsão cronológica e calibração sintética D06-02 (480 trajetórias nulas preservadas). R conjugado e draws diretos; Stan referência técnica e smoke, não ajuste empírico.
+- **estado:** E00–E10 cientificamente encerradas no escopo da primeira rodada; E05 descritiva 1–6000, E06 congelada. PR #93 integrado à main no commit `ddde065ea38b424dda28950d702784aa526f3664`, CI 51860971218 aprovada antes do merge. [Estado vigente](pi-bayesian/ESTADO_ATUAL.md) e [T02.6](../reports/pi-bayesian/estados_e00_e10.md): onze PENDENTE, sem homologação independente. Direitos externos e reprodução integral PENDENTE_DE_VERIFICACAO; não houve recálculo nesta atualização.
+- **resultados:** 24/24 pares-escala favorecem o modelo menos complexo em todas as priors; zero conjunções confirmatórias. Pequeno ganho local M02-P/M01 na maior escala, sem evidência confirmatória de dependência. [Relatório científico](../reports/pi-bayesian/relatorio_cientifico.md) e [README do estudo](pi-bayesian/README.md); resultados congelados de E07, síntese auditada E08, não novas estimativas.
+- **limites:** Resposta parcial de primeira ordem, prefixos dependentes; não prova normalidade infinita, independência universal nem ausência de estruturas de ordem superior. N2 limitado; E07 execução única; N3/N4 não certificados; Quarto não renderizado; publicação externa não autorizada.
+- **responsavel:** Ricardo Scotta, identificado nos registros do estudo. Parecer focal com ajustes incorporados, homologação editorial independente por etapa PENDENTE_DE_VERIFICACAO.
+- **estado_cientifico:** cinco dimensões independentes, avaliação documental dos registros próprios E00–E10 de 25/12/2026, não estados do snapshot T06.2 de novembro:
+  - `integridade`: `N1_INVENTARIO_E_HASH_GIT_AUDITADOS` (manifesto e integridade do RDS documentados).
+  - `sintese`: `AUDITORIA_DESCRITIVA_LIMITADA_DOCUMENTADA` (E08, run 51853016339).
+  - `pipeline`: `REPRODUCAO_INTEGRAL_NAO_CERTIFICADA` (E07 observada, cadeia completa não reexecutada).
+  - `inferencia`: `EXECUCAO_UNICA_OBSERVADA_NAO_REEXECUTADA` (E07, run 51850012490).
+  - `validacao_cientifica`: `PARECER_DELIMITADO_SEM_HOMOLOGACAO_INDEPENDENTE` (QA-E10 e T02.6).
+- **modos_execucao:** três operações distintas, conforme README e workflows próprios; estados locais, não retroação de T06.3.
+  - `auditoria_rapida` (auditoria rápida): **descrição** conferir resumo agregado persistido; **comando** `sha256sum reports/pi-bayesian/e07-summary.rds` e leitura R documentada no README; **pré-requisito/gate** hash esperado, R 4.5.1 e resumo congelado; **condição de acesso** resumo agregado versionado; **evidência observada** `N2_AUDITORIA_LIMITADA_E08`, run 51853016339; **restrição** não recalcula dígitos ou inferência.
+  - `reexecucao_modelo` (reexecução de modelo): **descrição** nova execução do protocolo E07 em R; **comando** bloco R literal no [workflow E07](../.github/workflows/pi-bayesian-e07-empirical.yml); **pré-requisito/gate** D06-02, versões, hashes, seeds, autorização; **condição de acesso** geração própria preferencial, não redistribuir brutos externos; **evidência observada** `EXECUCAO_UNICA_E07_SEM_N3_CERTIFICADO`, run 51850012490; **restrição** não repetir sem autorização, não é reprodução independente.
+  - `reproducao_desde_dados` (reprodução desde dados): **descrição** cadeia completa desde geração/confronto até E10; **comando** `PENDENTE_DE_VERIFICACAO` (nenhuma rota integral N4 homologada); **pré-requisito/gate** proveniência, versões/hashes, E04–E10, QA e autorização; **condição de acesso** direitos externos pendentes; **evidência observada** `N4_NAO_CERTIFICADO`; **restrição** E07 e N2 não equivalem à reprodução integral; não disparar.
+- **proveniencia_direitos:** `pi_bayesian_angio`: `license_status=not_identified`, `redistribution_status=not_versioned`; `pi_bayesian_pilookup`: `license_status=not_identified`, `redistribution_status=not_versioned`; `pi_bayesian_generated`: `license_status=self_generated`, `redistribution_status=not_versioned`. Fonte: [DATA_PROVENANCE](../data/DATA_PROVENANCE.md) e manifesto T06.1 (registro de dezembro); permissões externas PENDENTE_DE_VERIFICACAO; não confundir licença e redistribuição.
+- **fontes:** [README do estudo](pi-bayesian/README.md), [contrato](pi-bayesian/CONTRATO.md), [estado](pi-bayesian/ESTADO_ATUAL.md), [diário](pi-bayesian/DIARIO_EVIDENCIAS.md), [relatório](../reports/pi-bayesian/relatorio_cientifico.md), [QA-E10](../reports/pi-bayesian/QA-E10-20261225.md), [T02.6](../reports/pi-bayesian/estados_e00_e10.md), [manifesto T06.1](../reports/t06_1/README.md).
+- **corte:** 2026-12-25, integração PR #93, `main ddde065ea38b424dda28950d702784aa526f3664`; manifesto T06.1 com registro 2026-12-22 e atualizações subsequentes; fontes E00–E10 próprias, sem modificar os snapshots históricos T06.2/T06.3 de 2026-11-12.
+
 ### `pms_servicos`
 
 - **id:** `scripts/pms_servicos/` — [README do estudo](pms_servicos/README.md).
@@ -916,11 +943,3 @@ Cada ficha preserva os **oito campos T02.2** (`pergunta`, `objeto`, `dados`, `me
 ## Gates abertos e revisão requerida
 
 No corte original, a T07.6 não possuía pares históricos homólogos e autorizados plenamente comparados; T07.6 e Etapa 07 estavam abertas. À época, a T08.2 não deveria ser marcada QA ☒ nem integrada sem revisão independente E2 sobre **todo o texto, todos os 33 links, campos, períodos, estados, direitos e potenciais afirmações substantivas falsas**. Conferir HEAD da branch, execução explícita do teste estático `tests/python/test_catalogo_t08_2.py`, checks obrigatórios e parecer no SHA exato. O teste é **estrutural**, não atesta licença, execução científica ou validade; não alterar códigos/modelos/dados nem habilitar release. No corte original, a Etapa 08 estava aberta e as Etapas 09–10 estavam bloqueadas.
-
-## Registro posterior ao corte histórico — 22/12/2026
-
-**pi-bayesian** — Estudo aplicado; [README do estudo](pi-bayesian/README.md). Pergunta, objeto, dados, método, estado, resultados, limites e responsável constam nesse README, com as três fontes `pi_bayesian_angio`, `pi_bayesian_pilookup` e `pi_bayesian_generated` e condições de direitos no [DATA_PROVENANCE](../data/DATA_PROVENANCE.md). E00–E02 científicas encerradas no escopo; E03 não iniciada neste corte. Sem resultado empírico, N3/N4, homologação de licença ou estado editorial aprovado. Os cinco eixos T06.2 e os três modos T06.3 de novembro não se aplicam retroativamente; os estados vigentes estão no [registro do estudo](pi-bayesian/ESTADO_ATUAL.md). O manifesto T06.1 possui suplemento posterior específico, separado das 33 fichas históricas. Cobertura atual: 34 estudos (12 laboratórios e 22 aplicados).
-
-## Atualização do registro posterior — 25/12/2026
-
-**pi-bayesian:** E00–E09 encerradas nos escopos científicos, E10 consolidação final com [parecer QA](../reports/pi-bayesian/QA-E10-20261225.md) incorporado e CI 51859663731 (run `51859663731`) (3/3 SUCCESS no SHA `cb6b57fbdeb6da6b47b3dedbe6b7417a5f70458f`). A execução E07 e a auditoria N2 E08 dão evidência de primeira ordem favorecendo M00, não conclusão universal; [relatório científico](../reports/pi-bayesian/relatorio_cientifico.md), [estados T02.6](../reports/pi-bayesian/estados_e00_e10.md), [resumo RDS](../reports/pi-bayesian/e07-summary.rds). Sem certificação N3/N4, homologação de direitos externos ou parecer editorial independente. As 33 fichas e o corte de 22/12 permanecem históricos; cobertura 34.

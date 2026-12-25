@@ -30,7 +30,7 @@ Rscript scripts/_setup/install_cmdstan.R
 
 ## Classificação editorial (T02.1)
 
-O [inventário por pasta](STUDY_TAXONOMY_T02_1.md) classifica os 33 tópicos do corte histórico como **Laboratório de modelos** (12) ou **Estudo aplicado** (21), preservando os identificadores históricos. A cobertura atual é de 34 estudos (22 aplicados, 12 laboratórios), incluindo pi-bayesian. A pasta `_setup/` é infraestrutura (N/A). **O QA editorial da T02.1 foi aprovado em 03/11/2026 (PR #23), mas a classificação não atesta validade científica, privacidade, permissão de redistribuição, execução de MCMC ou completude E00–E10.**
+O [inventário por pasta](STUDY_TAXONOMY_T02_1.md) classifica os 34 estudos como **Laboratório de modelos** (12) ou **Estudo aplicado** (22), preservando os identificadores e os cortes históricos. A pasta `_setup/` é infraestrutura (N/A). **O QA editorial da T02.1 do corte histórico foi aprovado em 03/11/2026 (PR #23), mas a classificação não atesta validade científica, privacidade, permissão de redistribuição, execução de MCMC ou completude E00–E10.**
 
 ## Contrato mínimo de metadados (T02.2)
 
@@ -38,7 +38,7 @@ O [modelo preenchível de oito campos](STUDY_METADATA_CONTRACT_T02_2.md) define 
 
 ## Catálogo documental dos estudos (T08.2)
 
-O [catálogo de 34 estudos (33 unidades históricas e pi-bayesian)](STUDY_CATALOG_T08_2.md) reúne metadados de navegação, fontes, cortes temporais, estados de evidência independentes e condições de acesso. A reconstrução editorial foi revisada e integrada no [PR #69](https://github.com/riscotta/bayes-stan-r/pull/69); **não** atesta reexecução, validade científica ou direitos de redistribuição de terceiros. A [decisão da issue #14](../data/DATA_PROVENANCE_DECISIONS.md) encerrou a frente documental em 26/11/2026, sem homologação geral de licença nem autorização de release integral.
+O [catálogo de 34 estudos](STUDY_CATALOG_T08_2.md) reúne metadados de navegação, fontes, cortes temporais, estados de evidência independentes e condições de acesso. A reconstrução editorial foi revisada e integrada no [PR #69](https://github.com/riscotta/bayes-stan-r/pull/69); **não** atesta reexecução, validade científica ou direitos de redistribuição de terceiros. A [decisão da issue #14](../data/DATA_PROVENANCE_DECISIONS.md) encerrou a frente documental em 26/11/2026, sem homologação geral de licença nem autorização de release integral.
 
 ## Sumários e roteiros de leitura (T08.4)
 
@@ -443,7 +443,7 @@ O [inventário T10.1](../reports/t10_1/README.md) distingue templates, registros
 
 ### 34) pi-bayesian — dígitos de π
 
-Registro posterior ao corte dos 33 READMEs históricos: `scripts/pi-bayesian/` — [README](pi-bayesian/README.md). Estudo aplicado; corte inicial 22/12/2026 sem ajuste empírico. Atualização 25/12/2026: [relatório E10](../reports/pi-bayesian/relatorio_cientifico.md) · [T02.6](../reports/pi-bayesian/estados_e00_e10.md) · [executor R](pi-bayesian/e07_executor.R) · [resumo observado](../reports/pi-bayesian/e07-summary.rds). E00–E09 encerradas nos respectivos escopos científicos, E10 consolidação final com [parecer QA](../reports/pi-bayesian/QA-E10-20261225.md) incorporado e [CI 51859663731](https://github.com/riscotta/bayes-stan-r/actions/runs/51859663731) (3/3 SUCCESS no SHA `cb6b57fbdeb6da6b47b3dedbe6b7417a5f70458f`), sem homologação independente ou reprodução integral.
+Diretório: `scripts/pi-bayesian/` — [README](pi-bayesian/README.md). Estudo aplicado; E10 concluída em 25/12/2026: [relatório E10](../reports/pi-bayesian/relatorio_cientifico.md) · [T02.6](../reports/pi-bayesian/estados_e00_e10.md) · [executor R](pi-bayesian/e07_executor.R) · [resumo observado](../reports/pi-bayesian/e07-summary.rds). E00–E10 encerradas no escopo científico da primeira rodada, com [parecer QA](../reports/pi-bayesian/QA-E10-20261225.md) incorporado e [CI 51860971218](https://github.com/riscotta/bayes-stan-r/actions/runs/51860971218) aprovada e [PR #93](https://github.com/riscotta/bayes-stan-r/pull/93) integrado à main, sem homologação independente ou reprodução integral.
 
 ## Convenções
 
@@ -455,5 +455,5 @@ Registro posterior ao corte dos 33 READMEs históricos: `scripts/pi-bayesian/` �
 
 Os **33 READMEs históricos de estudo** são pontos de entrada para comandos e resultados históricos, não atestados de execução de cada script na presente revisão. Consulte os [cinco estados independentes T06.2](../reports/t06_2/README.md), os [modos T06.3](../reports/t06_3/README.md) e as [dependências externas T06.5](../reports/t06_5/README.md). Existência de código, arquivo, sintaxe ou comando `--run_stan=1` não é execução de Stan/MCMC.
 
-A CI pública verifica contratos, sintaxe e auditorias delimitadas; **não executa os modelos de todos os 33 estudos**. A exceção adicional observada após a matriz T06.2 é o piloto [T06.6 Cães F5](../reports/t06_6/README.md): 30/30 comparações de quatro agregados por R sem Stan, em CI; apenas N2. PNAD E09 e mortalidade SP já tinham auditorias N2 específicas. Nenhuma das três evidências demonstra N3/N4, validação científica geral ou direitos dos dados. No corte de 16/11/2026, as issues #14, #15 e #16 estavam abertas. Em 26/11/2026, a [#14 foi fechada no escopo documental](../data/DATA_PROVENANCE_DECISIONS.md), e as issues [#15](https://github.com/riscotta/bayes-stan-r/issues/15) e [#16](https://github.com/riscotta/bayes-stan-r/issues/16) seguiam abertas.
+A CI pública verifica contratos, sintaxe e auditorias delimitadas; **não executa os modelos de todos os 34 estudos atuais**. A exceção adicional observada após a matriz T06.2 é o piloto [T06.6 Cães F5](../reports/t06_6/README.md): 30/30 comparações de quatro agregados por R sem Stan, em CI; apenas N2. PNAD E09 e mortalidade SP já tinham auditorias N2 específicas. Nenhuma das três evidências demonstra N3/N4, validação científica geral ou direitos dos dados. No corte de 16/11/2026, as issues #14, #15 e #16 estavam abertas. Em 26/11/2026, a [#14 foi fechada no escopo documental](../data/DATA_PROVENANCE_DECISIONS.md), e as issues [#15](https://github.com/riscotta/bayes-stan-r/issues/15) e [#16](https://github.com/riscotta/bayes-stan-r/issues/16) seguiam abertas.
 

@@ -3621,8 +3621,8 @@
           "documentacao": [
             {
               "caminho": "scripts/pi-bayesian/README.md",
-              "git_blob_sha": "bfa1b0f807b545dd68c70cc4d54a06b7146cf80e",
-              "bytes": 4641
+              "git_blob_sha": "8c1e5406cd161d83955bc07323c50ecc177c79a6",
+              "bytes": 4633
             }
           ],
           "codigo": [
@@ -3655,8 +3655,8 @@
             },
             {
               "caminho": "reports/pi-bayesian/post_linkedin.md",
-              "git_blob_sha": "663bc3562bcdf8352cabe40c8882302e48347c91",
-              "bytes": 1554
+              "git_blob_sha": "0c1c24c78fbdef6cf909340dfff1210e185bdf3b",
+              "bytes": 1595
             },
             {
               "caminho": "reports/pi-bayesian/artigo_linkedin.md",
@@ -3665,8 +3665,8 @@
             },
             {
               "caminho": "reports/pi-bayesian/estados_e00_e10.md",
-              "git_blob_sha": "c22a049576708c08b2737d060a8fc8137f921f4a",
-              "bytes": 6879
+              "git_blob_sha": "78caa24759b1fa9f9f24919d5a7f364f9b92048c",
+              "bytes": 7410
             },
             {
               "caminho": "reports/pi-bayesian/QA-E10-20261225.md",
@@ -3729,7 +3729,7 @@
         "versao": {
           "git_commit_de_referencia": "9b287e316008e3daf513deaed2bbc6b5874a08db",
           "identidade_por_arquivo": "git_blob_sha",
-          "versao_especifica_do_estudo": "REGISTRO_POSTERIOR_AO_CORTE; E10 consolidação final com QA focal e ajustes documentais, D06-02 preservada; E07/E08 evidenciadas nos registros vivos. CI sucessora a verificar; T02.6 sem promoção."
+          "versao_especifica_do_estudo": "REGISTRO_POSTERIOR_AO_CORTE; E10 consolidação final com QA focal e ajustes documentais, D06-02 preservada; E07/E08 evidenciadas nos registros vivos. PR #93 integrado à main; CI 51860971218 aprovada; T02.6 sem promoção."
         },
         "seed": {
           "valor": null,
