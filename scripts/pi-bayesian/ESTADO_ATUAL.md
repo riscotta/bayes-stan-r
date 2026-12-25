@@ -1,3 +1,15 @@
+# ESTADO VIGENTE — 25/12/2026: E08 diagnosticada, integração documental em verificação
+
+## E08 — parecer e regularização documental (25/12/2026)
+
+E08: C APRESENTADO, não demonstrado globalmente; S CONCLUÍDO NO ESCOPO diagnóstico; X VERIFICADO quanto à leitura e consistência dos resumos, não reprodução integral. Parecer do executor, não revisão independente. Encerramento formal condicionado à verificação da integração documental e ao gate vigente. E00–E07 preservadas; E09–E10 não iniciadas; T02.6 PENDENTE. D06-02 inalterada, 480 trajetórias nulas preservadas, sem retuning, merge ou publicação.
+
+EXE: [run 51853016339](https://github.com/riscotta/bayes-stan-r/actions/runs/51853016339), job 160310061153 SUCCESS, commit c379a798999ef9c23d8c3b3f0a4f44117b1ada16, workflow pi-bayesian-e08-summary.yml, R 4.5.1; E08_SUMMARY_DIAGNOSTICS_PASS. RDS E07 SHA256 8bd33827606793f4b9d0836ddb9671ffde56daf74936f8eb11c9625f0d41e3c2. Sem regenerar pi, ajuste, draws ou PPC. Quatro escalas, quatro priors, seis pares por escala: 24/24 BF favoráveis ao denominador em todas as priors, cobertura e adequação aprovadas, zero conjunções confirmatórias; zero flags PPC (limiar .05/8); MCSE máximo 0.003535534 < .005; agregação ponderada dos 10 blocos e diferenças de scores/BF coerentes a 1e-8. Sem MCMC, diagnósticos de cadeia não aplicáveis.
+
+Próxima ação única: verificar CI automática documental e gate de encerramento E08; não iniciar E09.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
 # ESTADO VIGENTE — 25/12/2026: E08 em andamento
 
 Autorizada pelo responsável na conversa sob V11. Escopo: diagnóstico e interpretação dos resumos E07 existentes, sem alterar D06-02, resultados, modelos, priors, critérios, partições, sementes ou decisões. E00–E07 encerradas nos respectivos escopos, E09–E10 não iniciadas. C APRESENTADO parcialmente, S/X PREPARADO para inspeção detalhada dos resumos. Os logs E07 registram 24/24 comparações escala/par com BF favorecendo o denominador em todas as quatro priors, cobertura e adequação TRUE segundo gates congelados e nenhuma conjunção positiva; não equivale a ausência de efeito. O resumo RDS foi recuperado no SHA de encerramento e o SHA256 conferido independentemente (idêntico). Ambiente local sem R; preparar leitura e checagens leves do RDS em runner público padrão R 4.5.1, somente agregados, sem geração de pi, ajuste, draws, PPC novos, simulações ou retuning. Próxima ação: observar saída da leitura/diagnóstico, interpretar posteriores, discrepâncias, scores, sensibilidade e registrar parecer por dimensão. Sem merge, publicação ou gasto adicional. T02.6 PENDENTE.

@@ -1,5 +1,15 @@
 # pi-bayesian — contrato científico vigente (25/12/2026)
 
+## E08 — parecer e regularização documental (25/12/2026)
+
+E08: C APRESENTADO, não demonstrado globalmente; S CONCLUÍDO NO ESCOPO diagnóstico; X VERIFICADO quanto à leitura e consistência dos resumos, não reprodução integral. Parecer do executor, não revisão independente. Encerramento formal condicionado à verificação da integração documental e ao gate vigente. E00–E07 preservadas; E09–E10 não iniciadas; T02.6 PENDENTE. D06-02 inalterada, 480 trajetórias nulas preservadas, sem retuning, merge ou publicação.
+
+O parecer preserva a regra conjunta congelada; M00 favorecido no escopo da primeira rodada, sem inferência universal. Evidência e aprendizagem detalhadas no DIARIO_EVIDENCIAS.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
+# pi-bayesian — contrato científico vigente (25/12/2026)
+
 **ESTADO VIGENTE:** E00–E07 encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada). E08 em andamento; E09–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
 
 ## E08 — abertura e diagnóstico focal (25/12/2026)
