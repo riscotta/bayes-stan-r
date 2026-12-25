@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: E06 testes complementares em conclusão
+
+Autoverificação no commit bc160370e545f808464e5f0e401bf328273ab3a4, [run 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867): QA02/03/04/06 testes focais PASS; QA07 três controles completos, +.01 pendente; regra conjunta conservadora, resultados separados no diário. Correção focal do hash README no manifesto, CI a verificar. E00–E05 preservadas; E06 não congelada, E07–E10 não iniciadas, T02.6 pendente. Nenhum nulo repetido, nenhum dado de π. Próxima ação: verificar job e CI, registrar evidências finais e submeter revisão científica focalizada. Sem merge/publicação/gasto adicional.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: regularização complementar E06 pré-registrada
 
 Parecer focalizado em afc73c49a4caba0c166d298cbe26486503367177: 02/03 bloqueantes parciais; 04/06/07/10 parciais. Novo workflow complementar exclusivamente sintético, sem repetir os seis nulos (480 trajetórias), sem retuning. E06 aberta; E00–E05 preservadas, E07–E10 não iniciadas, T02.6 pendente. Resultados novos ainda não observados. Próxima ação: consultar jobs e CI, registrar evidências e limites antes de nova revisão. Sem merge, publicação ou custo adicional.

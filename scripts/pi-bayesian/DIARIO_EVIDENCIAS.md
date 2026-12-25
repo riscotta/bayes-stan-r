@@ -1,5 +1,22 @@
 # Diário de evidências — índice vigente em 25/12/2026
 
+## 25/12/2026 — regularização complementar: evidência já verificada
+
+EXE: commit bc160370e545f808464e5f0e401bf328273ab3a4, [run 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867); job 160157027888 SUCCESS, 1.259 s, R 4.5.1: QA02_JOINT_TRUTH_TABLE_PASS, QA03_INDEX_FUTURE_MUTATION_ATOMIC_PASS, QA06_KERNEL_NUMERIC_PASS, QA04_PHASE_0011_P2 .215,.245,.985,.035,.005,.005,.83,.71 (flags 5 e 6). Erro máximo observado no teste de BF versus referência Beta 5.587935e-8. Isolamento: verificação do protótipo sintético, não certificação de executor empírico. Sem novo ajuste Stan; CI sintaxe representativa SUCCESS.
+
+QA07: positivos sintéticos independentes, B=6 por gerador e escala. As contagens nas cinco colunas são incidências de BF, cobertura, adequação, ganho e conjunção.
+| Gerador | Job | N=10^4 | N=10^6 | Tempo s |
+|---|---:|---|---|---:|
+| paridade +.05 | 160157027543 | 6/6/0/6/0 | 6/6/0/6/0 | 83.248 |
+| paridade -.01 | 160157027799 | 0/6/5/1/0 | 6/6/6/6/6 | 82.737 |
+| identidade somente | 160157027955 | 6/6/0/6/0 | 6/6/0/6/0 | 106.012 |
+| paridade +.01 | 160157027741 | pendente | pendente | — |
+
+IC exato bilateral 95% para a conjunção: 0/6=[0,.4592581264], 6/6=[.5407418736,1]. Os controles fortes +.05 e identidade somente mostram que a regra de adequação em ambos modelos e todas priors pode vetar declarações conjuntas mesmo quando BF e ganho são favoráveis. A exigência é conservadora, não medir adequação global nem concluir ausência de estrutura; o diagnóstico de adequação do comparador pode ser incompatível com uma forte distinção entre modelos. Os logs agregados não isolam qual modelo/prior gerou as flags. Não mudar o critério após resultados; eventual mudança material requer decisão específica e validação proporcional. Apresentar os componentes separadamente. Sem limiar de poder mínimo, sem repetir nulos. Resultados apenas sintéticos.
+
+CI inicial [51805118650](https://github.com/riscotta/bayes-stan-r/actions/runs/51805118650): Stan SUCCESS; governança falhou por hash do README do próprio estudo desatualizado no manifesto; check R dependente falhou por gate da governança. Correção focal do hash e tamanho, sem relaxar testes. Nova CI pendente. E06 não encerrada; E07 não iniciada. Próxima ação: verificar job remanescente e CI, registrar conclusão e solicitar revisão focalizada separada sem novos cálculos desnecessários.
+
+
 ## Regularização complementar — pré-registro
 DOC: revisão focalizada do SHA afc73c49a4caba0c166d298cbe26486503367177 e autorização posterior; achados 02,03,04,06,07,10 tratados por workflow separado, conforme adendo do CONTRATO. Resultado ainda não observado. Não reexecutar nulos nem usar π.
 
