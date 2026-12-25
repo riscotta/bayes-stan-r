@@ -389,6 +389,12 @@ def validate(manifest, tree, provenance):
                     or expected_empirical not in tree
                     or tree[expected_empirical] != empirical.get("git_blob_sha")):
                 raise ValueError("workflow empirico E07 omitido ou SHA divergente")
+            e08 = study.get("workflow_diagnostico_e08", {})
+            expected_e08 = ".github/workflows/pi-bayesian-e08-summary.yml"
+            if (e08.get("caminho") != expected_e08
+                    or expected_e08 not in tree
+                    or tree[expected_e08] != e08.get("git_blob_sha")):
+                raise ValueError("workflow de diagnostico E08 omitido ou SHA divergente")
             if any(p.startswith("data/raw/pi-bayesian/") for p in tree):
                 raise ValueError("bruto de pi versionado sem autorização")
             for entry in study["entradas"]:

@@ -1,6 +1,10 @@
 # pi-bayesian — contrato científico vigente (25/12/2026)
 
-**ESTADO VIGENTE:** E00–E07 encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada). E08–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
+**ESTADO VIGENTE:** E00–E07 encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada). E08 em andamento; E09–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
+
+## E08 — abertura e diagnóstico focal (25/12/2026)
+
+Autorizada pelo responsável na conversa sob V11. Escopo: diagnóstico e interpretação dos resumos E07 existentes, sem alterar D06-02, resultados, modelos, priors, critérios, partições, sementes ou decisões. E00–E07 encerradas nos respectivos escopos, E09–E10 não iniciadas. C APRESENTADO parcialmente, S/X PREPARADO para inspeção detalhada dos resumos. Os logs E07 registram 24/24 comparações escala/par com BF favorecendo o denominador em todas as quatro priors, cobertura e adequação TRUE segundo gates congelados e nenhuma conjunção positiva; não equivale a ausência de efeito. O resumo RDS foi recuperado no SHA de encerramento e o SHA256 conferido independentemente (idêntico). Ambiente local sem R; preparar leitura e checagens leves do RDS em runner público padrão R 4.5.1, somente agregados, sem geração de pi, ajuste, draws, PPC novos, simulações ou retuning. Próxima ação: observar saída da leitura/diagnóstico, interpretar posteriores, discrepâncias, scores, sensibilidade e registrar parecer por dimensão. Sem merge, publicação ou gasto adicional. T02.6 PENDENTE.
 
 ## E07 — encerramento formal (25/12/2026)
 
