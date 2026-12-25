@@ -1,6 +1,14 @@
 # pi-bayesian — contrato científico vigente (25/12/2026)
 
-**ESTADO VIGENTE:** E00–E06 cientificamente encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada e verificações sintéticas no escopo revisado). E07 aberta para implementação e verificação; execução empírica não iniciada. E08–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
+**ESTADO VIGENTE:** E00–E07 encerradas nos escopos aprovados (E05 somente 1–6000; E06 especificação congelada). E08–E10 não iniciadas. T02.6 PENDENTE; PR #93 draft, sem merge.
+
+## E07 — encerramento formal (25/12/2026)
+
+E07 ENCERRADA no escopo da implementação e execução do protocolo congelado D06-02, conforme V11 e autorização expressa do responsável em 25/12/2026. C APRESENTADO (não demonstrado globalmente; recuperação educativa E05–E07 registrada), S CONCLUÍDO NO ESCOPO, X VERIFICADO no alcance da execução única completa; não equivale a reprodução integral, homologação editorial ou conclusão inferencial E08/E09. [run 51850012490](https://github.com/riscotta/bayes-stan-r/actions/runs/51850012490) SUCCESS, job 160300372533, R 4.5.1, quatro hashes E03 e quatro escalas 10^4–10^7, 79.349 s <=120, verificações numéricas TRUE em todas. Resumo íntegro preservado em `reports/pi-bayesian/e07-summary.rds` (SHA256 `8bd33827606793f4b9d0836ddb9671ffde56daf74936f8eb11c9625f0d41e3c2`), sem dígitos brutos ou draws. [CI 51850546967](https://github.com/riscotta/bayes-stan-r/actions/runs/51850546967) SUCCESS no commit `02467d2a7be6c61428643642d46f08c1c198e4f3`, três jobs aprovados: Python/governança, Stan 2.40.0 sintaxe representativa (sem novo ajuste) e R 4.5.1 sintaxe/testes; regularização T05.1 verificada. E00–E06 preservadas; 480 nulos preservados, sem retuning nem nova execução científica. E08–E10 NÃO INICIADAS; T02.6 PENDENTE; PR #93 draft, sem merge/publicação/gasto adicional autorizado.
+
+**Próxima ação única:** somente após autorização para E08, interpretar e diagnosticar as saídas existentes conforme o protocolo congelado, sem realimentação dos testes finais, repetir cálculo válido ou ampliar escala/modelos sem justificativa e autorização. Não iniciar E08 nesta atualização.
+
+## Histórico preservado — preparação E07 (superada pelo encerramento acima)
 
 **Recuperação educacional integrada E05–E07 (V10, 25/12/2026):** na conversa foram apresentados os 6000 dígitos explorados (5999 transições), frequências, matriz 10×10, paridade e heterogeneidade por bloco, os quatro modelos, priors Dirichlet, likelihood ordenada, posterior, evidência, predição cronológica e trechos efetivos de `cts`, `rows`, `pm`, `loge`, `theta_draws` e `scores` em R. Correção de transcrição didática: a linha agregada anterior par (0..9) é 278,311,291,271,290,328,324,291,277,303 (2964; 1460 alvos pares); anterior ímpar 279,314,303,301,323,294,295,315,305,306 (3035; 1505 alvos pares). A matriz original e o contraste descritivo não mudam. C APRESENTADO, não demonstrado. Nenhuma escolha empírica de modelo/prior, ajuste Stan ou análise dos testes finais.
 
