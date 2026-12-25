@@ -1,5 +1,9 @@
 # Diário de evidências — índice vigente em 25/12/2026
 
+## 25/12/2026 — parecer final, aprovação D06-02 e abertura E07
+DOC: revisão focalizada do commit c9ae4d1d94797cc57fb0ca06d591cc3283b043e7, parecer APTO AO CONGELAMENTO CIENTÍFICO com limites explícitos; confirmação direta [CI final 51805789428](https://github.com/riscotta/bayes-stan-r/actions/runs/51805789428) 3/3 SUCCESS (Stan 160159478677, governança 160159478953, R 160159662380), [run complementar 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867) 5/5 SUCCESS. 480 trajetórias nulas preservadas, sem novos cálculos, sem retuning. Revisão focalizada na conversa também executora; não reivindicar revisão humana independente, reprodução integral ou ajuste Stan. Responsável aprovou expressamente congelamento/encerramento E06, atualização oficial e abertura E07, conforme V9 e restrições. D06-02 registrado no contrato. E07 aberta apenas para início da implementação do protocolo congelado e verificação do executor, sem dados de π nesta interação. Limitação da conjunção conservadora mantida; sem alterar critério, sem inferir ausência de dependência, reportar componentes separados. Sem merge, publicação, novos gastos ou processamento oneroso. T02.6 PENDENTE. E08–E10 não iniciadas.
+
+
 ## 25/12/2026 — regularização complementar: evidência já verificada
 
 EXE: commit bc160370e545f808464e5f0e401bf328273ab3a4, [run 51805111867](https://github.com/riscotta/bayes-stan-r/actions/runs/51805111867); job 160157027888 SUCCESS, 1.259 s, R 4.5.1: QA02_JOINT_TRUTH_TABLE_PASS, QA03_INDEX_FUTURE_MUTATION_ATOMIC_PASS, QA06_KERNEL_NUMERIC_PASS, QA04_PHASE_0011_P2 .215,.245,.985,.035,.005,.005,.83,.71 (flags 5 e 6). Erro máximo observado no teste de BF versus referência Beta 5.587935e-8. Isolamento: verificação do protótipo sintético, não certificação de executor empírico. Sem novo ajuste Stan; CI sintaxe representativa SUCCESS.
