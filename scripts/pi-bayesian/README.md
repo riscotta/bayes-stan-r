@@ -6,10 +6,10 @@
 - **Objeto:** dígitos decimais ordenados, zero par, quatro prefixos aninhados 10^4–10^7; estimandos de frequência, contraste condicional, informação mútua, BF e ganho preditivo.
 - **Dados:** geração matemática própria em R/MPFR; `pi_bayesian_generated`, `pi_bayesian_angio` e `pi_bayesian_pilookup` no [inventário de proveniência](../../data/DATA_PROVENANCE.csv). Nenhum bruto versionado; fontes externas para confronto, direitos de redistribuição não homologados.
 - **Método:** M00/M01/M02-P/M02, Dirichlet simétrica a=.5,1,10,50, evidência marginal exata, previsão cronológica e calibração sintética. R conjugado e draws diretos; Stan apenas referência técnica e smoke de infraestrutura.
-- **Estado:** E00–E09 encerradas nos respectivos escopos científicos (E05 somente 1–6000; E06 congelada D06-02); E10 consolidação documental preparada, integração a verificar. [Estado vigente](ESTADO_ATUAL.md) e [T02.6 por etapa](../../reports/pi-bayesian/estados_e00_e10.md), sem promoção editorial independente.
+- **Estado:** E00–E09 encerradas nos respectivos escopos científicos (E05 somente 1–6000; E06 congelada D06-02); E10 consolidação final com [parecer QA](../../reports/pi-bayesian/QA-E10-20261225.md) e ajustes incorporados; integração CI do sucessor a verificar, sem nova ciência. [Estado vigente](ESTADO_ATUAL.md) e [T02.6 por etapa](../../reports/pi-bayesian/estados_e00_e10.md), sem promoção editorial independente.
 - **Resultados:** 24/24 pares-escala favorecem o modelo menos complexo em todas as priors; zero conjunções confirmatórias. Pequeno ganho local M02-P/M01 na maior escala; não evidência confirmatória de dependência. [Relatório](../../reports/pi-bayesian/relatorio_cientifico.md), [resumo RDS](../../reports/pi-bayesian/e07-summary.rds), [diário](DIARIO_EVIDENCIAS.md).
 - **Limites:** resposta parcial, prefixos dependentes, nenhuma conclusão sobre normalidade infinita, estruturas de ordem superior ou independência universal. N2 auditado; execução E07 única observada, não reprodução integral N3/N4; sem merge/publicação/gasto adicional autorizado.
-- **Responsável:** Ricardo Scotta. Parecer editorial independente do SHA final pendente.
+- **Responsável:** Ricardo Scotta. Parecer focal em contexto separado favorável com ajustes incorporados; homologação independente T02.6 permanece pendente.
 
 ## Reprodução
 

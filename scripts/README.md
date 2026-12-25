@@ -443,7 +443,7 @@ O [inventário T10.1](../reports/t10_1/README.md) distingue templates, registros
 
 ### 34) pi-bayesian — dígitos de π
 
-Registro posterior ao corte dos 33 READMEs históricos: `scripts/pi-bayesian/` — [README](pi-bayesian/README.md). Estudo aplicado; corte inicial 22/12/2026 sem ajuste empírico. Atualização 25/12/2026: [relatório E10](../reports/pi-bayesian/relatorio_cientifico.md) · [T02.6](../reports/pi-bayesian/estados_e00_e10.md) · [executor R](pi-bayesian/e07_executor.R) · [resumo observado](../reports/pi-bayesian/e07-summary.rds). E00–E09 encerradas nos respectivos escopos científicos, E10 em consolidação editorial, sem homologação independente ou reprodução integral.
+Registro posterior ao corte dos 33 READMEs históricos: `scripts/pi-bayesian/` — [README](pi-bayesian/README.md). Estudo aplicado; corte inicial 22/12/2026 sem ajuste empírico. Atualização 25/12/2026: [relatório E10](../reports/pi-bayesian/relatorio_cientifico.md) · [T02.6](../reports/pi-bayesian/estados_e00_e10.md) · [executor R](pi-bayesian/e07_executor.R) · [resumo observado](../reports/pi-bayesian/e07-summary.rds). E00–E09 encerradas nos respectivos escopos científicos, E10 consolidação final com [parecer QA](../reports/pi-bayesian/QA-E10-20261225.md) incorporado e CI sucessora a verificar, sem homologação independente ou reprodução integral.
 
 ## Convenções
 

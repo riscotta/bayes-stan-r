@@ -52,16 +52,16 @@ Calibração independente E06: seis geradores nulos fixos, 80 trajetórias de 10
 
 Frequências no prefixo de 10⁷ para 0–9: 999440, 999333, 1000306, 999964, 1001093, 1000466, 999337, 1000207, 999814, 1000040. A posterior de θ₀ sob M01, a=1, no treino máximo tem média 0,099912683, ICred95% [0,099672858; 0,100152762], P(θ₀>0,1)=0,237801. Isso não é uma probabilidade de M00.
 
-| N | log BF M01/M00 | M02-P/M00 | M02/M00 |
+| N | ln BF M01/M00 | ln BF M02-P/M00 | ln BF M02/M00 |
 |---:|---:|---:|---:|
 | 10⁴ | −27,244365 | −49,103155 | −181,40125 |
 | 10⁵ | −40,217742 | −70,366231 | −268,75814 |
 | 10⁶ | −49,852806 | −92,934319 | −378,15043 |
 | 10⁷ | −61,57961 | −112,99768 | −481,64634 |
 
-Valores a=1, ilustrativos, usando todo prefixo, sem escolher modelo/prior após teste. Nos 24 pares-escala, as quatro priors favorecem fortemente o denominador (modelos ordenados por complexidade), com cobertura e adequação aprovadas; zero conjunções confirmatórias.
+Valores a=1, ilustrativos, logaritmos naturais (ln BF), usando o prefixo completo, incluindo o teste, para a comparação retrospectiva pré-especificada; não são ajustes preditivos do teste nem seleção de modelo/prior após teste. Nos 24 pares-escala, as quatro priors favorecem fortemente o denominador (modelos ordenados por complexidade), com cobertura e adequação aprovadas; zero conjunções confirmatórias.
 
-No prefixo completo máximo, M02-P a=1: Δ_P = P(par|anterior par) − P(par|anterior ímpar), média 0,000599981, ICred95% [−0,000019079; 0,001232422], P(Δ_P>0)=0,9708. Condicional ao modelo, não P(M02-P|dados). Informação mútua média (bits) usando pesos empíricos de contexto:
+No prefixo completo máximo, M02-P a=1: Δ_P = P(par|anterior par) − P(par|anterior ímpar), média 0,000599981, ICred95% [−0,000019079; 0,001232422], P(Δ_P>0)=0,9708. Condicional ao modelo, não P(M02-P|dados). Informação mútua (média posterior em bits, a=1, prefixo completo de cada escala, pesos empíricos de contexto):
 
 | N | M02-P | M02 |
 |---:|---:|---:|
@@ -96,4 +96,4 @@ EOF
 Rscript -e 'x <- readRDS("reports/pi-bayesian/e07-summary.rds"); print(x$results[[4]]$marginal_N); print(x$results[[4]]$log_evidence)'
 ```
 
-A [fonte Quarto](relatorio_cientifico.qmd) inclui este relatório e extrai tabelas do resumo persistido (não reestima). Renderização opcional com Quarto/R a partir da raiz: `quarto render reports/pi-bayesian/relatorio_cientifico.qmd`; a fonte é entregue, renderização não observada na E10. N1 integridade documental; N2/reconstituição de síntese verificada em E08, auditoria de integridade E10. E07 tem execução única observada, não uma repetição integral N3/N4 certificada. E08 não reexecutou dados, inferência nem PPC. A CI geral valida integração, não ciência. [T02.6](estados_e00_e10.md) distingue as aprovações científicas da homologação editorial independente. Post e artigo separados: [post](post_linkedin.md), [artigo](artigo_linkedin.md); somente preparados, não publicados.
+A [fonte Quarto](relatorio_cientifico.qmd) inclui este relatório e extrai tabelas do resumo persistido (não reestima). Renderização opcional com Quarto/R a partir da raiz: `quarto render reports/pi-bayesian/relatorio_cientifico.qmd`; a fonte é entregue, renderização não observada na E10. N1 integridade documental; N2/reconstituição de síntese verificada em E08, auditoria de integridade E10. E07 tem execução única observada, não uma repetição integral N3/N4 certificada. E08 não reexecutou dados, inferência nem PPC. A CI geral valida integração, não ciência. [Parecer QA-E10-20261225](QA-E10-20261225.md) favorável com ajustes editoriais incorporados, sem certificação independente. [T02.6](estados_e00_e10.md) distingue as aprovações científicas da homologação editorial independente. Post e artigo separados: [post](post_linkedin.md), [artigo](artigo_linkedin.md); somente preparados, não publicados.
