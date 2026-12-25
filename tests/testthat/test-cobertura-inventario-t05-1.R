@@ -24,7 +24,7 @@ testthat::test_that("T05.1: inventarios cobrem universo estatico por caminho", {
   testthat::expect_identical(sum(a$linguagem == "Stan"), 20L)
   testthat::expect_identical(sum(a$linguagem == "Python"), 10L)
   testthat::expect_identical(sum(a$linguagem == "PowerShell"), 2L)
-  testthat::expect_identical(sum(a$linguagem == "R"), 47L)
+  testthat::expect_identical(sum(a$linguagem == "R"), 49L)
   py <- a[a$caminho == "scripts/pnadc_estudo_i/auditar_e10.py", ]
   testthat::expect_identical(nrow(py), 1L)
   testthat::expect_identical(py$estado_CI_referencia_42827479741,

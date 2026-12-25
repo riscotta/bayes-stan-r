@@ -1,5 +1,47 @@
 # Diário de evidências — índice vigente em 25/12/2026
 
+## 25/12/2026 — execução empírica E07 completa
+
+EXE: commit b5943b4b64e0111a1978dce94df1c98a7e27b9d3, [run 51850012490](https://github.com/riscotta/bayes-stan-r/actions/runs/51850012490), job 160300372533 SUCCESS, R 4.5.1, gmp 0.7-5.1 e Rmpfr 1.1-3. Todos os hashes canônicos e etapas verificadas; tempo científico total 79.349 s, cap 120. RDS recuperado dos logs completos, 957133 bytes, SHA256 `8bd33827606793f4b9d0836ddb9671ffde56daf74936f8eb11c9625f0d41e3c2` recalculado e idêntico, blob `532c523df11f01839620dbdf70241d6829f83564`, preservado em `reports/pi-bayesian/e07-summary.rds`. Contém estatísticas, posteriores resumidas, PPC, scores agregados/por bloco e comparações; não contém dados brutos ou draws. Não repetir. R CI anterior 51849606631: Stan/Python sucesso, R falhou no T05.1 (79 vs 81 scripts); dois scripts adicionados ao inventário, contagem R 47→49, sem enfraquecer cobertura. CI final a verificar. Resultados abaixo são saída observada, não parecer E08 ou demonstração de normalidade.
+
+```text
+E07_ALL_CANONICAL_HASHES=PASS
+E07_EMPIRICAL_COMPLETE=PASS
+E07_TOTAL_SCIENTIFIC_SECONDS=79.349
+E07_N=10000
+E07_PAIR=M01/M00; logBF=-31.074282,-27.244365,-16.244774,-9.28723; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M00; logBF=-56.754711,-49.103155,-27.24982,-13.91688; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M00; logBF=-219.35135,-181.40125,-77.24699,-26.534554; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M01; logBF=-25.680429,-21.858791,-11.005047,-4.6296499; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=TRUE; joint=FALSE
+E07_PAIR=M02/M01; logBF=-188.27707,-154.15688,-61.002216,-17.247324; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M02-P; logBF=-162.59664,-132.29809,-49.997169,-12.617674; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_NUMERICAL_OK=TRUE; flags=0
+E07_N=100000
+E07_PAIR=M01/M00; logBF=-44.051913,-40.217742,-29.142171,-21.859747; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M00; logBF=-78.033536,-70.366231,-48.233706,-33.750813; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M00; logBF=-307.05558,-268.75814,-158.79309,-89.348776; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M01; logBF=-33.981623,-30.148488,-19.091535,-11.891066; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=TRUE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M01; logBF=-263.00367,-228.54039,-129.65092,-67.489029; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M02-P; logBF=-229.02205,-198.39191,-110.55938,-55.597963; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_NUMERICAL_OK=TRUE; flags=0
+E07_N=1000000
+E07_PAIR=M01/M00; logBF=-53.687267,-49.852806,-38.772014,-31.466473; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M00; logBF=-100.60316,-92.934319,-70.774137,-56.169276; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M00; logBF=-416.49094,-378.15043,-267.41632,-194.68765; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M01; logBF=-46.915896,-43.081513,-32.002122,-24.702803; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=TRUE; joint=FALSE
+E07_PAIR=M02/M01; logBF=-362.80367,-328.29762,-228.64431,-163.22118; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M02-P; logBF=-315.88778,-285.21611,-196.64219,-138.51837; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_NUMERICAL_OK=TRUE; flags=0
+E07_N=10000000
+E07_PAIR=M01/M00; logBF=-65.414105,-61.57961,-50.498218,-43.190011; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M00; logBF=-120.66666,-112.99768,-90.835069,-76.219439; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02/M00; logBF=-519.99087,-481.64634,-370.83994,-297.79128; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_PAIR=M02-P/M01; logBF=-55.252551,-51.418066,-40.336851,-33.029428; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=TRUE; gain_parity=TRUE; joint=FALSE
+E07_PAIR=M02/M01; logBF=-454.57676,-420.06673,-320.34172,-254.60127; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=TRUE; joint=FALSE
+E07_PAIR=M02/M02-P; logBF=-399.32421,-368.64866,-280.00487,-221.57184; evidence=FAVOR_DENOMINATOR; coverage=TRUE; adequacy=TRUE; gain_identity=FALSE; gain_parity=FALSE; joint=FALSE
+E07_NUMERICAL_OK=TRUE; flags=0
+```
+
 ## 25/12/2026 — teste corretivo E07 confirmado e avaliação fechada preparada
 
 EXE: commit 7bd0536fee34ac6d0cf076a1a27e7e75767dc21d, [run 51849597945](https://github.com/riscotta/bayes-stan-r/actions/runs/51849597945), job 160299063924 SUCCESS. E07_SCORE_POSTERIOR_INDEX_ATOMIC_GATES=PASS, E07_PATH_EXACT_RNG_EQUIVALENCE=PASS, E07_FULL_SCALE_SYNTHETIC=PASS, 12.461 s, estimativa conservadora total 79.844 s <=120, RSS 484788 KiB; R 4.5.1. [CI 51849606631](https://github.com/riscotta/bayes-stan-r/actions/runs/51849606631): governança Python e Stan SUCCESS, R em andamento na consulta. T07.1/T07.2 passaram. Repositório público confirmado; runner padrão sem upload de artefatos, sem gasto adicional autorizado. Próxima execução empírica única: mesmo protocolo congelado, geração MPFR previamente validada, quatro hashes E03 obrigatórios, limite total científico 120 s, todas as escalas em caminho fechado e saída somente após conclusão; resultados resumidos (sem dígitos brutos nem draws) preservados no log, com RDS comprimido e SHA256. Sem exploração/selecão/retuning, E08 não iniciada. 

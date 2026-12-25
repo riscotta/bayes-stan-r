@@ -3637,7 +3637,13 @@
               "bytes": 4772
             }
           ],
-          "relatorios_versionados": [],
+          "relatorios_versionados": [
+            {
+              "caminho": "reports/pi-bayesian/e07-summary.rds",
+              "git_blob_sha": "532c523df11f01839620dbdf70241d6829f83564",
+              "bytes": 957133
+            }
+          ],
           "outputs_versionados": [],
           "placeholders_diretorio_versionados": []
         },

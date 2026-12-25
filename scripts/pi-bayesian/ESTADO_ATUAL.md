@@ -1,3 +1,9 @@
+# ESTADO VIGENTE — 25/12/2026: E07 executada e verificada empiricamente, integração final em verificação
+
+E00–E06 preservadas; E07 C APRESENTADO (V10), S CONCLUÍDO NO ESCOPO de implementação congelada e X VERIFICADO no escopo da execução única completa. Run [51850012490](https://github.com/riscotta/bayes-stan-r/actions/runs/51850012490), job 160300372533, SUCCESS, quatro hashes E03 PASS, quatro escalas, 79.349 s <=120, verificações numéricas TRUE em todas; saída integral após conclusão, SHA256 conferido independentemente sobre o RDS recuperado. Evidência permanente `reports/pi-bayesian/e07-summary.rds`, somente agregados e resumos, sem dígitos brutos ou draws. T07.1/T07.2 PASS; CI R geral revelou T05.1 79/81, regularização de inventário e teste neste commit, CI a verificar. E07 cientificamente executada; encerramento integral condicionado à verificação da integração final. E08–E10 não iniciadas, T02.6 PENDENTE. E06 congelada inalterada, 480 nulos preservados, nenhum retuning, sem merge nem gasto adicional.
+
+## Histórico preservado
+
 # ESTADO VIGENTE — 25/12/2026: E07 benchmark aprovado, execução fechada preparada
 
 E00–E06 preservadas; C APRESENTADO (recuperação V10), E07 S PREPARADO, X VERIFICADO no escopo do teste sintético corretivo. Benchmark 12.461 s, estimativa 79.844 s <=120, equivalência exata RNG e trajetórias PASS (run 51849597945); T07.1/T07.2 e governança Python PASS, CI integral em andamento. Próxima ação: verificar execução empírica fechada de todas as escalas, sem divulgação parcial e sem alterar protocolo. E08–E10 não iniciadas; T02.6 PENDENTE; sem merge nem gasto adicional.
