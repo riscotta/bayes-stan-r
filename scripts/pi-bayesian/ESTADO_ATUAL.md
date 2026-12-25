@@ -1,3 +1,11 @@
+# ESTADO VIGENTE — 25/12/2026: E08 encerrada no escopo científico-diagnóstico
+
+## E08 — encerramento formal e CI final (25/12/2026)
+
+E08 ENCERRADA no escopo científico-diagnóstico pela política simplificada aprovada e verificação focal do executor em 25/12/2026. C APRESENTADO (não demonstrado globalmente); S CONCLUÍDO NO ESCOPO da primeira rodada M00/M01/M02-P/M02 e quatro escalas; X VERIFICADO quanto à execução E07, integridade e leitura E08 e integração documental, sem afirmar reprodução integral ou revisão independente. CI automática [51854557030](https://github.com/riscotta/bayes-stan-r/actions/runs/51854557030), HEAD documental `295152ac2c2378ffac6435f2e1f1e3bb4a67e1a3`, três jobs SUCCESS: Python/governança, Stan sintaxe representativa, R sintaxe/testes. Diagnóstico R E08 [51853016339](https://github.com/riscotta/bayes-stan-r/actions/runs/51853016339) SUCCESS, job 160310061153. Registros educacionais e parecer científico consolidados no commit citado. Nenhum recálculo, retuning, mudança de protocolo, merge ou publicação; D06-02 e 480 nulos preservados. E09–E10 NÃO INICIADAS; T02.6 PENDENTE, PR #93 draft. Próxima ação: somente mediante autorização específica, planejar/abrir E09 conforme V11, sem assumir novos recursos ou famílias.
+
+## Histórico preservado (estados anteriores superados quando incompatíveis)
+
 # ESTADO VIGENTE — 25/12/2026: E08 diagnosticada, integração documental em verificação
 
 ## E08 — parecer e regularização documental (25/12/2026)
